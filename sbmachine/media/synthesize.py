@@ -123,6 +123,10 @@ def _atempo_wav(src: Path, dst: Path, tempo: float) -> None:
     except ValueError as exc:
         raise SynthesisError(f"ffmpeg atempo produced unreadable WAV {dst}: {exc}") from exc
 
+OUTCOME_FEASIBLE = "feasible"
+OUTCOME_INFEASIBLE_PROVEN = "infeasible_proven"
+OUTCOME_UNKNOWN_BUDGET = "unknown_budget_exhausted"
+OUTCOME_INVALID_INPUT = "invalid_input_or_asset"
 
 def _unit_release_sec(unit: dict, round_start: float) -> float:
     """变体最早开口：证据事实最大成立时刻（含回合起点）。"""
