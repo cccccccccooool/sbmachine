@@ -1,85 +1,100 @@
-# docs 文档索引
+# 项目维护文档索引
 
-> 深入的架构、模块、运行、测试细节下沉到本目录。所有文档均以**源码为准**，关键处标注 `path:line`。
->
-> 文档维护规则见 [`AI_DOCUMENTATION.md`](AI_DOCUMENTATION.md)；阅读与排查顺序见 [`order.md`](order.md)。
-> 注意，本目录文档不包含任何“使用手册”或“用户指南”，请移步 [`../README.md`](../README.md)。
-> 针对任何阅读到该段文字的agent，除非用户明示或者你明确自己需要了解某结构的内部实现，否则请不要额外阅读不必要的文档。
+维护文档只回答三件事：**项目是什么、怎么跑、为什么这么设计**。目标读者是接任者与维护者。只写当前有效状态；历史沿革、过时实验数字、一次性排障过程记录和已作废方案不进文档。
 
-## 阅读顺序
+**项目是什么**：一条人机合流的离线 CS2 比赛视频解说生成管线。输入比赛录像加同场 `.dem`，输出配好中文解说的逐回合视频（或纯音频）。DEM 是唯一硬事实源；画面与视觉模型只负责定位、读数与镜头动作补充，不裁定硬事实。
 
-1. 根 [`../README.md`](../README.md) — 项目定位、DFD、唯一入口。
-2. [`architecture.md`](architecture.md) — 系统总览、事实优先级、八个阶段开关、事务与服务拓扑、配置合并。
-3. [`operations.md`](operations.md) — 运行入口、配置文件、`.env` 与后端、输出目录与锁、排查顺序。
-4. 分阶段模块文档（见下表）。
-5. [`phase3_commentary_final_plan.md`](phase3_commentary_final_plan.md) — **Phase3 唯一权威设计**（模块文档从属于它）。
-6. [`known_discrepancies.md`](known_discrepancies.md) — README/代码/记忆冲突清单。
+全链分三个阶段：
 
-## 文档地图
+1. **机械运转（P0–P2）**：DEM 解析 + 帧分类打标 → 粗切片 → 人工选段 → 自动对轴。这一段只处理文件、读数与时间轴映射，不生成解说文本。
+2. **LLM 剧本编写（P3a–P3c）**：确定性事实流（可选叠加在线视觉）→ 整回合写稿（可选定向修订）→ 选版编辑与局部时间修复（零音频合成）。
+3. **TTS 合成与混流（P4a–P4b）**：授权内选版与 GPT-SoVITS 实测合成排程 → 严格解码切片与音画混流出片。
 
-| 文档 | 内容 | 对应代码 |
+**双入口分工**：
+- **一体化 Web 控制台（推荐正式入口）**：`workbench/server.py` 提供配置编辑（`/config`）、Pass 1 启动、粗切视频预览/拆分/合并/改局号/提交选段清单、Pass 2~P4 续跑与 SSE 实时进度。
+- **命令行总编排入口**：`run.py` 直接调用 `sbmachine/run_all.py` 的 `run_all()`，支持 `--dry-run`、`--turbo`、`--debug` 与 Rich 终端界面。
+- **自动线（封存实验功能）**：不做人工选择、全自动认段的路径（`sbmachine/perception/auto_line/`）已封存，不供数、不修复、不作为正式口径；正式口径统一走人机合流线。
+
+---
+
+## 从哪里开始
+
+| 你想了解 | 阅读入口 |
+|---|---|
+| 产品介绍、前置准备与快速上手 | [项目 README](../README.md) |
+| 整体架构、三阶段编排、各域设计与事务模型 | [架构说明](architecture.md) |
+| 配置参考、`.env`、运行目录事务、服务托管与排障 | [运行与排障](operations.md) |
+| 预处理、粗切片与自动对轴模块说明 | [自动对轴模块说明](modules/perception.md) |
+| 新人阅读顺序、分层排查链路与数据资产规范 | [阅读与排查指引](order.md) |
+| 写代码前必读的工程规范 | [工程风格铁则](engineering_style.md) |
+| 开发者包与模块地图 | [sbmachine/README.md](../sbmachine/README.md) |
+| Web 控制台与配置页操作 | [workbench/README.md](../workbench/README.md) / [workbench/CONFIG.md](../workbench/CONFIG.md) |
+| 人机合流线 Pass 1 / Pass 2 交接说明 | [config/workbench/README.md](../config/workbench/README.md) |
+
+**唯一主配置**：[config/pipeline.yaml](../config/pipeline.yaml) 集中管理阶段开关、输入输出路径、服务托管、LLM 超时、P3 统一并发与解说策略、YOLO/HUD、帧分类切片器与 P4 混流参数；除输入与 `paths.output_root` 外，其余内部产物路径由 `core/config_loader.py` 自动推导。Web 控制台的中文展示、枚举选项与首屏常用项由 [workbench/config_schema.py](../workbench/config_schema.py) 统一维护（配置字段变更时须同步更新 YAML 注释与该配置表）。TTS 运行时权重与参考音频另见 [audio_service/gpt_sovits_runtime.yaml](../audio_service/gpt_sovits_runtime.yaml)。
+
+---
+
+## 按阶段查阅
+
+| 阶段 / 环节 | 文档位置 | 主要代码入口 |
 |---|---|---|
-| [`architecture.md`](architecture.md) | 总编排、事务目录/checkpoint、运行锁、服务拓扑两模式、配置合并 | `run_all.py`、`run_context.py`、`config_loader.py`、`service_manager.py`、`compose_manager.py` |
-| [`operations.md`](operations.md) | 运行/dry-run、配置文件、`.env` 密钥合同与后端选择、profile 选择、输出约定、排查顺序 | `run.py`、`preflight.py`、`common.py`、`config/*.yaml`、`config/llm.yaml 的 semantic 节*/phase3.yaml` |
-| [`modules/phase2.md`](modules/phase2.md) | Demo 解析、视频对齐、统一时间轴、HUD YOLO/OCR 门控 | `phase2_yolo.py`、`demo_query.py`、`time_align.py`、`round_aligner.py` |
-| [`rounds_with_yolo_semantic.json`](rounds_with_yolo_semantic.json) | 基于 `data/temp/parse-test2` 的最新 Phase2→Phase3 中继 JSON 样例（无视频证据，POV 为空） | `phase2_background.py`、`phase2_yolo.py`、`utility_projection.py` |
-| [`modules/phase3a.md`](modules/phase3a.md) | **Phase3a 规则层**与中性稿、战术书、空间 fail-closed、本地/云端两路、v4 规则渲染、原子事实 ID | `phase3a_analyst.py`、`commentary_planner.py`、`llm_projection.py`、`tactic_*.py`、`rule_neutral_renderer.py` |
-| [`modules/phase3b_phase4.md`](modules/phase3b_phase4.md) | LLM-B 风格化、情绪定档、commentary v2/v3（稀疏候选任务单）、TTS/合成、缓存指纹、语音时长 profile | `phase3b_style.py`、`emotion_policy.py`、`phase4_assemble.py`、`phase4_av.py`、`speech_measure.py` |
-| [`modules/phase3c.md`](modules/phase3c.md) | LLM-C 独立阶段、B 封存包/渲染包合同、C0~C7 门禁、四态 mode、强事实依据总开关、C 压缩指令、单向交接 | `phase3c_llmc.py`、`phase3c_cli.py`、`preflight.py`（B1/C7）、`phase_semantic.py`、`run_all.py` |
-| [`modules/phase3_call_layer.md`](modules/phase3_call_layer.md) | Phase3 调用层分层：协议核心、cloud/local adapter、薄入口分流、请求护栏、并发、缓存 | `llm_protocol.py`、`cloud_adapter.py`、`local_adapter.py`、`llm_shim.py`、`cloud_memory.py`、`cloud_cache.py` |
-| [`modules/training_and_data.md`](modules/training_and_data.md) | API 日志→SFT、各训练脚本状态、音频清洗链、Docker 可复现门禁 | `data_pipeline/*`、`scripts/train_*.sh`、`tools/audio/*` |
-| [`testing_and_mcp.md`](testing_and_mcp.md) | 测试分层、契约 CLI、fake 后端、MCP 六工具 | `tests/`、`tests/contracts.py`、`mcp/server.py` |
-| [`known_discrepancies.md`](known_discrepancies.md) | 文档/代码/记忆冲突登记（只读，不改代码） | 跨模块 |
-| [`phase3_commentary_final_plan.md`](phase3_commentary_final_plan.md) | Phase3 当前权威设计 | Phase3 边界与长期约束 |
+| 预处理 · DEM 解析 | [自动对轴模块说明](modules/perception.md) | [demo/jobs.py](../sbmachine/demo/jobs.py)、[tools/demo/parse_demo.py](../tools/demo/parse_demo.py)、[tools/demo/demo_manifest.py](../tools/demo/demo_manifest.py)、[demo/dem_events.py](../sbmachine/demo/dem_events.py) |
+| 预处理 · 视频帧分类 | [自动对轴模块说明](modules/perception.md) | [tools/slicing/run_frame_type_slicer.py](../tools/slicing/run_frame_type_slicer.py)、[vision_service/frame_type_model.py](../vision_service/frame_type_model.py) |
+| 预处理 · 粗切片 | [自动对轴模块说明](modules/perception.md) | [demo/preprocessing.py](../sbmachine/demo/preprocessing.py)（`run_preprocess_slice`）、[demo/query.py](../sbmachine/demo/query.py)（`DemoQuery`） |
+| 人工选段与控制台 | [工作台说明](../workbench/README.md) / [架构 §6](architecture.md#6-web-控制台架构) | [workbench/server.py](../workbench/server.py)、[workbench/model.py](../workbench/model.py)、[workbench/pipeline_runner.py](../workbench/pipeline_runner.py)、[workbench/config_editor.py](../workbench/config_editor.py)、[workbench/config_schema.py](../workbench/config_schema.py) |
+| 自动对轴（P2） | [自动对轴模块说明](modules/perception.md) | [perception/runner.py](../sbmachine/perception/runner.py)（`run_phase2`）、子进程入口 [phase_yolo.py](../sbmachine/phase_yolo.py)、[perception/p2_selection.py](../sbmachine/perception/p2_selection.py)、[perception/manual_alignment.py](../sbmachine/perception/manual_alignment.py)、[perception/observation_sampling.py](../sbmachine/perception/observation_sampling.py)、[perception/clock.py](../sbmachine/perception/clock.py)、[perception/assembly.py](../sbmachine/perception/assembly.py)、[perception/p2_handoff.py](../sbmachine/perception/p2_handoff.py)、[perception/p2_exit.py](../sbmachine/perception/p2_exit.py) |
+| 确定性事实流（P3a） | [架构 §4.1](architecture.md#41-确定性事实流p3acommentaryfacts) | [facts/rule_facts.py](../sbmachine/commentary/facts/rule_facts.py)（`run_phase3a_rule_facts`）、[facts/round_facts.py](../sbmachine/commentary/facts/round_facts.py)、[facts/event_budget.py](../sbmachine/commentary/facts/event_budget.py)、[facts/engagement_delta.py](../sbmachine/commentary/facts/engagement_delta.py)、[facts/visual_desc.py](../sbmachine/commentary/facts/visual_desc.py)、`spatial_*` / `tactic_*` / `process_*` / `narrative_facts.py` |
+| 剧本编写与定向修订（P3b） | [架构 §4.2](architecture.md#42-剧本编写与定向修订p3bcommentarystyle) | [style/style.py](../sbmachine/commentary/style/style.py)（`run_phase3b_direct`）、[style/round_facts.py](../sbmachine/commentary/style/round_facts.py)、[style/cloud_prompts.py](../sbmachine/commentary/style/cloud_prompts.py)、[style/density.py](../sbmachine/commentary/style/density.py)、[style/draft_revision.py](../sbmachine/commentary/style/draft_revision.py)；子进程入口 [phase_semantic.py](../sbmachine/phase_semantic.py)（P3a→P3b 同进程）与独立修订入口 [phase3b_revise_cli.py](../sbmachine/phase3b_revise_cli.py) |
+| 选版编辑（P3c） | [架构 §4.3](architecture.md#43-选版编辑与局部修复p3ccommentaryediting) | [editing/llmc.py](../sbmachine/commentary/editing/llmc.py)（`run_phase3c`）、[editing/passthrough.py](../sbmachine/commentary/editing/passthrough.py)、[editing/match_editor.py](../sbmachine/commentary/editing/match_editor.py)、[editing/round_editor.py](../sbmachine/commentary/editing/round_editor.py)、[editing/local_rearrange.py](../sbmachine/commentary/editing/local_rearrange.py)、[editing/options_contract.py](../sbmachine/commentary/editing/options_contract.py)、[editing/legal_coverage.py](../sbmachine/commentary/editing/legal_coverage.py)、[editing/speech_measure.py](../sbmachine/commentary/editing/speech_measure.py)；独立入口 [phase3c_cli.py](../sbmachine/phase3c_cli.py) |
+| TTS 合成与排程（P4a） | [架构 §5.1](architecture.md#51-tts-合成与联合排程p4amediasynthesizepy) | [media/synthesize.py](../sbmachine/media/synthesize.py)（`synthesize_content_options`）、[audio_service/gpt_sovits_client.py](../audio_service/gpt_sovits_client.py)、[audio_service/emotion.py](../audio_service/emotion.py) |
+| 混流出片（P4b） | [架构 §5.2](architecture.md#52-严格切片与混流出片p4bmediamuxpy--mediapy) | [media/mux.py](../sbmachine/media/mux.py)（`mux_rounds`）、[media/media.py](../sbmachine/media/media.py)、[media/probe.py](../sbmachine/media/probe.py)、[media/clock.py](../sbmachine/media/clock.py)、[media/av.py](../sbmachine/media/av.py)、[media/operations.py](../sbmachine/media/operations.py) |
+| 云调用层 `inference/` | [架构 §7](architecture.md#7-云端调用层inference) | [inference/protocol.py](../sbmachine/inference/protocol.py)、[inference/adapter.py](../sbmachine/inference/adapter.py)、[inference/cache.py](../sbmachine/inference/cache.py)、[inference/memory.py](../sbmachine/inference/memory.py)、[inference/shim.py](../sbmachine/inference/shim.py)、[inference/llma.py](../sbmachine/inference/llma.py)、[inference/llmb.py](../sbmachine/inference/llmb.py) |
+| 总编排、事务与托管 `pipeline/` + `runtime/` | [架构 §8–§11](architecture.md#8-领域分包与依赖方向) | [run_all.py](../sbmachine/run_all.py)、[pipeline/context.py](../sbmachine/pipeline/context.py)、[pipeline/preflight.py](../sbmachine/pipeline/preflight.py)、[pipeline/stage_contracts.py](../sbmachine/pipeline/stage_contracts.py)、[pipeline/display.py](../sbmachine/pipeline/display.py)、[pipeline/progress_state.py](../sbmachine/pipeline/progress_state.py)、[runtime/artifacts.py](../sbmachine/runtime/artifacts.py)、[runtime/services.py](../sbmachine/runtime/services.py)、[runtime/services_compose.py](../sbmachine/runtime/services_compose.py)、[runtime/events.py](../sbmachine/runtime/events.py) |
 
-## Phase3a 规则层边界
+**分诊定位口诀**：回合号错或整体偏轴查预处理与自动对轴；事实缺漏或空间/战术条目异常查 P3a；台词风格、表达意图与空档补写查 P3b；正文排序、冲突重排与权限查 P3c；实测时长、倍速、槽位与音画混流查 P4a/P4b。
 
-本项目将“规则层”正式定义为 **Phase3a 的前半段**，不把它归入 Phase2，也不把它视为 LLM-A 的隐式能力。它的输入是 Phase2 已完成的 DEM/语义事实，输出是每个窗口唯一、可审计的规则计划和事实投影。
+---
 
-```text
-Phase2
-  rounds_with_yolo_semantic.json
-  （时间轴、玩家、击杀、道具、C4 等事实）
-      |
-      v
-Phase3a 规则层
-  scene_context + commentary_planner + hype/空间/战术确定性规则
-  -> CommentaryPlan / selected_actions / required_facts / fact_anchors
-      |
-      v
-Phase3a 中性稿生成
-  LLM-A、未来的小模型或 rule_template
-  -> neutral
-      |
-      v
-  Phase3b 风格化 -> Phase3c 渲染交接（当前仅产出并校验 render package）
-  Phase4 当前仍读取 commentary v2/v3
-```
+## 三条硬口径
 
-这里有三个必须保持的边界：
+1. **交接合同**：机械运转四步之间严格通过单一交接文件衔接，下游只读上游交付的那一份文件：
+   ```text
+   预处理 ──── sbmachine/p0_segments.json         帧分类平滑后的粗切边界
+   粗切片 ──── sbmachine/p1_rough_segments.json   粗切片段清单与源视频路径
+   人工选择 ── <场次>.p2-selection.json            勾选、顺序、局号、合并与拆分
+   自动对轴 ── sbmachine/p2_handoff.json          每段的读数与对齐结论（清单线正式交接产物）
+   ```
+   清单模式下局号以人工提交为准，上游粗片自带局号不参与编排，比分识别关闭。
 
-1. **Phase2 完成不等于规则层完成。** Phase2 只负责产生和校验事实中继；它不会决定当前窗口讲击杀、道具、局面状态还是静默。
-2. **LLM-A 不触发规则层，也不拥有规则层。** 当前 `run_phase3a()` 先逐窗运行 `build_window_rule_projection()`/`plan_window()`，形成 `_WindowRequest`，再提交 LLM-A 请求（见 `sbmachine/phase3a_analyst.py:1021` 与 `:1136`）。模型只能消费白名单 projection，不能从原始 players/events 重新猜事实。
-3. **“规则层完成”的判据是计划已形成。** 对窗口而言，至少应已有 `commentary_plan`、选中的 action、required facts 和 anchors；中性句 `neutral` 是之后的文字表达，不是规则判断本身。
+2. **识别与模型口径**：文字识别固定使用 PP-OCRv6 small（权重与词典均显式配置路径，构造后禁止中途切换，缺文件 fail-closed）；HUD 检测在工作台合流线使用 `best3` 权重并走计时框直读；更换检测模型或词表时必须对类名过滤路由做全量审计。
 
-当前 `run_all`/`phase_semantic` 的生产路径即使把 `analyst_backend` 配为 `api`，也只是把中性稿模型调用放到云端，规则层仍在同一个 Phase3a 调用之前完成。独立的 `run_llma_api.py`/`run_cloud_phase3a()` 也遵守“先构造全部窗口 projection，再调用云端模型”的顺序，但它是另一条回合级入口，不改变规则层的归属。
+3. **兜底与减法口径**：减法只在第一阶段（自动对轴）出口执行一次——无法建立可信映射的区间撤出主线并原位标为不确定，不猜测硬凑；补位只给段到 DEM 的映射与原始 DEM 数据，不解读、不删除。
 
-未来用小模型替代 LLM-A 时，小模型应放在上图“Phase3a 中性稿生成”位置，输入规则层 projection、输出 neutral；它不应接管选题、事件去重、事实资格或静默决策。若模型开始承担这些判断，就不再是 LLM-A 的替换，而是未经批准地把规则层迁移回模型。
+---
 
-## 近期机制变更（2026-08-17）
+## 合同与机制速查
 
-- **强事实依据模式总开关**：`semantic.strong_fact_mode`（默认 `false`=全面相信 LLM）统一控制 B0 `unexpected_fact`（`phase3b_prompt.validate_style_commentary` 参数 `strong_fact_mode`）与 C3 事实作用域（`phase3c_llmc.check_fact_scope`）两个门禁；空稿/情绪标签/预算硬线（B 1.5x / C 1.25x）等运行基础门禁不受开关影响，始终生效。详见 `modules/phase3c.md` 与 `known_discrepancies.md` E12。
-- **LLM-C 压缩指令**：`_LLMC3_SYSTEM` 7 条硬性规则（压缩优先、不扩写/不翻译/不补充、黑话原样保留、逐窗独立返回），请求携带 `source_length_chars` 限制每单元输出字数。
-- **C3 实体检查升级**：阵营（teams）不再拦截；选手实体改为混合 token（字母+数字整体提取）+ leet 规范化（`dev1ce`↔`device`）；武器数字后缀（`AK47` 等）放行；地点/武器/数字词表检查保留。
-- **进度可视化**：`display.py` / `progress_events.py` 的 `phase3c` 阶段接线（`_STAGE_ORDER` / `_STAGES` / 中文标签 "Phase3c LLM-C 润色"）。
+| 产物 / 机制 | 现行版本或配置键 | 核心要点 |
+|---|---|---|
+| 回合事实流（P3a） | `p2_round_facts_v2` | 确定性构建；六字段事实投影 + 逐局 `rule_basis` 登记；可选叠加 `engagement` 与 `visual_desc` |
+| 剧本编写请求（P3b） | `cloud_round_script_request_v6` / `v7` | `v6` 为 `standard` 赛事风，`v7` 为 `entertainment` 娱乐风；整回合事实直达，支持 `requires_candidate_ids` 承接 |
+| 剧本草稿包（P3b） | `llmb_draft_package_v5` | 事实快照 + 验收候选 + 遗漏账本 + `gate_notes`；可选后置 `draft_revision` 空档补写 |
+| 表达意图 | `expression` 四词 | `从容叙述` / `克制调侃` → `平述`；`紧张推进` → `激动`；`爆发赞叹` → `惊叹`。写稿声明，选版透传，程序仅做确定性映射与漏填兜底 |
+| 选版编辑请求（P3c） | `off` / `match` (`llmc_match_patch_request_v2`) / `round` (`llmc_round_options_request_v3`) | 默认 `editor: "off"` 程序组包；`match` 做整场稀疏一致性补丁；`local_r` 按预计口播秒数修局部时间冲突 |
+| 内容选项包（P3c） | `commentary_content_options_v1` | 封存正文、来源、顺序、依赖与显式权限，附 `legal_coverage` 稿层覆盖账；零 TTS 合成 |
+| 渲染包（P4a） | `commentary_render_package_v5`（兼容 `v3`/`v4`） | 选择账本、实测 WAV 资产与最终槽位绑定；单局失败不撤销好回合的已提交 checkpoint |
+| 并发总闸 | `semantic.p3_concurrency` | P3a 在线视觉、P3b 写稿与修订、P3c 选版及云端 API 全局信号量共享同一并发上限（1–32） |
+| 交付校验原则 | 结构可消费校验 | 预检只验结构、时间基、回合标识与可消费字段，不做全线内容摘要/溯源哈希比对；P3 不因 LLM 生成质量直接报错退出 |
+| 交付状态三维度 | 分开核算 | 阶段可消费性、模型状态、整批完整性（`run_manifest.json` 的 `status`/`publishable`）互不替代 |
 
-## 归档说明
+运行行为始终以源码与当前生效配置为准；文档与实现存在偏差时，以上表所列代码入口核对并同步回改文档。
 
-当前提交只跟踪根级和 `modules/` 下的维护文档；历史 `docs/plan/`、`docs/done/`、`docs/report/` 路径已移除或被忽略，不作为仓库内文档链接使用。
+---
 
-## 维护约定
+## 其他参考材料
 
-- 只登记已由代码/配置/测试确认的事实，不把猜测写成现状。
-- 内部实现变化但对外契约未变时，不必更新文档。
-- 若改动了架构、接口、配置、运行方式或长期设计决策，须同步对应文档并在 `known_discrepancies.md` 追加/勾销条目。
-- `phase3_commentary_final_plan.md` 是 Phase3 唯一权威，模块文档不得与之矛盾或恢复被否决的分支。
+| 材料 | 位置 |
+|---|---|
+| 自动对轴语义 JSON 结构样例 | [rounds_with_yolo_semantic.json](rounds_with_yolo_semantic.json) |
+| 地图模板、战术书与选手外号数据规范 | [阅读与排查指引](order.md) |

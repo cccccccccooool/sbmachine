@@ -1,0 +1,1007 @@
+{
+  "version": 1,
+  "map": "de_cache",
+  "tactics": [
+    {
+      "id": "t_intel_cache_001",
+      "label": "第二时间反清 B 厅",
+      "hint": "第二时间用深烟封住 B 厅入口，队友从高点给闪后跟进反清 B 厅。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            1,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_002",
+      "label": "A 区双架上高点",
+      "hint": "双架把狙击手送上 A 大高点架枪。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ABoost",
+              "AHalls",
+              "AMain",
+              "AStairs",
+              "BombsiteA",
+              "Catwalk",
+              "Cubby",
+              "ForkLift",
+              "Garage",
+              "Highway",
+              "Ladder",
+              "Lockers",
+              "LongA",
+              "OutsideA",
+              "Quad",
+              "Squeaky",
+              "Truck"
+            ]
+          },
+          "count": [
+            2,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_003",
+      "label": "B 区双架/三架高点",
+      "hint": "B 区双架或三架抢高点架枪。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            2,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_004",
+      "label": "手枪局出中夹 A-311",
+      "hint": "手枪局三人出中、一人 A 大、一人 B 侧牵制，中路与 A 大合围 A 点。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Bear",
+              "Boost",
+              "Connector",
+              "Corner",
+              "ElectricalBox",
+              "Mid",
+              "MidRoof",
+              "Middle",
+              "Sandbags",
+              "Vents"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "ABoost",
+              "AHalls",
+              "AMain",
+              "AStairs",
+              "BombsiteA",
+              "Catwalk",
+              "Cubby",
+              "ForkLift",
+              "Garage",
+              "Highway",
+              "Ladder",
+              "Lockers",
+              "LongA",
+              "OutsideA",
+              "Quad",
+              "Squeaky",
+              "Truck"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_005",
+      "label": "手枪局 Fake 中夹 A-32",
+      "hint": "三中两 B 先做假打姿态，随后全员经中路夹 A。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Bear",
+              "Boost",
+              "Connector",
+              "Corner",
+              "ElectricalBox",
+              "Mid",
+              "MidRoof",
+              "Middle",
+              "Sandbags",
+              "Vents"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_006",
+      "label": "anti-eco 四火爆 B-41",
+      "hint": "四人走 B 厅，四颗火覆盖 B 点后进点。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            4,
+            4
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Bear",
+              "Boost",
+              "Connector",
+              "Corner",
+              "ElectricalBox",
+              "Mid",
+              "MidRoof",
+              "Middle",
+              "Sandbags",
+              "Vents"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_007",
+      "label": "A 大静音偷首杀-41",
+      "hint": "四人沿 A 大坡道静音摸近抢首杀，一人他侧策应。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "ABoost",
+              "AHalls",
+              "AMain",
+              "AStairs",
+              "BombsiteA",
+              "Catwalk",
+              "Cubby",
+              "ForkLift",
+              "Garage",
+              "Highway",
+              "Ladder",
+              "Lockers",
+              "LongA",
+              "OutsideA",
+              "Quad",
+              "Squeaky",
+              "Truck"
+            ]
+          },
+          "count": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_008",
+      "label": "B 爆弹-50",
+      "hint": "全员 B 区爆弹进点下包。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_009",
+      "label": "晚局夹 B-32",
+      "hint": "残局时段三人 B 厅、两人中路合围 B 点。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Bear",
+              "Boost",
+              "Connector",
+              "Corner",
+              "ElectricalBox",
+              "Mid",
+              "MidRoof",
+              "Middle",
+              "Sandbags",
+              "Vents"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_010",
+      "label": "夹 A-32/41",
+      "hint": "三人中路、两人 A 大夹 A；配套道具含山上灭火烟、中路闪、A 小火与 A 区启动烟闪。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Bear",
+              "Boost",
+              "Connector",
+              "Corner",
+              "ElectricalBox",
+              "Mid",
+              "MidRoof",
+              "Middle",
+              "Sandbags",
+              "Vents"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "ABoost",
+              "AHalls",
+              "AMain",
+              "AStairs",
+              "BombsiteA",
+              "Catwalk",
+              "Cubby",
+              "ForkLift",
+              "Garage",
+              "Highway",
+              "Ladder",
+              "Lockers",
+              "LongA",
+              "OutsideA",
+              "Quad",
+              "Squeaky",
+              "Truck"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_011",
+      "label": "第一时间出中-32",
+      "hint": "开局第一时间三人抢中路。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Bear",
+              "Boost",
+              "Connector",
+              "Corner",
+              "ElectricalBox",
+              "Mid",
+              "MidRoof",
+              "Middle",
+              "Sandbags",
+              "Vents"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_012",
+      "label": "第二时间出中-32",
+      "hint": "默认消耗后第二时间三人中路发力。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Bear",
+              "Boost",
+              "Connector",
+              "Corner",
+              "ElectricalBox",
+              "Mid",
+              "MidRoof",
+              "Middle",
+              "Sandbags",
+              "Vents"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_013",
+      "label": "T 默认（集合点 A Main）-221",
+      "hint": "默认五槽分工——两人守 B Main 探 CT 是否早期前推 Gate（一人兼拿 Ruins），两人拿中路守住并以道具取 Mid 与 Connector，一人拿 A Main 守住；全队向 A Main 集合再选点。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Bear",
+              "Boost",
+              "Connector",
+              "Corner",
+              "ElectricalBox",
+              "Mid",
+              "MidRoof",
+              "Middle",
+              "Sandbags",
+              "Vents"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "ABoost",
+              "AHalls",
+              "AMain",
+              "AStairs",
+              "BombsiteA",
+              "Catwalk",
+              "Cubby",
+              "ForkLift",
+              "Garage",
+              "Highway",
+              "Ladder",
+              "Lockers",
+              "LongA",
+              "OutsideA",
+              "Quad",
+              "Squeaky",
+              "Truck"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_014",
+      "label": "B 点 Fast Vents＋B Main 夹 B",
+      "hint": "道具序——Mid 烟（进 Vents 前扔）、CT Spawn 烟；两人走 B Main、三人经 Mid 进 Vents 再转 Checkers，两路同时进 B。下包点与守包来源未说明。触发为 CT 过度转 Mid 或堆 A 时，常基于已有 Mid 控制，亦可晚回合使用。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Bear",
+              "Boost",
+              "Connector",
+              "Corner",
+              "ElectricalBox",
+              "Mid",
+              "MidRoof",
+              "Middle",
+              "Sandbags",
+              "Vents"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_015",
+      "label": "CT 阵型 1-2-2",
+      "hint": "Quad 一人单 A 锚点，在包点后箱看 A Main 与 Squeaky、求生优先；中路两人——Connector 一人守 Z 与 Connector 并向两点拉出，Highway 一人覆盖 Highway、防无声 Mid-to-A 夹击并作 A 的第一支援；B 区两人——Headshot 一人作锚点拖延 B Main 进入，Checkers 一人守 Checkers 与 Vents 夹击路线、与包点交叉。适用：中路常驻两人，中路不白送。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ABoost",
+              "AHalls",
+              "AMain",
+              "AStairs",
+              "BombsiteA",
+              "Catwalk",
+              "Cubby",
+              "ForkLift",
+              "Garage",
+              "Highway",
+              "Ladder",
+              "Lockers",
+              "LongA",
+              "OutsideA",
+              "Quad",
+              "Squeaky",
+              "Truck"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Bear",
+              "Boost",
+              "Connector",
+              "Corner",
+              "ElectricalBox",
+              "Mid",
+              "MidRoof",
+              "Middle",
+              "Sandbags",
+              "Vents"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_016",
+      "label": "CT 阵型 2-1-2",
+      "hint": "A 区两人——Quad 一人在 Squeaky 与 Quad 侧包点后看 A Main 与 Squeaky，Highway 一人在 Truck 侧远程看包点与 Highway、与 Quad 交叉；中路一人守 White Box（常 AWP，白箱或旁沙袋）；B 区两人——Headshot 锚点一人、Checkers 一人。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ABoost",
+              "AHalls",
+              "AMain",
+              "AStairs",
+              "BombsiteA",
+              "Catwalk",
+              "Cubby",
+              "ForkLift",
+              "Garage",
+              "Highway",
+              "Ladder",
+              "Lockers",
+              "LongA",
+              "OutsideA",
+              "Quad",
+              "Squeaky",
+              "Truck"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Bear",
+              "Boost",
+              "Connector",
+              "Corner",
+              "ElectricalBox",
+              "Mid",
+              "MidRoof",
+              "Middle",
+              "Sandbags",
+              "Vents"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_017",
+      "label": "A 点回防",
+      "hint": "经 Highway、CT Spawn、A Main 三路回防 A；首道具为燃烧弹封默认包点（Truck 侧）、闪与烟配合；先清 Forklift，进包点前先查 Highway。保枪线无来源给出。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_018",
+      "label": "B 点回防（变体一：Heaven＋CT Spawn）",
+      "hint": "两人经 Heaven 与 CT Spawn 同时进 B；首道具为燃烧弹封 back site（Heaven 外扔）、烟封 Checkers 把守包者打出战斗，再闪后进点；先清 Checkers。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_019",
+      "label": "B 点回防（变体二：Mid＋Vents 绕 B Main）",
+      "hint": "两人经 Mid 与 Vents 绕向 B Main 回防 B；首道具为侧翼闪，早则燃烧弹封包点（Heaven 扔）、烟封 Vents 保 CT 侧入口；先清位置来源未注明。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_m020",
+      "label": "A 点 A Main＋Squeaky 爆弹",
+      "hint": "道具序——Quad 烟（切 Highway 与 Truck 视线）、Highway 烟（隔离中路支援）、Forklift 火、Quad 火、A Main 上方闪（或 Squeaky pop flash 替代）；道具先行，A Main 组与 Squeaky 玩家借同一颗闪同时拉出清点。下包点在 Default A；守包散 A Main、Forklift、Squeaky，不站包点。触发为标准 A，Highway 被控或被烟时最强。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "ABoost",
+              "AHalls",
+              "AMain",
+              "AStairs",
+              "BombsiteA",
+              "Catwalk",
+              "Cubby",
+              "ForkLift",
+              "Garage",
+              "Highway",
+              "Ladder",
+              "Lockers",
+              "LongA",
+              "OutsideA",
+              "Quad",
+              "Squeaky",
+              "Truck"
+            ]
+          },
+          "count": [
+            5,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_m021",
+      "label": "Mid-to-A 夹 A（经 Highway）",
+      "hint": "道具序——Connector 烟（开局 T 出生扔，封 Z 与 Connector）、Highway 烟（Garage 外扔至 Truck 与 Default 附近）、Forklift 火、晚 Connector 烟（拿点后从 Truck 扔，断转点）；赢中路后中路组经 Highway、A Main 组同时机前推，两路同打 A。下包点来源未给出；守包以晚烟断后，Highway 留人冻住 A 侧转点者。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "ABoost",
+              "AHalls",
+              "AMain",
+              "AStairs",
+              "BombsiteA",
+              "Catwalk",
+              "Cubby",
+              "ForkLift",
+              "Garage",
+              "Highway",
+              "Ladder",
+              "Lockers",
+              "LongA",
+              "OutsideA",
+              "Quad",
+              "Squeaky",
+              "Truck"
+            ]
+          },
+          "count": [
+            5,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_cache_m022",
+      "label": "B 点 B Main＋Checkers 爆弹",
+      "hint": "道具序——Heaven 烟（Sun Room 扔）、CT Spawn 烟（Sun Room 扔，断快速转点）、Checkers 火、Headshot 火、B Main 闪（第一次拉出前）；必须先烟 Heaven，B Main 与 Checkers 两路分头进，依次清 B Main 箱子、Checkers、Headshot 与 Close Left，再清包点箱子。下包点在 Default B；守包一人看 CT、一人守 Checkers、一人随时备 Heaven。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BHalls",
+              "BMain",
+              "BackHall",
+              "BombsiteB",
+              "Checkers",
+              "Headshot",
+              "Heaven",
+              "OutsideB",
+              "Rafters",
+              "SunRoom",
+              "Toxic",
+              "TreeRoom"
+            ]
+          },
+          "count": [
+            5,
+            null
+          ]
+        }
+      ]
+    }
+  ]
+}

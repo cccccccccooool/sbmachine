@@ -1,0 +1,1666 @@
+{
+  "version": 1,
+  "map": "de_dust2",
+  "tactics": [
+    {
+      "id": "t_a_long_short_setup",
+      "label": "A大与小道两路布置",
+      "hint": "T方A大与小道均有人布置，形成两路站位；不把同时站位当成夹击已成功。",
+      "side": "T",
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "LongA",
+              "ExtendedA"
+            ]
+          },
+          "count": [
+            1,
+            null
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Catwalk",
+              "ShortStairs"
+            ]
+          },
+          "count": [
+            1,
+            null
+          ]
+        }
+      ],
+      "priority": 10
+    },
+    {
+      "id": "t_b_tunnel_doors_setup",
+      "label": "B通与B门两侧布置",
+      "hint": "T方B通与B门方向均有人布置，具备两侧站位；不等于已经完成夹击。",
+      "side": "T",
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            1,
+            null
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "Hole"
+            ]
+          },
+          "count": [
+            1,
+            null
+          ]
+        }
+      ],
+      "priority": 10
+    },
+    {
+      "id": "t_flash_pair_5s",
+      "label": "短时间连续交闪",
+      "hint": "T方过去5秒至少投出两颗闪光弹，可讲连续交闪；不等于对手已受闪。",
+      "side": "T",
+      "when": [
+        {
+          "kind": "event_count",
+          "event": "utility_throw",
+          "actor_side": "T",
+          "types_any": [
+            "flash"
+          ],
+          "window_sec": 5,
+          "count": [
+            2,
+            null
+          ]
+        }
+      ],
+      "priority": 10
+    },
+    {
+      "id": "t_intel_dust2_001",
+      "label": "手枪局放中清 A 小-302",
+      "hint": "手枪局放空中路，三人 A 点清 A 小、两人守 B。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_002",
+      "label": "手枪局重 A 大-311",
+      "hint": "手枪局三人重 A 大。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_003",
+      "label": "手枪局重 A-32",
+      "hint": "手枪局三人 A 点配烟闪雷、两人 B。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_004",
+      "label": "手枪局第一时间清中远-311",
+      "hint": "手枪局三人第一时间清中远。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_005",
+      "label": "手枪局重中路-50",
+      "hint": "手枪局全员压中路清中远。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_006",
+      "label": "手枪局重中-41",
+      "hint": "手枪局四人重中路。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_007",
+      "label": "手枪局重中路-221",
+      "hint": "手枪局 2-2-1 布防偏中路。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_008",
+      "label": "手枪局重中（青训）-311",
+      "hint": "中门近点放双枪，第二时间再推 B1。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_009",
+      "label": "手枪局重两边-302",
+      "hint": "手枪局放弃中路、两边加重（与条目 13 同编码、意图不同）。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_010",
+      "label": "第一时间双火控 A 门内",
+      "hint": "第一时间两颗火封 A 门内，兼防第二时间出 A 门。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            2,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_011",
+      "label": "第一时间强控 A 门-401",
+      "hint": "四人第一时间强控 A 门。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            4,
+            4
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_012",
+      "label": "第一时间双人顶 A 门与 A 小反清",
+      "hint": "两人前顶 A 门与 A 小做反清。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_013",
+      "label": "第 1.5 时间清 A 门",
+      "hint": "开局约 15 秒后三人清 A 门。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_014",
+      "label": "第一时间清 B2（B2 双人展开）-2111",
+      "hint": "两人 B2 展开、其余各占一路清点。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_015",
+      "label": "第一时间清中远-311",
+      "hint": "三人第一时间清中远。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_016",
+      "label": "第一时间狙步推中远-311",
+      "hint": "狙步协同三人推中远。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_017",
+      "label": "第二时间清 A 门内外-302",
+      "hint": "第二时间三人清 A 门内与门外。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_018",
+      "label": "第二时间双火反清 A 小-302",
+      "hint": "两颗火封 A 小后反清。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_019",
+      "label": "第二时间动态清 A 大/A 小-302",
+      "hint": "据信息在 A 大与 A 小之间动态调整反清。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_020",
+      "label": "第 1.5 时间夹 B2-41",
+      "hint": "B 包先丢藏烟闪，B1 同步夹 B2。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            4,
+            4
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_021",
+      "label": "第二时间清中路-50",
+      "hint": "全员第二时间清中路，清完转保 A 大。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_022",
+      "label": "第二时间清 A 小与 Xbox-32",
+      "hint": "三人清 A 小与 Xbox、两人 B 侧。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_023",
+      "label": "第二时间 A 小双架炸烟清-32",
+      "hint": "A 小双架配合爆炸物炸开 A 小烟后清点。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_024",
+      "label": "第二时间炸烟清 A 小-32",
+      "hint": "炸开 A 小烟后清 A 小。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_025",
+      "label": "T 默认（集合点 Xbox）-212",
+      "hint": "默认五槽分工——一人拿 Long 守住、一人拿下 A Short 守住（A 侧两人），两人拿 Mid 守 Xbox，一人拿 Lower Tunnels 守住；全队向 Xbox 集合再选点，A 组只在 Long 与 Mid 受控后才在 Short 集合。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_026",
+      "label": "Mid-to-Short 夹 A（带 Long）",
+      "hint": "道具序——Xbox 烟（T 出生扔，任何人过 Mid 前必须落地）、Catwalk 扔 CT Spawn 交叉烟、A Short 支援闪、Goose 火；两人借 Xbox 烟上 Catwalk，Short 侧落包点、Long 侧同时推进，两路同打 A。下包点在 A 平台；守包散布同 A 点常规。触发为已拿到 Mid 控制后。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            2,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_027",
+      "label": "B 点 Upper Tunnels 快打",
+      "hint": "道具序——B Doors 烟（Upper Tunnels 扔、飞行时间长最先扔）、B Window 烟、Upper Tunnels 出口烟（封出口并灭 CT 惯常火）、出口上方闪；三烟一闪后全员同出 Upper Tunnels，转点到达前拿下包点。下包点在大箱后（盖 tunnel 出口）；守包 tunnels 与包点交叉火力，一人看 Mid-to-B 与 Window。触发为快打抢转点前，CT 的 AWP 已在 Long 露面时最强；亦可 2–3 人 eco 变体。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_028",
+      "label": "CT 阵型 2-1-2",
+      "hint": "Long 一人（常 AWP）守 Long 不过探 Long Doors、劣势回落 Pit；A Short 一人挡 Short 与 Mid-to-A 并帮 Mid、按需转点；中路一人看 Mid Doors、Lower 与 Catwalk，早报 Mid-to-B 夹击；B 区两人——Window 拿早期 tunnel 信息与锚点交叉，Upper Tunnels 锚点在包点掩体后守出口、拖延报点等转点。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_029",
+      "label": "CT 阵型 3-1-1（A／Long 控制）",
+      "hint": "Long 两人道具协同早期争 Long，赢下或拖住后一人回转、一人留守；A Short 一人守 Short 与 Catwalk 保 A 两条 lane 有人；中路单人拿信息；B 区单锚点用烟火拖延不求杀。适用：早期否掉 A 与 Long、逼 T 进 Mid 与 B；代价是道具消耗大、B 怕快 tunnel 冲。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "MidDoors",
+              "Middle",
+              "Side",
+              "TRamp",
+              "TopofMid"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_030",
+      "label": "A 点回防（2 人）",
+      "hint": "两人经 CT Spawn 与 A Short 回防 A；首道具为燃烧弹封默认包点（Catwalk 扔、先在身前铺烟），再用 pop-flash 越包点。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_031",
+      "label": "B 点回防（2 人）",
+      "hint": "两人经 B Doors 与 B Window 回防 B；首道具烟封 Upper Tunnels（CT Mid 扔、隔离包点外的 T），再闪进点；先清 Upper Tunnels，回防以烟隔离而非逐个清掉。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_m035",
+      "label": "A Long 爆弹",
+      "hint": "道具序——Long Doors 烟（T 出生扔、落门外拐角）、出手前闪、CT Spawn 交叉烟、A Car 火、Goose 火；闪过 Long Doors 进点，赢下或避开 Pit 的枪线。下包点在 A 平台箱后（Long 可见点）；守包散开 Goose、Long Pit、Elevator、Short 角，不堆包点。触发为 T 有好 Long 出生时。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "ARamp",
+              "BombsiteA",
+              "ExtendedA",
+              "LongA",
+              "LongDoors",
+              "OutsideLong",
+              "Pit",
+              "UnderA"
+            ]
+          },
+          "count": [
+            5,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_dust2_m036",
+      "label": "Mid-to-B 夹 B",
+      "hint": "道具序——CT Mid 双烟（Xbox 扔、盖 CT 一侧）、B Window 烟、B Doors 烟、Mid Doors 闪；Mid 组借 CT Mid 烟经 B Doors 进，Upper Tunnels 组同时出，两路夹 B。下包点在大箱后；守包 tunnels 与包点交叉，一人看 Mid 与 Window。触发为 CT 向 Short 过度转点或 B 被孤立时。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BDoors",
+              "BombsiteB",
+              "Hole",
+              "LowerTunnel",
+              "OutsideTunnel",
+              "TunnelStairs",
+              "UpperTunnel"
+            ]
+          },
+          "count": [
+            5,
+            null
+          ]
+        }
+      ]
+    }
+  ]
+}

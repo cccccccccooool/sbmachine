@@ -1,0 +1,725 @@
+{
+  "version": 2,
+  "map_name": "de_dust2",
+  "source": {
+    "method": "manual_bootstrap_from_demoinfocs_ticks",
+    "parser_field": "Player.LastPlaceName / m_szLastPlaceName",
+    "manual_review_required": true,
+    "manual_reviewed": false,
+    "review_scope": "labels_only",
+    "label_audit": "cs2-intel-step2/dust2-callouts.md; samples: fix055-parsed-demo-20261124/callouts.json",
+    "topology_review": "pending; directed_transitions empty and must not drive spatial focus"
+  },
+  "callouts": {
+    "ARamp":        { "zh": "A斜坡",       "layer": "L1", "level": 1, "samples": 777, "area": "A区" },
+    "BDoors":       { "zh": "B门",           "layer": "L1", "level": 1, "samples": 709, "area": "B区" },
+    "BombsiteA":    { "zh": "A包点",       "layer": "L1", "level": 1, "samples": 1095, "area": "A区" },
+    "BombsiteB":    { "zh": "B包点",       "layer": "L1", "level": 1, "samples": 4457, "area": "B区" },
+    "CTSpawn":      { "zh": "警家",         "layer": "L1", "level": 1, "samples": 9632, "area": "警家" },
+    "Catwalk":      { "zh": "小道",         "layer": "L1", "level": 1, "samples": 1797, "area": "A小道" },
+    "ExtendedA":    { "zh": "",             "layer": "L1", "level": 1, "samples": 1457, "area": "A区" },
+    "Hole":         { "zh": "",             "layer": "L1", "level": 1, "samples": 207, "area": "B区" },
+    "LongA":        { "zh": "A大",          "layer": "L1", "level": 1, "samples": 3157, "area": "A区" },
+    "LongDoors":    { "zh": "A门",          "layer": "L1", "level": 1, "samples": 1844, "area": "A区" },
+    "LowerTunnel":  { "zh": "隧道下方",     "layer": "L0", "level": 0, "samples": 1020, "area": "B区" },
+    "MidDoors":     { "zh": "中门",         "layer": "L1", "level": 1, "samples": 3307, "area": "中路" },
+    "Middle":       { "zh": "中路",         "layer": "L1", "level": 1, "samples": 912, "area": "中路" },
+    "OutsideLong":  { "zh": "",             "layer": "L1", "level": 1, "samples": 1185, "area": "A区" },
+    "OutsideTunnel": { "zh": "",            "layer": "L1", "level": 1, "samples": 596, "area": "B区" },
+    "Pit":          { "zh": "A大坑",        "layer": "L0", "level": 0, "samples": 107, "area": "A区" },
+    "ShortStairs":  { "zh": "A小道",        "layer": "L1", "level": 1, "samples": 1287, "area": "A小道" },
+    "Side":         { "zh": "",             "layer": "L1", "level": 1, "samples": 14, "area": "中路" },
+    "TRamp":        { "zh": "斜坡",         "layer": "L1", "level": 1, "samples": 133, "area": "中路" },
+    "TSpawn":       { "zh": "匪家",         "layer": "L1", "level": 1, "samples": 9211, "area": "匪家" },
+    "TopofMid":     { "zh": "",             "layer": "L1", "level": 1, "samples": 1345, "area": "中路" },
+    "TunnelStairs": { "zh": "",             "layer": "L1", "level": 1, "samples": 402, "area": "B区" },
+    "UnderA":       { "zh": "暗道",           "layer": "L1", "level": 1, "samples": 1928, "area": "A区" },
+    "UpperTunnel":  { "zh": "B通",          "layer": "L1", "level": 1, "samples": 3248, "area": "B区" }
+  },
+  "directed_transitions":   [
+    {
+      "from": "CTSpawn",
+      "to": "UnderA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 157,
+      "source": "observed"
+    },
+    {
+      "from": "CTSpawn",
+      "to": "MidDoors",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 128,
+      "source": "observed"
+    },
+    {
+      "from": "UnderA",
+      "to": "LongA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 119,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideTunnel",
+      "to": "UpperTunnel",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 98,
+      "source": "observed"
+    },
+    {
+      "from": "MidDoors",
+      "to": "BDoors",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 94,
+      "source": "observed"
+    },
+    {
+      "from": "TopofMid",
+      "to": "OutsideLong",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 91,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "OutsideTunnel",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 87,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "TopofMid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 85,
+      "source": "observed"
+    },
+    {
+      "from": "TunnelStairs",
+      "to": "LowerTunnel",
+      "kind": "walk",
+      "level_delta": -1,
+      "one_way": false,
+      "samples": 83,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideLong",
+      "to": "TopofMid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 82,
+      "source": "observed"
+    },
+    {
+      "from": "ShortStairs",
+      "to": "ExtendedA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 82,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "ShortStairs",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 81,
+      "source": "observed"
+    },
+    {
+      "from": "UnderA",
+      "to": "ExtendedA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 80,
+      "source": "observed"
+    },
+    {
+      "from": "LowerTunnel",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 1,
+      "one_way": false,
+      "samples": 75,
+      "source": "observed"
+    },
+    {
+      "from": "UnderA",
+      "to": "CTSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 74,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 72,
+      "source": "observed"
+    },
+    {
+      "from": "UpperTunnel",
+      "to": "TunnelStairs",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 72,
+      "source": "observed"
+    },
+    {
+      "from": "LongA",
+      "to": "UnderA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 68,
+      "source": "observed"
+    },
+    {
+      "from": "ExtendedA",
+      "to": "ShortStairs",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 62,
+      "source": "observed"
+    },
+    {
+      "from": "MidDoors",
+      "to": "CTSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 57,
+      "source": "observed"
+    },
+    {
+      "from": "ExtendedA",
+      "to": "UnderA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 56,
+      "source": "observed"
+    },
+    {
+      "from": "LowerTunnel",
+      "to": "TunnelStairs",
+      "kind": "walk",
+      "level_delta": 1,
+      "one_way": false,
+      "samples": 54,
+      "source": "observed"
+    },
+    {
+      "from": "BDoors",
+      "to": "MidDoors",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 52,
+      "source": "observed"
+    },
+    {
+      "from": "ExtendedA",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 52,
+      "source": "observed"
+    },
+    {
+      "from": "Hole",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 49,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "LowerTunnel",
+      "kind": "walk",
+      "level_delta": -1,
+      "one_way": false,
+      "samples": 49,
+      "source": "observed"
+    },
+    {
+      "from": "ShortStairs",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 49,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "MidDoors",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 48,
+      "source": "observed"
+    },
+    {
+      "from": "TopofMid",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 47,
+      "source": "observed"
+    },
+    {
+      "from": "ARamp",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 46,
+      "source": "observed"
+    },
+    {
+      "from": "BDoors",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 46,
+      "source": "observed"
+    },
+    {
+      "from": "LongA",
+      "to": "ARamp",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 46,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideLong",
+      "to": "LongDoors",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 44,
+      "source": "observed"
+    },
+    {
+      "from": "LongA",
+      "to": "LongDoors",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 43,
+      "source": "observed"
+    },
+    {
+      "from": "UpperTunnel",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 43,
+      "source": "observed"
+    },
+    {
+      "from": "MidDoors",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 42,
+      "source": "observed"
+    },
+    {
+      "from": "BDoors",
+      "to": "Hole",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 40,
+      "source": "observed"
+    },
+    {
+      "from": "TunnelStairs",
+      "to": "UpperTunnel",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 40,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Hole",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 39,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 36,
+      "source": "observed"
+    },
+    {
+      "from": "LongDoors",
+      "to": "LongA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 33,
+      "source": "observed"
+    },
+    {
+      "from": "TopofMid",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 33,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "ARamp",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 32,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "ExtendedA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 32,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "UpperTunnel",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 31,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "OutsideLong",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 30,
+      "source": "observed"
+    },
+    {
+      "from": "ARamp",
+      "to": "LongA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 29,
+      "source": "observed"
+    },
+    {
+      "from": "UpperTunnel",
+      "to": "OutsideTunnel",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 27,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "BDoors",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 26,
+      "source": "observed"
+    },
+    {
+      "from": "Hole",
+      "to": "BDoors",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 26,
+      "source": "observed"
+    },
+    {
+      "from": "LongDoors",
+      "to": "OutsideLong",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 26,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "UnderA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 22,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "TopofMid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 17,
+      "source": "observed"
+    },
+    {
+      "from": "LongA",
+      "to": "Pit",
+      "kind": "walk",
+      "level_delta": -1,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideLong",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 12,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideTunnel",
+      "to": "TRamp",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 12,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "TopofMid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 11,
+      "source": "observed"
+    },
+    {
+      "from": "TopofMid",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "LongA",
+      "to": "Side",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 9,
+      "source": "observed"
+    },
+    {
+      "from": "TRamp",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 9,
+      "source": "observed"
+    },
+    {
+      "from": "Side",
+      "to": "LongA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "MidDoors",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "Pit",
+      "to": "LongA",
+      "kind": "walk",
+      "level_delta": 1,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "TRamp",
+      "to": "OutsideTunnel",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideTunnel",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "Pit",
+      "to": "LongDoors",
+      "kind": "walk",
+      "level_delta": 1,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "TRamp",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "UnderA",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "LongDoors",
+      "to": "Pit",
+      "kind": "walk",
+      "level_delta": -1,
+      "one_way": false,
+      "samples": 4,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "LongA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 3,
+      "source": "observed"
+    },
+    {
+      "from": "ARamp",
+      "to": "UnderA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "MidDoors",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "MidDoors",
+      "to": "LowerTunnel",
+      "kind": "walk",
+      "level_delta": -1,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Side",
+      "to": "Pit",
+      "kind": "walk",
+      "level_delta": -1,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "UnderA",
+      "to": "ARamp",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "UpperTunnel",
+      "to": "LowerTunnel",
+      "kind": "walk",
+      "level_delta": -1,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    }
+  ]
+}

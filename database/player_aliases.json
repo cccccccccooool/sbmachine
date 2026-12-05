@@ -1,45 +1,886 @@
 {
-  "_comment": "选手绰号/昵称 RAG 库。key=demo 中的标准名，aliases=主播可能叫的绰号。Phase3 prompt 注入用。",
-  "_usage": "tools/data_clean/label_commentary_pairs.py 审核时可追加。phase3b 在 prompt 里列出绰号供模型参考。",
-
+  "_comment": "选手称谓库。key=canonical ID；spoken_aliases=经查证可念外号，进 B 写手；asr_variants=ASR 识别变体，只供对齐。",
+  "_usage": "写手侧投影 spoken_aliases 为既有 aliases 字段；ASR 侧只读 asr_variants。desc 只写称呼用法，禁写事实描述。",
   "s1mple": {
-    "aliases": ["简单", "s1", "Simple"],
-    "desc": "NaVi 传奇选手，世界顶级AWP手"
+    "spoken_aliases": [
+      "go goat",
+      "森破",
+      "大森",
+      "飞猪"
+    ],
+    "asr_variants": [
+      "simple",
+      "s1",
+      "西坡",
+      "新破",
+      "c mple",
+      "心魄",
+      "西普 o",
+      "大血"
+    ]
   },
   "donk": {
-    "aliases": ["驴", "小驴"],
-    "desc": "Spirit战队新星，超强步枪手"
+    "spoken_aliases": [
+      "洞",
+      "驴",
+      "驴哥",
+      "魔童"
+    ],
+    "asr_variants": []
   },
   "NiKo": {
-    "aliases": ["尼克", "Niko"],
-    "desc": "G2传奇选手，顶级步枪手"
+    "spoken_aliases": [
+      "尼科",
+      "老尼",
+      "虾哥"
+    ],
+    "asr_variants": []
   },
   "ZywOo": {
-    "aliases": ["小兔", "ZW"],
-    "desc": "Vitality王牌，历史级AWP手"
+    "spoken_aliases": [
+      "载物",
+      "草山羊",
+      "大番薯",
+      "地牢战神",
+      "透视"
+    ],
+    "asr_variants": [
+      "灾物",
+      "载五",
+      "财物",
+      "在物",
+      "大分说"
+    ]
   },
   "sh1ro": {
-    "aliases": ["白虎", "shiro"],
-    "desc": "Cloud9/Spirit AWP手"
+    "spoken_aliases": [
+      "西若",
+      "若子",
+      "独联体第二逃狙"
+    ],
+    "asr_variants": []
   },
   "electronic": {
-    "aliases": ["电子", "e哥"],
-    "desc": "NaVi/老队员"
+    "spoken_aliases": [
+      "电子",
+      "e哥"
+    ],
+    "asr_variants": []
   },
   "b1t": {
-    "aliases": ["bit", "小b"],
-    "desc": "NaVi步枪手"
+    "spoken_aliases": [
+      "大B哥",
+      "爆头机器"
+    ],
+    "asr_variants": []
   },
   "chopper": {
-    "aliases": ["斩波"],
-    "desc": "Spirit IGL"
+    "spoken_aliases": [
+      "超破"
+    ],
+    "asr_variants": []
   },
   "magixx": {
-    "aliases": ["魔术师"],
-    "desc": "NaVi 入组新人"
+    "spoken_aliases": [
+      "马西西"
+    ],
+    "asr_variants": []
   },
   "w0nderful": {
-    "aliases": ["w哥", "神奇"],
-    "desc": "NaVi AWP手"
+    "spoken_aliases": [
+      "王德发",
+      "小王",
+      "玩的福"
+    ],
+    "asr_variants": []
+  },
+  "gr1ks": {
+    "spoken_aliases": [],
+    "asr_variants": [
+      "griks"
+    ]
+  },
+  "tabseN": {
+    "spoken_aliases": [],
+    "asr_variants": [
+      "tabsen"
+    ]
+  },
+  "faveN": {
+    "spoken_aliases": [],
+    "asr_variants": [
+      "faven"
+    ]
+  },
+  "blameF": {
+    "spoken_aliases": [
+      "大壮"
+    ],
+    "asr_variants": [
+      "blamef"
+    ]
+  },
+  "Snax": {
+    "spoken_aliases": [
+      "波兰巨熊"
+    ],
+    "asr_variants": [
+      "snax",
+      "蛇",
+      "sex",
+      "塞克斯"
+    ]
+  },
+  "hypex": {
+    "spoken_aliases": [],
+    "asr_variants": [
+      "hypex"
+    ]
+  },
+  "JDC": {
+    "spoken_aliases": [],
+    "asr_variants": [
+      "jdc"
+    ]
+  },
+  "REZ": {
+    "spoken_aliases": [],
+    "asr_variants": [
+      "rez"
+    ]
+  },
+  "PR": {
+    "spoken_aliases": [],
+    "asr_variants": [
+      "pr"
+    ]
+  },
+  "Tauson": {
+    "spoken_aliases": [],
+    "asr_variants": [
+      "tauson"
+    ]
+  },
+  "m0NESY": {
+    "spoken_aliases": [
+      "小孩",
+      "孩神",
+      "黄色闪光"
+    ],
+    "asr_variants": []
+  },
+  "YEKINDAR": {
+    "spoken_aliases": [
+      "狂哥"
+    ],
+    "asr_variants": []
+  },
+  "SunPayus": {
+    "spoken_aliases": [
+      "太阳神",
+      "阳叔",
+      "孙支付"
+    ],
+    "asr_variants": [
+      "SunPaypal",
+      "太阳森"
+    ]
+  },
+  "HeavyGod": {
+    "spoken_aliases": [
+      "重尬",
+      "还未尬到"
+    ],
+    "asr_variants": []
+  },
+  "apEX": {
+    "spoken_aliases": [
+      "豆豆",
+      "豆叔"
+    ],
+    "asr_variants": [
+      "憨到",
+      "豆儿斯"
+    ]
+  },
+  "mezii": {
+    "spoken_aliases": [
+      "奶爸"
+    ],
+    "asr_variants": [
+      "mazy",
+      "麦子",
+      "magic",
+      "mesc",
+      "m sc",
+      "MSZB",
+      "mac"
+    ]
+  },
+  "flameZ": {
+    "spoken_aliases": [
+      "火仔"
+    ],
+    "asr_variants": [
+      "菲 MZ",
+      "痱子"
+    ]
+  },
+  "ropz": {
+    "spoken_aliases": [
+      "车主",
+      "肉铺子",
+      "紫色"
+    ],
+    "asr_variants": [
+      "车主",
+      "robs",
+      "rose",
+      "rops",
+      "车灯"
+    ]
+  },
+  "huNter-": {
+    "spoken_aliases": [
+      "表哥"
+    ],
+    "asr_variants": [
+      "hunter",
+      "亨特",
+      "亨 ter",
+      "亨特尔"
+    ]
+  },
+  "MATYS": {
+    "spoken_aliases": [
+      "马岱"
+    ],
+    "asr_variants": [
+      "马带",
+      "马袋",
+      "马在",
+      "麻袋"
+    ]
+  },
+  "NertZ": {
+    "spoken_aliases": [],
+    "asr_variants": [
+      "那儿次",
+      "nurse",
+      "内尔斯"
+    ]
+  },
+  "device": {
+    "spoken_aliases": [
+      "老汤"
+    ],
+    "asr_variants": [
+      "迪拜斯",
+      "迪维斯",
+      "底外斯",
+      "礼拜四",
+      "老汤",
+      "老唐",
+      "DY",
+      "DYS",
+      "DV",
+      "DVS",
+      "DYG"
+    ]
+  },
+  "Twistzz": {
+    "spoken_aliases": [
+      "推斯特",
+      "推斯特贼贼",
+      "发型总监",
+      "总监",
+      "披肩",
+      "宫监"
+    ],
+    "asr_variants": [
+      "总结",
+      "周瑞",
+      "总力",
+      "总将",
+      "总先",
+      "总间"
+    ]
+  },
+  "Staehr": {
+    "spoken_aliases": [
+      "野榜"
+    ],
+    "asr_variants": [
+      "stanter",
+      "stare"
+    ]
+  },
+  "br0": {
+    "spoken_aliases": [],
+    "asr_variants": [
+      "bro",
+      "pro"
+    ]
+  },
+  "FalleN": {
+    "spoken_aliases": [
+      "教父",
+      "巴西教父"
+    ],
+    "asr_variants": []
+  },
+  "yuurih": {
+    "spoken_aliases": [
+      "巴西双c"
+    ],
+    "asr_variants": []
+  },
+  "KSCERATO": {
+    "spoken_aliases": [
+      "卡神"
+    ],
+    "asr_variants": []
+  },
+  "molodoy": {
+    "spoken_aliases": [
+      "黑闪"
+    ],
+    "asr_variants": []
+  },
+  "torzsi": {
+    "spoken_aliases": [
+      "托神",
+      "托哥"
+    ],
+    "asr_variants": []
+  },
+  "Spinx": {
+    "spoken_aliases": [
+      "米人",
+      "阿宾"
+    ],
+    "asr_variants": []
+  },
+  "xertioN": {
+    "spoken_aliases": [
+      "谢逊"
+    ],
+    "asr_variants": []
+  },
+  "tN1R": {
+    "spoken_aliases": [
+      "特尼尔"
+    ],
+    "asr_variants": []
+  },
+  "zont1x": {
+    "spoken_aliases": [
+      "宗主",
+      "宗宗"
+    ],
+    "asr_variants": []
+  },
+  "karrigan": {
+    "spoken_aliases": [
+      "大表哥"
+    ],
+    "asr_variants": []
+  },
+  "TeSeS": {
+    "spoken_aliases": [
+      "龙哥"
+    ],
+    "asr_variants": []
+  },
+  "kyousuke": {
+    "spoken_aliases": [
+      "京介",
+      "嘉豪"
+    ],
+    "asr_variants": []
+  },
+  "XANTARES": {
+    "spoken_aliases": [
+      "狠人",
+      "土耳其狠人"
+    ],
+    "asr_variants": []
+  },
+  "woxic": {
+    "spoken_aliases": [
+      "左手狙神"
+    ],
+    "asr_variants": []
+  },
+  "Jimpphat": {
+    "spoken_aliases": [
+      "吉米",
+      "小吉米"
+    ],
+    "asr_variants": []
+  },
+  "kyxsan": {
+    "spoken_aliases": [
+      "北马其顿钢枪指挥"
+    ],
+    "asr_variants": []
+  },
+  "Wicadia": {
+    "spoken_aliases": [
+      "礼神"
+    ],
+    "asr_variants": []
+  },
+  "Boombl4": {
+    "spoken_aliases": [
+      "胖球"
+    ],
+    "asr_variants": []
+  },
+  "zorte": {
+    "spoken_aliases": [
+      "总特"
+    ],
+    "asr_variants": []
+  },
+  "S1ren": {
+    "spoken_aliases": [
+      "死人"
+    ],
+    "asr_variants": []
+  },
+  "Magnojez": {
+    "spoken_aliases": [
+      "驴友"
+    ],
+    "asr_variants": []
+  },
+  "Aleksib": {
+    "spoken_aliases": [
+      "小李子",
+      "李神",
+      "小李船长"
+    ],
+    "asr_variants": []
+  },
+  "iM": {
+    "spoken_aliases": [
+      "跑打之神",
+      "我是"
+    ],
+    "asr_variants": []
+  },
+  "makazze": {
+    "spoken_aliases": [
+      "图库",
+      "未来top1"
+    ],
+    "asr_variants": []
+  },
+  "KaiR0N-": {
+    "spoken_aliases": [
+      "开荣"
+    ],
+    "asr_variants": []
+  },
+  "nin9": {
+    "spoken_aliases": [
+      "蒙古九爷",
+      "蒙古老九"
+    ],
+    "asr_variants": []
+  },
+  "bLitz": {
+    "spoken_aliases": [
+      "大汗"
+    ],
+    "asr_variants": []
+  },
+  "Techno": {
+    "spoken_aliases": [
+      "4K"
+    ],
+    "asr_variants": []
+  },
+  "910": {
+    "spoken_aliases": [
+      "亚一狙",
+      "910先生"
+    ],
+    "asr_variants": []
+  },
+  "xfl0ud": {
+    "spoken_aliases": [
+      "小夫"
+    ],
+    "asr_variants": []
+  },
+  "Krabeni": {
+    "spoken_aliases": [
+      "哥白尼"
+    ],
+    "asr_variants": []
+  },
+  "HObbit": {
+    "spoken_aliases": [
+      "霍师傅",
+      "霍比特"
+    ],
+    "asr_variants": []
+  },
+  "FL1T": {
+    "spoken_aliases": [
+      "大天使长"
+    ],
+    "asr_variants": []
+  },
+  "Jame": {
+    "spoken_aliases": [
+      "上帝"
+    ],
+    "asr_variants": []
+  },
+  "xiELO": {
+    "spoken_aliases": [
+      "罪罚"
+    ],
+    "asr_variants": []
+  },
+  "zweih": {
+    "spoken_aliases": [
+      "紫薇"
+    ],
+    "asr_variants": []
+  },
+  "Ax1Le": {
+    "spoken_aliases": [
+      "阿乐",
+      "人皇"
+    ],
+    "asr_variants": []
+  },
+  "fame": {
+    "spoken_aliases": [
+      "法玛斯"
+    ],
+    "asr_variants": []
+  },
+  "ArtFr0st": {
+    "spoken_aliases": [
+      "艺术冰霜"
+    ],
+    "asr_variants": []
+  },
+  "arT": {
+    "spoken_aliases": [
+      "艺术哥"
+    ],
+    "asr_variants": []
+  },
+  "dumau": {
+    "spoken_aliases": [
+      "杜毛"
+    ],
+    "asr_variants": []
+  },
+  "latto": {
+    "spoken_aliases": [
+      "拉图"
+    ],
+    "asr_variants": []
+  },
+  "try": {
+    "spoken_aliases": [
+      "踹神"
+    ],
+    "asr_variants": []
+  },
+  "nqz": {
+    "spoken_aliases": [
+      "嫩茄子"
+    ],
+    "asr_variants": []
+  },
+  "insani": {
+    "spoken_aliases": [
+      "小日子"
+    ],
+    "asr_variants": []
+  },
+  "NAF": {
+    "spoken_aliases": [
+      "树懒"
+    ],
+    "asr_variants": []
+  },
+  "EliGE": {
+    "spoken_aliases": [
+      "鸡哥"
+    ],
+    "asr_variants": []
+  },
+  "malbsMd": {
+    "spoken_aliases": [
+      "马超"
+    ],
+    "asr_variants": []
+  },
+  "dgt": {
+    "spoken_aliases": [
+      "冬瓜汤"
+    ],
+    "asr_variants": []
+  },
+  "luchov": {
+    "spoken_aliases": [
+      "鲁超"
+    ],
+    "asr_variants": []
+  },
+  "HUASOPEEK": {
+    "spoken_aliases": [
+      "花少"
+    ],
+    "asr_variants": []
+  },
+  "phzy": {
+    "spoken_aliases": [
+      "父继"
+    ],
+    "asr_variants": []
+  },
+  "siuhy": {
+    "spoken_aliases": [
+      "小夫"
+    ],
+    "asr_variants": []
+  },
+  "frozen": {
+    "spoken_aliases": [
+      "寒王"
+    ],
+    "asr_variants": []
+  },
+  "Neityu": {
+    "spoken_aliases": [
+      "内娱"
+    ],
+    "asr_variants": []
+  },
+  "jcobbb": {
+    "spoken_aliases": [
+      "焦科比"
+    ],
+    "asr_variants": []
+  },
+  "JBOEN": {
+    "spoken_aliases": [
+      "及伯恩"
+    ],
+    "asr_variants": []
+  },
+  "stavn": {
+    "spoken_aliases": [
+      "小天使",
+      "狗蛇"
+    ],
+    "asr_variants": []
+  },
+  "sjuush": {
+    "spoken_aliases": [
+      "术士"
+    ],
+    "asr_variants": []
+  },
+  "xKacpersky": {
+    "spoken_aliases": [
+      "卡巴斯基"
+    ],
+    "asr_variants": []
+  },
+  "fEAR": {
+    "spoken_aliases": [
+      "恐惧"
+    ],
+    "asr_variants": []
+  },
+  "JBa": {
+    "spoken_aliases": [
+      "几把"
+    ],
+    "asr_variants": []
+  },
+  "Lake": {
+    "spoken_aliases": [
+      "湖神",
+      "湖人"
+    ],
+    "asr_variants": []
+  },
+  "Brollan": {
+    "spoken_aliases": [
+      "宝蓝"
+    ],
+    "asr_variants": []
+  },
+  "JamYoung": {
+    "spoken_aliases": [
+      "小鞠"
+    ],
+    "asr_variants": []
+  },
+  "Jee": {
+    "spoken_aliases": [
+      "勾ee",
+      "小将",
+      "寄",
+      "pee"
+    ],
+    "asr_variants": []
+  },
+  "Mercury": {
+    "spoken_aliases": [
+      "汉堡"
+    ],
+    "asr_variants": []
+  },
+  "Moseyuh": {
+    "spoken_aliases": [
+      "莫思雨"
+    ],
+    "asr_variants": []
+  },
+  "Zero": {
+    "spoken_aliases": [
+      "零皇",
+      "绝区零"
+    ],
+    "asr_variants": []
+  },
+  "rain": {
+    "spoken_aliases": [
+      "雨神"
+    ],
+    "asr_variants": []
+  },
+  "Gizmy": {
+    "spoken_aliases": [
+      "给字谜"
+    ],
+    "asr_variants": []
+  },
+  "sirah": {
+    "spoken_aliases": [
+      "鼠弟"
+    ],
+    "asr_variants": []
+  },
+  "poiii": {
+    "spoken_aliases": [
+      "破立"
+    ],
+    "asr_variants": []
+  },
+  "nitr0": {
+    "spoken_aliases": [
+      "美国队长"
+    ],
+    "asr_variants": []
+  },
+  "Sonic": {
+    "spoken_aliases": [
+      "南非常规大师"
+    ],
+    "asr_variants": []
+  },
+  "Grim": {
+    "spoken_aliases": [
+      "光头强"
+    ],
+    "asr_variants": []
+  },
+  "Magisk": {
+    "spoken_aliases": [
+      "魔男",
+      "魔法男孩"
+    ],
+    "asr_variants": []
+  },
+  "Senzu": {
+    "spoken_aliases": [
+      "森组",
+      "放goat"
+    ],
+    "asr_variants": []
+  },
+  "mzinho": {
+    "spoken_aliases": [
+      "小胖"
+    ],
+    "asr_variants": []
+  },
+  "jks": {
+    "spoken_aliases": [
+      "冷面枪男",
+      "雇佣兵",
+      "澳洲陀螺",
+      "电竞马斯克"
+    ],
+    "asr_variants": []
+  },
+  "JW": {
+    "spoken_aliases": [
+      "猪猪侠"
+    ],
+    "asr_variants": []
+  },
+  "Stewie2K": {
+    "spoken_aliases": [
+      "喜气"
+    ],
+    "asr_variants": []
+  },
+  "Brehze": {
+    "spoken_aliases": [
+      "黑胖球"
+    ],
+    "asr_variants": []
+  },
+  "Plopski": {
+    "spoken_aliases": [
+      "朱元璋"
+    ],
+    "asr_variants": []
+  },
+  "draken": {
+    "spoken_aliases": [
+      "少爷"
+    ],
+    "asr_variants": []
+  },
+  "hampus": {
+    "spoken_aliases": [
+      "喵帕斯",
+      "摸帕斯"
+    ],
+    "asr_variants": []
+  },
+  "dycha": {
+    "spoken_aliases": [
+      "平头哥"
+    ],
+    "asr_variants": []
+  },
+  "jabbi": {
+    "spoken_aliases": [
+      "鼠"
+    ],
+    "asr_variants": []
+  },
+  "cmtry": {
+    "spoken_aliases": [
+      "厘米尝试"
+    ],
+    "asr_variants": []
   }
 }

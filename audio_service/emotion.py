@@ -1,11 +1,8 @@
-"""6657 风格离线录像解说 AI 项目
-项目功能:搭建一个"整段 CS2 录像 -> 分回合时间线 -> 人设 LLM 解说文本 -> GPT-SoVITS 语音"的离线生成流水线。
-本文件功能:解说文本情绪标签解析与参考音频映射。解析内联在解说文本中的情绪标签,并为不同情绪匹配对应的语音合成参考音频配置。
+"""解说文本情绪标签解析与参考音频映射。
 
-启动方式:被 sbmachine/phase3b_style.py(parse_emotional_text)和 audio_service/gpt_sovits_client.py(synthesize_emotional)导入调用。
-输入数据流:带内联情绪标签的解说文本字符串(如 "[激动]漂亮![平述]这波操作...")。
-输出数据流:返回 EmotionSegment 列表(情绪+文本对)或参考音频配置 dict。
-用法用途:通过 parse_emotional_text() 切分情绪段,通过 resolve_emotion_ref() 查找情绪对应的参考音频。
+解析内联在解说文本中的情绪标签（如 "[激动]漂亮![平述]这波操作..."），
+并为不同情绪匹配对应的语音合成参考音频配置。被 sbmachine 的 P3 情绪链路
+和 audio_service/gpt_sovits_client.py（synthesize_emotional）导入调用。
 """
 from __future__ import annotations
 
@@ -29,7 +26,7 @@ class EmotionSegment:
 
 
 def parse_emotional_text(text: str) -> list[EmotionSegment]:
-    """把带内联情绪标签的文本切成有序的 (情绪, 文本) 段。被 phase3b_style.py 和 gpt_sovits_client.py 调用。
+    """把带内联情绪标签的文本切成有序的 (情绪, 文本) 段，相邻同情绪段已合并。
 
     Parameters
     ----------
@@ -71,7 +68,7 @@ def parse_emotional_text(text: str) -> list[EmotionSegment]:
 
 
 def resolve_emotion_ref(emotion: str, emotion_refs: dict, default_ref: dict) -> dict:
-    """按情绪查参考音频配置,查不到回退到默认 ref。被 gpt_sovits_client.py 的 synthesize_emotional() 调用。
+    """按情绪查参考音频配置，查不到回退到默认 ref。
 
     Parameters
     ----------

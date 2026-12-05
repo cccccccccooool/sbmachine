@@ -1,4 +1,8 @@
-"""Phase 2 diagnostic output helpers."""
+"""Phase2 调试落盘辅助：按需写逐帧 JSONL 与裁剪图，调试关闭时全部为 no-op。
+
+被 sbmachine/perception/runner.py 导入调用；所有写盘失败均被吞掉，
+保证调试旁路永不影响主管线。
+"""
 from __future__ import annotations
 
 import json

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6657 全流程控制台 · 人机合流工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/config.css">
+  <script defer src="/config.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span id="hdr-dot" class="status-dot"></span>
+        <span>6657 合流控制台</span>
+        <span id="hdr-mode-pill" class="badge b-muted">就绪</span>
+        <span id="hdr-timer" class="mono muted">00:00</span>
+      </div>
+
+      <nav id="flow-steps" class="flow-steps" aria-label="流水线进度节点"></nav>
+
+      <div class="top-actions">
+        <button id="btn-nav-setup" type="button">启动与预检</button>
+        <button id="btn-open-drawer" type="button">管线配置</button>
+        <a class="link-btn" href="/config">独立配置页</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="shell" class="shell">
+    <p id="global-status" role="status" aria-live="polite" hidden></p>
+
+    <!-- View 0: Setup & Dry-Run -->
+    <section id="view-setup" hidden>
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <h1>人机合流全流程启动台</h1>
+            <small class="muted">自动化阶段只展示进度条与实时计时；到达 P2 时自动弹出选段工作台，提交后无缝续跑至出片。</small>
+          </div>
+          <span class="badge b-ok">官方人机合流线</span>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-box">
+            <label class="title" for="setup-config">基础配置文件（Pass 1 与下游参数）</label>
+            <select id="setup-config"></select>
+            <label class="title" for="setup-run-name">场次运行名（用于 P2 草稿与清单命名）</label>
+            <input id="setup-run-name" type="text" placeholder="如 vitg2">
+          </div>
+
+          <div class="setup-box">
+            <label class="title">提交 P2 清单后自动续跑的 Pass 2~P4 阶段</label>
+            <div id="setup-pass2-phases" class="phase-checks"></div>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;margin-top:4px">
+              <input id="setup-turbo" type="checkbox"> 性能模式 (--turbo，独占机器加速切片)
+            </label>
+          </div>
+
+          <div class="setup-box" id="setup-existing-box" hidden>
+            <label class="title" for="setup-existing-run">已有 P1 粗切片场次（可跳过 Pass 1 直接排 P2）</label>
+            <select id="setup-existing-run"></select>
+            <button id="btn-open-existing-p2" type="button">直接进入 P2 人工选段</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button id="btn-start-full" type="button" class="btn-primary">启动全流程（Pass 1 → P2 选段 → Pass 2~P4）</button>
+          <button id="btn-start-pass1" type="button">仅运行 Pass 1（出粗切片后停在 P2）</button>
+          <button id="btn-start-single" type="button">按所选 YAML 原样执行</button>
+          <button id="btn-dry-run" type="button">运行 Dry-Run 预检</button>
+        </div>
+      </div>
+
+      <section id="dry-run-card" class="card" hidden></section>
+    </section>
+
+    <!-- View 1: Live Web TUI Progress (Pass 1 / Pass 2 Running or Failed) -->
+    <section id="view-tui" hidden>
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <h2 id="tui-title">6657 解说流水线</h2>
+            <small id="tui-subtitle" class="mono muted"></small>
+          </div>
+          <div class="toolbar">
+            <span id="tui-elapsed" class="badge b-run mono">00:00</span>
+            <button id="btn-tui-back-setup" type="button" hidden>返回启动台</button>
+          </div>
+        </div>
+
+        <div id="tui-alert" class="alert" hidden></div>
+
+        <div class="tui-grid">
+          <div class="card" style="margin:0;background:var(--surface-muted)">
+            <div class="card-hd"><h3>阶段进度</h3></div>
+            <table class="stage-table">
+              <thead>
+                <tr><th>阶段</th><th style="width:42%">进度</th><th style="text-align:right">状态 / 计时</th></tr>
+              </thead>
+              <tbody id="tui-stages-body"></tbody>
+            </table>
+          </div>
+
+          <div class="card" style="margin:0;background:var(--surface-muted)">
+            <div class="card-hd"><h3>阶段产物</h3></div>
+            <div id="tui-artifacts"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="muted" style="font-size:12px;margin-bottom:6px">实时阶段事件日志</div>
+          <div id="tui-logs" class="term-log mono"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: P2 Human Selection Gate (Auto-shown when Pass 1 finishes or --run loaded) -->
+    <section id="view-workbench" hidden>
+      <div class="gate-banner">
+        <div>
+          <strong id="wb-gate-title">P2 人工选段门禁 · 确认粗切片并编排局号</strong>
+          <div id="wb-gate-sub" class="muted" style="font-size:12.5px"></div>
+        </div>
+        <div class="toolbar">
+          <label>场次 <select id="runs" disabled></select></label>
+          <span id="source" class="mono muted" style="font-size:12px"></span>
+        </div>
+      </div>
+
+      <div id="wb-status-bar" class="alert info" role="status" aria-live="polite"></div>
+
+      <div id="workspace" class="wb-cols" hidden>
+        <section class="card" style="margin:0" aria-labelledby="parts-heading">
+          <div class="card-hd">
+            <h2 id="parts-heading">P1 粗片段</h2>
+            <div class="toolbar">
+              <button id="flt-all" type="button" class="btn-primary">全部</button>
+              <button id="flt-outliers" type="button">异常时长 (0)</button>
+            </div>
+          </div>
+          <div id="parts"></div>
+        </section>
+
+        <div>
+          <section class="card" aria-labelledby="preview-heading">
+            <div class="card-hd">
+              <h2 id="preview-heading">片段预览与切点拆分</h2>
+              <span id="preview-dur-badge" class="badge b-muted" hidden></span>
+            </div>
+            <p id="preview-title" class="muted" style="margin-top:0">点击左侧片段缩略图或「预览 / 拆分」。</p>
+            <video id="video" controls preload="none" playsinline></video>
+            <fieldset id="clip-tools" style="border:0;padding:0;margin:10px 0 0" disabled>
+              <div style="display:flex;justify-content:space-between;font-size:12.5px" class="mono">
+                <span>当前位置：<output id="playhead">--</output></span>
+                <span id="clip-range-text" class="muted"></span>
+              </div>
+              <div id="timeline-ruler" class="ruler" title="点击时间轨可定位到对应源视频时间">
+                <div id="ruler-fill" class="ruler-fill"></div>
+                <div id="ruler-head" class="ruler-head"></div>
+                <div id="ruler-pins"></div>
+              </div>
+              <label style="display:none">片段内定位 <input id="clip-position" type="range" step="any"></label>
+
+              <div class="toolbar" style="margin-top:10px">
+                <button id="seek-start" type="button">回到片头</button>
+                <button id="use-playhead" type="button" class="btn-amber">在播放位置标记切点</button>
+                <form id="split-form" class="toolbar">
+                  <input id="cut" type="number" min="0" step="any" placeholder="源视频秒数" style="width:120px" required>
+                  <button type="submit">添加切点</button>
+                </form>
+              </div>
+              <p id="cut-summary" class="muted" aria-live="polite" style="margin:8px 0 4px;font-size:12.5px"></p>
+              <ol id="cut-points" class="cut-list" aria-label="已标记的切点"></ol>
+              <button id="finish-split" type="button" class="btn-green" disabled>完成拆分</button>
+            </fieldset>
+          </section>
+
+          <section class="card" style="margin:0" aria-labelledby="groups-heading">
+            <div class="card-hd">
+              <h2 id="groups-heading">已选对局编排</h2>
+              <button id="sort-time" type="button">按视频时间排序</button>
+            </div>
+            <fieldset id="selection-tools" style="border:0;padding:0;margin:0">
+              <form id="start-form" class="toolbar">
+                <label>首个对局局号 <input id="start-round" type="number" min="1" max="999999" step="1" class="short-num" required></label>
+                <button type="submit">应用起始局号</button>
+              </form>
+              <p class="muted" style="font-size:12.5px;margin:8px 0">按队列顺排局号，手动改号留空可恢复自动编号；合并保留各段独立区间。</p>
+              <ol id="groups" class="group-list"></ol>
+              <div class="toolbar" style="justify-content:space-between;margin-top:14px">
+                <span id="export-state" class="badge b-muted">尚未提交清单</span>
+                <div class="toolbar">
+                  <a id="download" class="link-btn" hidden>下载已提交 JSON</a>
+                  <button id="submit" type="button">仅提交清单</button>
+                  <button id="submit-and-continue" type="button" class="btn-green" hidden>提交清单并继续自动运行 (Pass 2→P4)</button>
+                </div>
+              </div>
+            </fieldset>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Complete & Final Media Delivery -->
+    <section id="view-complete" hidden>
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <h2>全流程执行完成</h2>
+            <small id="done-meta" class="mono muted"></small>
+          </div>
+          <div class="toolbar">
+            <button id="btn-done-back-p2" type="button" hidden>返回调整 P2 选段</button>
+            <button id="btn-done-new" type="button" class="btn-primary">开始新运行</button>
+          </div>
+        </div>
+        <div id="done-summary-alert" class="alert ok"></div>
+        <div id="done-media-section" hidden>
+          <h3 style="margin:0 0 10px;font-size:15px">交付成片与音频资产</h3>
+          <div id="done-media-grid" class="delivery-grid"></div>
+          <div id="done-player-box" style="margin-top:14px" hidden>
+            <div id="done-player-label" class="mono" style="font-size:12.5px;margin-bottom:6px"></div>
+            <video id="delivery-video" controls preload="metadata" playsinline></video>
+          </div>
+        </div>
+        <details style="margin-top:16px">
+          <summary style="cursor:pointer;font-weight:600">查看各阶段进度与产物明细</summary>
+          <table class="stage-table" style="margin-top:10px">
+            <thead><tr><th>阶段</th><th style="width:42%">进度</th><th style="text-align:right">状态 / 计时</th></tr></thead>
+            <tbody id="done-stages-body"></tbody>
+          </table>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-over Config Drawer -->
+  <div id="config-drawer-backdrop" class="drawer-backdrop" hidden>
+    <aside class="drawer" aria-label="管线配置编辑抽屉">
+      <div class="card-hd" style="margin-bottom:0">
+        <h2>管线配置</h2>
+        <button id="btn-close-drawer" type="button">关闭</button>
+      </div>
+      <div id="drawer-config-root"></div>
+    </aside>
+  </div>
+</body>
+</html>

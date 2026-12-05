@@ -1,161 +1,75 @@
-# 文档阅读顺序
+# 阅读顺序、排查指引与数据资产规范
 
-建议按以下顺序阅读项目文档：
+## 1. 新接任者阅读顺序
 
-1. [`../README.md`](../README.md)：项目目标、数据流和运行入口。
-2. [`../config/pipeline.yaml`](../config/pipeline.yaml)：阶段开关、路径和服务编排。
-3. [`../config/yolo.yaml`](../config/yolo.yaml)：Demo、YOLO、OCR 和时间轴配置。
-4. [`../config/llm.yaml`](../config/llm.yaml)：LLM-A、LLM-B 和后端配置。
-5. [`phase3_commentary_final_plan.md`](phase3_commentary_final_plan.md)：Phase3 当前唯一权威设计。
-6. [`modules/`](modules/)：按阶段阅读实现细节。
-7. [`known_discrepancies.md`](known_discrepancies.md)：记录文档、代码与记忆的已确认冲突。
+按以下顺序阅读可在最短时间内建立完整心智模型：
 
-## 排查顺序
-
-遇到运行问题时，依次检查：
-
-```text
-配置合并
-→ 输入文件与 manifest
-→ demo_parse
-→ video_marking / Phase2
-→ VLM/LLM 服务健康状态
-→ Phase3 schema 契约
-→ Phase4 TTS 与音视频输出
-```
-
-当前提交不跟踪 `docs/plan/`、`docs/done/`、`docs/report/` 下的历史归档，不应把这些路径作为仓库内文档链接。
-
-## 地图模板工具（tools/maps）
-
-### 交互流程
-
-`initialize_map_template.py` 分三轮收集人工信息，生成 v2 地图 JSON：
-
-1. **第一轮** — 为每个点位填写中文名（回车保留默认值）。
-2. **第二轮** — 为每个点位填写层级整数（任意整数，默认 `1`；回车接受当前值）。
-3. **第三轮** — 用编号选择起终点和关系类型，添加真实可走连接。
-
-关系类型编号：
-
-```
-1=walk  2=stairs  3=ladder  4=ramp  5=vent  6=drop  7=lift
-```
-
-### 连接填写规范
-
-- **"相接"** 表示存在真实可移动路径（walk/stairs/ladder/ramp/vent/drop/lift），不等同于"能看到"。
-- **"能看到"** 不计入相接，不要填写视野关系。
-- 非单向连接自动生成反向边；`drop` 默认提示单向，仍可人工改为双向。
-- Nuke 三楼到 A 包只有存在跳下、楼梯或梯子等真实路线时才填写。
-
-### 示例
-
-数字输入：
-
-```
-起点编号：1
-终点编号：3
-关系类型编号 [1=walk]：6
-单向？[Y/n]：
-层级变化（起→终）[-2]：
-```
-
-生成的 JSON 片段：
-
-```json
-{
-  "from": "ThirdFloor", "to": "ASite", "kind": "drop",
-  "level_delta": -2, "one_way": true, "samples": 0, "source": "manual"
-}
-```
-
-### 重要限制
-
-- `build_map_template.py` **不负责推断关系**，只统计 tick 坐标与人工边的观测计数。
-- 不自动从坐标、z 值或玩家移动创建连接。
-- 不新增 `visibility_relations`；视野关系永远不产生邻接判定。
-
-### 命令
-
-```bash
-# 初始化新地图模板
-python -m tools.maps.initialize_map_template --map de_nuke --ticks ticks.jsonl
-
-# 仅打印点位目录，不写文件
-python -m tools.maps.initialize_map_template --map de_nuke --ticks ticks.jsonl --show-catalog
-
-# 用 tick 数据标定已有人工模板
-python -m tools.maps.build_map_template ticks.jsonl --map de_nuke \
-  --base-template database/maps/de_nuke.json --output database/maps/de_nuke_calibrated.json
-```
-
-## 战术规则填写器（tools/tactics）
-
-### 命令
-
-```bash
-# 交互式新增战术规则
-python -m tools.tactics.initialize_tactic_book
-
-# 指定地图名跳过第一步输入
-python -m tools.tactics.initialize_tactic_book --map de_ancient
-```
-
-### 交互流程
-
-1. 输入地图名（或 `--map` 参数指定）。
-2. 输入**战术名**，例如"假爆A真打B"。
-3. 输入**解说提示词**；回车则与战术名相同。
-4. 选择**阵营**：`1=T`、`2=CT`。
-5. 程序展示区域编号表，例如：
-   ```
-   1. A小（A_Short）
-   2. B区（B_Main）
-   3. 中路（Mid）
-   ```
-6. 选择**分区编号**，输入该分区**人数范围**（见下方格式），再选择**动作条件**（0–3）。
-7. 询问"继续添加分区"：是则回到第 6 步，否则进入预览。
-8. 预览后选 `s=保存 / a=放弃 / q=退出`。
-
-### 人数范围格式
-
-| 输入 | 含义 |
-|------|------|
-| `1`  | 恰好 1 人 |
-| `3-5` | 3 到 5 人 |
-| `4+` | 4 人及以上 |
-
-### 动作编号
-
-| 编号 | 动作语义 |
-|------|---------|
-| `0`  | 不需要动作条件 |
-| `1`  | 投掷道具（`utility_throw`） |
-| `2`  | 击杀（`kill`） |
-| `3`  | 闪光（`flash`） |
-
-动作条件固定生成"该阵营在该区至少一人做过一次"，`count=[1,null]`。
-
-### 输出位置
-
-`database/tactics/<map_name>.json`；新规则追加在已有规则末尾，旧规则顺序和内容不变。
-保存前经 `compile_tactic_book()` 校验；校验失败时原文件不被覆盖。
-
-### 运行测试
-
-```bash
-python -m pytest tests/unit/test_tactic_authoring.py -q
-```
+1. [`../README.md`](../README.md)：产品定位、前置依赖与 Web/CLI 快速上手。
+2. [`README.md`](README.md)：维护文档总索引、按阶段代码入口与现行合同速查表。
+3. [`../config/pipeline.yaml`](../config/pipeline.yaml)：唯一运行主配置（结合 [`../workbench/config_schema.py`](../workbench/config_schema.py) 了解核心字段分组）。
+4. [`architecture.md`](architecture.md)：三阶段编排、解说域/媒体域/云调用域/工作台架构与事务模型。
+5. [`modules/perception.md`](modules/perception.md)：DEM 解析、视频帧分类、粗切片与自动对轴实现细节。
+6. [`operations.md`](operations.md)：启动参数、`.env` 凭据、目录布局、服务托管与常见故障处理。
+7. [`engineering_style.md`](engineering_style.md)：代码风格、注释、契约保护与仓库卫生铁则。
+8. [`../sbmachine/README.md`](../sbmachine/README.md)：`sbmachine/` 全部子包与模块地图。
 
 ---
 
-1. 仅维护可复用的 `database/tactics/<map>.json`；不填写、也不读取 `database/match_notes/`。callout、side、道具 type 必须先从真实 debug/语义帧枚举中确认，未知值不猜。
+## 2. 分层排查顺序
 
-       python -m pytest tests/unit/test_tactic_matcher.py -q
-       python -m sbmachine.phase_semantic --config config/
+遇到运行异常、解说错位或出片异常时，严格沿上游到下游的交接链逐层核对，避免跨层猜测：
 
-2. 审计 `output/sbmachine/llma_input.json` 的每个窗口：只有命中窗口可有 `tactic_hint`，且它只含 `rule_id`、`label`、`hint`；不得含 matcher evidence、`where.players`、`events`、原始 callout 或坐标。
-3. 抽查两条首批规则：A 小 T 方 1 人在候选时刻前投至少两颗规则指定道具、B 区 T 方 3–5 人时才出现“假爆A真打B”；T 方中路 4–5 人时才出现“中路摆谱中期反清”。同 priority 规则并列、坏规则书、未知字段均必须静默。
-4. 云端输入也只可包含窗口规则投影（`main_topic`、`selected_actions`、`rule_state`、短 `tactic_hint`）；`rule_state` 只能是 T/CT 存活人数与总 HP 的首窗快照或增量，不得出现 roster/raw timeline。抽查链路为 `rule_id → matched_at → 原始 frame/event`；事实违背率超过 5% 即停用对应规则。
-5. 确认 LLM-A 正常生成中性稿；无命中时走普通规则规划/静默，不能凭空生成战术。
+```text
+1. 配置加载与合并（core/config_loader.py）
+   └─ 核对 paths.output_root、有效配置输出、无同名键冲突
+2. 输入与只读预检（sbmachine/pipeline/preflight.py）
+   └─ 先跑 python3 -B run.py --dry-run 确认输入文件在位
+3. 预处理 · DEM 解析与帧分类（tools/demo/parse_demo.py、tools/slicing/run_frame_type_slicer.py）
+   └─ 核对 demo/demo_manifest.json 与 sbmachine/p0_segments.json
+4. 粗切片与人工选段（sbmachine/demo/preprocessing.py、workbench/）
+   └─ 核对 sbmachine/p1_rough_segments.json 与 output/workbench/<场次>.p2-selection.json
+5. 自动对轴（sbmachine/perception/runner.py）
+   └─ 核对 sbmachine/p2_handoff.json（需详细证据时加 --debug 查 diagnostics/p2/）
+6. 云端端点与并发状态（sbmachine/inference/protocol.py、adapter.py）
+   └─ 核对 .env（base_url / key / model）与 semantic.p3_concurrency
+7. 确定性事实流（P3a，sbmachine/commentary/facts/rule_facts.py）
+   └─ 核对 sbmachine/rounds_with_rule_facts.json 的事实条目与 rule_basis
+8. 剧本编写与定向修订（P3b，sbmachine/commentary/style/style.py）
+   └─ 核对 sbmachine/llmb_draft_package.json 的 candidates、expression 与 gate_notes
+9. 选版编辑（P3c，sbmachine/commentary/editing/llmc.py）
+   └─ 核对 sbmachine/commentary_content_options.json 的顺序、权限与 coverage_account
+10. TTS 合成与混流出片（P4a/P4b，sbmachine/media/synthesize.py、mux.py）
+    └─ 核对 commentary_render_package.json、p4a_tts_assets/、rounds/ 及 run_manifest.json
+```
+
+失败运行的简要诊断默认写入 `<paths.output_root>/error/<run_id>/failure.json`；需要保留完整暂存树、服务日志与 P2 诊断时，在运行命令中附加 `--debug`。
+
+---
+
+## 3. 内置数据资产规范（`database/` 与 `Prompt/`）
+
+### 3.1 分层地图模板（`database/maps/*.json`）
+
+现内置 11 张地图模板（`de_ancient`、`de_anubis`、`de_cache`、`de_cobblestone`、`de_dust2`、`de_inferno`、`de_mirage`、`de_nuke`、`de_overpass`、`de_train`、`de_vertigo`），由 `sbmachine/commentary/facts/spatial_context.py` 加载并全数生效：
+
+- **可移动邻接原则**：「相接」仅表示存在真实可走路线（`walk` / `stairs` / `ladder` / `ramp` / `vent` / `drop` / `lift`），不等同于「能看到」；视野关系永不产生邻接判定。
+- **模板与连边口径**：所有具备完整层级结构的 v2 分层图均可约束局部关系，缺中文名的点位自动按原名回退；模板内记录的全部实测/人工连边均作为可信空间事实生效。
+
+### 3.2 战术规则书与启用链（`database/tactics/*.json`）
+
+战术规则的唯一启用开关为 `Prompt/json/cs_game_rules.json` 内的 `tactics.enabled`：
+
+- **未启用**：跳过战术求值，事实流记录 `tactic_diagnostics={"status": "disabled"}`，不影响基础解说。
+- **启用后加载**：`sbmachine/commentary/facts/tactic_book.py` 的 `resolve_tactic_book()` 加载并编译 `database/tactics/<map>.json`；规则文件格式错误、缺解说许可提示词（`hint`）、地图不匹配或包含未接通条件时显式抛出 `TacticBookError`。
+- **求值与消费**：`sbmachine/commentary/facts/tactic_facts.py` 按条件区间求极大交集段，命中后以 `kind=rule_relation`（`payload.rule_id="tactic/<id>"`）进入回合事实流；缺少存活人数证据时判为不可判定而非猜零；写稿与选版将其作为可选材料在 `hint` 许可范围内消费。
+- 过程经验定义另见 `database/tactics/p1_process_experience.json`（由 `sbmachine/commentary/facts/process_context.py` 读取，仅用于定义候选动作承接，不作为硬证据）。
+
+### 3.3 选手绰号表与运行时提示词
+
+- **`database/player_aliases.json`**：存储 124 名职业选手的标准名、中文口语绰号与简介，由 `sbmachine/commentary/style/prompt.py` 与 `facts/visual_desc.py` 读取；仅向本局实际出现的选手注入绰号。
+- **`Prompt/` 运行时资产**：
+  - `Prompt/style_system_cloud.txt`：`standard` 赛事风系统提示词。
+  - `Prompt/style_system_entertainment.txt`：`entertainment` 娱乐风系统提示词。
+  - `Prompt/persona.txt`：主播人设口吻片段。
+  - `Prompt/json/cs_game_rules.json`：规则层领域参数与战术开关配置。
+  - `Prompt/json/hype_rules.json`：情绪与强度档位配置。

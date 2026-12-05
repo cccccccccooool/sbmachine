@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "map": "de_inferno",
+  "tactics": [
+    {
+      "id": "t_intel_inferno_001",
+      "label": "默认站位（集合点 Top Mid）",
+      "hint": "两人控香蕉道、一人占中路顶部、一人公寓、一人 A 小，各自拿下守住、按呼叫向 A 或 B 干净靠拢，全队在中路顶部集合。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Banana",
+              "BombsiteB",
+              "Ruins"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Middle",
+              "TopofMid",
+              "TRamp",
+              "SecondMid",
+              "Underpass",
+              "BackAlley",
+              "Bridge",
+              "Deck",
+              "Kitchen"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Apartments",
+              "Pit",
+              "Arch",
+              "Balcony",
+              "Quad"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_inferno_002",
+      "label": "2-1-2 标准阵型",
+      "hint": "开局火与烟拖慢香蕉道推进后让出空间，B 两人在包点后掩体守点且不同枪线；中间一人在两点间游走兼看中路、帮需要的一侧；A 两人一人守坑位覆盖 A 小与阳台落点、一人控公寓定 A 侧节奏。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Banana",
+              "BombsiteB",
+              "Ruins"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Middle",
+              "TopofMid",
+              "TRamp",
+              "SecondMid",
+              "Underpass",
+              "BackAlley",
+              "Bridge",
+              "Deck",
+              "Kitchen"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Apartments",
+              "Pit",
+              "Arch",
+              "Balcony",
+              "Quad"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_inferno_003",
+      "label": "先抢香蕉道再单人留守",
+      "hint": "开局用道具抢下香蕉道后只留一人守该路拿信息，近 B 一人随时快回防支援；其余守 A 包点与公寓，图书馆一人作备用 B、需要时从安全侧补 A 角。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Banana",
+              "BombsiteB",
+              "Ruins"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Middle",
+              "TopofMid",
+              "TRamp",
+              "SecondMid",
+              "Underpass",
+              "BackAlley",
+              "Bridge",
+              "Deck",
+              "Kitchen"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Apartments",
+              "Pit",
+              "Arch",
+              "Balcony",
+              "Quad"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_inferno_004",
+      "label": "慢默认后晚打 B",
+      "hint": "别处先施压，香蕉道保持控制不急于进点，等 B 点防守道具耗尽后，用警家烟与棺材烟封住两侧再打进，下包前先清新箱与橘子位。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Banana",
+              "BombsiteB",
+              "Ruins"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_inferno_005",
+      "label": "公寓与 A 小夹 A",
+      "hint": "先落连接烟与图书馆烟、坑位火与坑位闪，一对经公寓上阳台、一对经中路走 A 小；A 小一对不到位，阳台不先跳下，两路到位后包点同时受上方与正面压力，再成组争坑位；为坑位下包，坑位一人与公寓或阳台一人守包。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Apartments",
+              "Pit",
+              "Arch",
+              "Balcony",
+              "Quad"
+            ]
+          },
+          "count": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_inferno_006",
+      "label": "A 小与 A 大夹 A",
+      "hint": "中路顶部在手后，依次落图书馆烟、A 大烟与连接烟，A 小组与 A 大/连接组同时进点夹 A。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Apartments",
+              "Pit",
+              "Arch",
+              "Balcony",
+              "Quad"
+            ]
+          },
+          "count": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_inferno_007",
+      "label": "回防 A（经连接与图书馆）",
+      "hint": "经连接与图书馆回防，先闪推开守包者角度、烟挡包点与掩体，进点先清坑位含最深角（包通常下在坑位）。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_inferno_008",
+      "label": "回防 A（经中路与公寓）",
+      "hint": "经中路与公寓回防，先烟封阳台、包点与 A小 切断视线，快闪进点，先清坑位。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_inferno_009",
+      "label": "回防 B（经警家与工地）",
+      "hint": "经警家与工地回防，留一烟一闪回防用，闪清常见角、需要时烟封香蕉道或棺材，先清新箱下包区与四方、暗角。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_inferno_m010",
+      "label": "香蕉道控下打 B",
+      "hint": "先把香蕉道压到车位与沙袋之后，再依次落警家烟、棺材烟、过沙袋闪与棺材火，闪后成组走进 B 点，在新箱前下包；下包后向新箱旁、暗角或棺材、回撤位三向散开守包。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Banana",
+              "BombsiteB",
+              "Ruins"
+            ]
+          },
+          "count": [
+            5,
+            null
+          ]
+        }
+      ]
+    }
+  ]
+}

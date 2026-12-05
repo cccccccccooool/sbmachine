@@ -1,4 +1,9 @@
-"""为解析出的 demo 产物生成与校验完整性清单（manifest）的辅助函数。"""
+"""demo 解析产物的完整性清单（manifest）生成与校验。
+
+被 tools/demo/parse_demo.py（写清单）和 sbmachine/demo/query.py、
+sbmachine/pipeline/stage_contracts.py（读校验）导入调用。
+清单记录各产物的行数与 sha256，用于拒绝不完整或被篡改的解析目录。
+"""
 from __future__ import annotations
 
 import hashlib
@@ -22,6 +27,13 @@ REQUIRED_JSON_FILES = (
     "flashes.json",
 )
 TICK_FILES = ("ticks.parquet", "ticks.jsonl")
+OPTIONAL_CAPABILITY_FILES = {
+    "weapon_fire": "fired.json",
+    "item_equip": "equips.json",
+    "event_snapshots": "event_snapshots.json",
+    "bomb_events": "bomb_events.json",
+    "inventory": "inventory.json",
+}
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -61,7 +73,18 @@ def write_demo_manifest(
     parsed_dir = Path(parsed_dir)
     source_demo = Path(source_demo)
     row_counts = dict(row_counts or {})
+    meta = json.loads((parsed_dir / "demo_meta.json").read_text(encoding="utf-8"))
+    capabilities = meta.get("capabilities") if isinstance(meta, dict) else {}
+    capabilities = capabilities if isinstance(capabilities, dict) else {}
     names = list(REQUIRED_JSON_FILES)
+    for capability, name in OPTIONAL_CAPABILITY_FILES.items():
+        path = parsed_dir / name
+        if capabilities.get(capability) is True and not path.is_file():
+            raise DemoManifestError(
+                f"demo_meta.json declares capability {capability!r}, but {name} is missing"
+            )
+        if path.is_file():
+            names.append(name)
     names.extend(name for name in TICK_FILES if (parsed_dir / name).is_file())
     if not any(name in names for name in TICK_FILES):
         raise DemoManifestError("parsed demo has no tick artifact")
@@ -78,7 +101,6 @@ def write_demo_manifest(
             raise DemoManifestError(f"invalid row count for {name}: {rows!r}")
         files[name] = {"rows": rows, "sha256": sha256_file(path)}
 
-    meta = json.loads((parsed_dir / "demo_meta.json").read_text(encoding="utf-8"))
     try:
         tick_rate = float(meta["tick_rate"])
     except (KeyError, TypeError, ValueError) as exc:
@@ -129,6 +151,18 @@ def validate_demo_manifest(parsed_dir: Path) -> dict[str, Any]:
     if not any(name in files for name in TICK_FILES):
         raise DemoManifestError("demo manifest is missing a tick artifact")
 
+    try:
+        meta = json.loads((parsed_dir / "demo_meta.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise DemoManifestError("cannot read demo_meta.json") from exc
+    capabilities = meta.get("capabilities") if isinstance(meta, dict) else {}
+    capabilities = capabilities if isinstance(capabilities, dict) else {}
+    for capability, name in OPTIONAL_CAPABILITY_FILES.items():
+        if capabilities.get(capability) is True and name not in files:
+            raise DemoManifestError(
+                f"demo capability {capability!r} requires manifest artifact: {name}"
+            )
+
     for name, info in files.items():
         if not isinstance(name, str) or Path(name).name != name:
             raise DemoManifestError(f"invalid artifact name in demo manifest: {name!r}")
@@ -150,7 +184,6 @@ def validate_demo_manifest(parsed_dir: Path) -> dict[str, Any]:
 
     try:
         manifest_tick_rate = float(manifest["tick_rate"])
-        meta = json.loads((parsed_dir / "demo_meta.json").read_text(encoding="utf-8"))
         meta_tick_rate = float(meta["tick_rate"])
     except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
         raise DemoManifestError("demo manifest or metadata has no valid tick_rate") from exc

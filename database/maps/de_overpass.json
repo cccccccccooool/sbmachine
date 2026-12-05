@@ -1,0 +1,921 @@
+{
+  "version": 2,
+  "map_name": "de_overpass",
+  "source": {
+    "method": "manual_bootstrap_from_recorded_dem_observations",
+    "parser_field": "Player.LastPlaceName / m_szLastPlaceName",
+    "manual_review_required": true,
+    "manual_reviewed": false,
+    "review_scope": "labels_only",
+    "label_audit": "cs2-intel-20261125/callouts/overpass.md（知乎正典化主表＋表外 DEM 实测行）；引擎名与表行对照、区域口径见报告 /home/muse/submissions/de-overpass-dict-build-report-20261204.md",
+    "topology_review": "directed_transitions 为空：逐 tick 解析产物（原 /home/muse/hltv-six-20261125/parsed/overpass/）已不在昆明，无实测转移边可用，未人工补边；空边集不得驱动空间聚焦",
+    "observed_places": {
+      "recorded_in": "cs2-intel-20261125/dem-observed-places.md（de_overpass 节）",
+      "original_products": "/home/muse/hltv-six-20261125/parsed/overpass/callouts.json（仓库 Go 解析器 demoinfocs；2026-12-04 实查已不在昆明）",
+      "match": "IEM Cologne Major 2026：G2 vs Spirit 第一图",
+      "place_count": 25,
+      "total_samples": 67328,
+      "tick_products_available": false,
+      "note": "samples 为原 callouts.json 的点位计数（账面记录）；逐 tick 数据已清，无坐标、无转移边，故 directed_transitions 留空"
+    }
+  },
+  "callouts": {
+    "Alley": {
+      "zh": "四架位（位置最接近）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 2197,
+      "area": "匪家"
+    },
+    "BackofA": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1307,
+      "area": "A区"
+    },
+    "BombsiteA": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 12937,
+      "area": "A区"
+    },
+    "BombsiteB": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 3897,
+      "area": "B区"
+    },
+    "Bridge": {
+      "zh": "B小",
+      "layer": "L1",
+      "level": 1,
+      "samples": 415,
+      "area": "中路"
+    },
+    "Canal": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 3997,
+      "area": "B区"
+    },
+    "Connector": {
+      "zh": "中段",
+      "layer": "L1",
+      "level": 1,
+      "samples": 3083,
+      "area": "中路"
+    },
+    "Construction": {
+      "zh": "工地（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1228,
+      "area": "B区"
+    },
+    "Fountain": {
+      "zh": "喷泉",
+      "layer": "L1",
+      "level": 1,
+      "samples": 3619,
+      "area": "中路"
+    },
+    "Lobby": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 511,
+      "area": "B区"
+    },
+    "LowerPark": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 7263,
+      "area": "A区"
+    },
+    "Pipe": {
+      "zh": "短管",
+      "layer": "L1",
+      "level": 1,
+      "samples": 509,
+      "area": "B区"
+    },
+    "Playground": {
+      "zh": "游乐园",
+      "layer": "L1",
+      "level": 1,
+      "samples": 497,
+      "area": "中路"
+    },
+    "Restroom": {
+      "zh": "厕所口（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 316,
+      "area": "A区"
+    },
+    "SideAlley": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 27,
+      "area": "B区"
+    },
+    "SnipersNest": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1052,
+      "area": "A区"
+    },
+    "Stairs": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 374,
+      "area": "A区"
+    },
+    "StorageRoom": {
+      "zh": "储藏室",
+      "layer": "L1",
+      "level": 1,
+      "samples": 303,
+      "area": "A区"
+    },
+    "TSpawn": {
+      "zh": "匪家",
+      "layer": "L1",
+      "level": 1,
+      "samples": 9670,
+      "area": "匪家"
+    },
+    "TStairs": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 402,
+      "area": "匪家"
+    },
+    "Tunnels": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 3219,
+      "area": "B区"
+    },
+    "UnderA": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1022,
+      "area": "A区"
+    },
+    "UpperPark": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 3320,
+      "area": "A区"
+    },
+    "Walkway": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 2256,
+      "area": "A区"
+    },
+    "Water": {
+      "zh": "工地",
+      "layer": "L1",
+      "level": 1,
+      "samples": 3907,
+      "area": "B区"
+    }
+  },
+  "directed_transitions":   [
+    {
+      "from": "BombsiteA",
+      "to": "BackofA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 107,
+      "source": "observed"
+    },
+    {
+      "from": "BackofA",
+      "to": "Stairs",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 97,
+      "source": "observed"
+    },
+    {
+      "from": "TStairs",
+      "to": "Tunnels",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 97,
+      "source": "observed"
+    },
+    {
+      "from": "Stairs",
+      "to": "UnderA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 94,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "TStairs",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 80,
+      "source": "observed"
+    },
+    {
+      "from": "Tunnels",
+      "to": "Fountain",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 72,
+      "source": "observed"
+    },
+    {
+      "from": "Canal",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 70,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "LowerPark",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 65,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Canal",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 62,
+      "source": "observed"
+    },
+    {
+      "from": "UnderA",
+      "to": "Walkway",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 56,
+      "source": "observed"
+    },
+    {
+      "from": "BackofA",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 52,
+      "source": "observed"
+    },
+    {
+      "from": "Stairs",
+      "to": "BackofA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 49,
+      "source": "observed"
+    },
+    {
+      "from": "Alley",
+      "to": "Canal",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 48,
+      "source": "observed"
+    },
+    {
+      "from": "UnderA",
+      "to": "Stairs",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 48,
+      "source": "observed"
+    },
+    {
+      "from": "Water",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 48,
+      "source": "observed"
+    },
+    {
+      "from": "Walkway",
+      "to": "UnderA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 47,
+      "source": "observed"
+    },
+    {
+      "from": "Water",
+      "to": "Walkway",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 46,
+      "source": "observed"
+    },
+    {
+      "from": "LowerPark",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 45,
+      "source": "observed"
+    },
+    {
+      "from": "UnderA",
+      "to": "SnipersNest",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 42,
+      "source": "observed"
+    },
+    {
+      "from": "Walkway",
+      "to": "Water",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 40,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Water",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 37,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "Alley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 34,
+      "source": "observed"
+    },
+    {
+      "from": "Fountain",
+      "to": "LowerPark",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 33,
+      "source": "observed"
+    },
+    {
+      "from": "Connector",
+      "to": "LowerPark",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 31,
+      "source": "observed"
+    },
+    {
+      "from": "LowerPark",
+      "to": "Connector",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 30,
+      "source": "observed"
+    },
+    {
+      "from": "Canal",
+      "to": "Alley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 29,
+      "source": "observed"
+    },
+    {
+      "from": "Fountain",
+      "to": "UpperPark",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 29,
+      "source": "observed"
+    },
+    {
+      "from": "SnipersNest",
+      "to": "Water",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 27,
+      "source": "observed"
+    },
+    {
+      "from": "Tunnels",
+      "to": "Connector",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 26,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Construction",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 25,
+      "source": "observed"
+    },
+    {
+      "from": "Walkway",
+      "to": "Bridge",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 24,
+      "source": "observed"
+    },
+    {
+      "from": "Pipe",
+      "to": "Canal",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 22,
+      "source": "observed"
+    },
+    {
+      "from": "Tunnels",
+      "to": "TStairs",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 21,
+      "source": "observed"
+    },
+    {
+      "from": "UpperPark",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 21,
+      "source": "observed"
+    },
+    {
+      "from": "Construction",
+      "to": "Water",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 20,
+      "source": "observed"
+    },
+    {
+      "from": "Playground",
+      "to": "Fountain",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 20,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Lobby",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 19,
+      "source": "observed"
+    },
+    {
+      "from": "Fountain",
+      "to": "Tunnels",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 19,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "UpperPark",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 18,
+      "source": "observed"
+    },
+    {
+      "from": "Canal",
+      "to": "Pipe",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 18,
+      "source": "observed"
+    },
+    {
+      "from": "Connector",
+      "to": "Water",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 18,
+      "source": "observed"
+    },
+    {
+      "from": "Fountain",
+      "to": "Playground",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 17,
+      "source": "observed"
+    },
+    {
+      "from": "Water",
+      "to": "Construction",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 17,
+      "source": "observed"
+    },
+    {
+      "from": "Construction",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "Alley",
+      "to": "TStairs",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "Bridge",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "Bridge",
+      "to": "Walkway",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "Lobby",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "Water",
+      "to": "Bridge",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "Water",
+      "to": "Pipe",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "TStairs",
+      "to": "Alley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "Bridge",
+      "to": "Water",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 12,
+      "source": "observed"
+    },
+    {
+      "from": "LowerPark",
+      "to": "Restroom",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 11,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Bridge",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Pipe",
+      "to": "Water",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Restroom",
+      "to": "UpperPark",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 9,
+      "source": "observed"
+    },
+    {
+      "from": "Connector",
+      "to": "Tunnels",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "Water",
+      "to": "Connector",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "Lobby",
+      "to": "StorageRoom",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "SnipersNest",
+      "to": "StorageRoom",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "UpperPark",
+      "to": "LowerPark",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "StorageRoom",
+      "to": "BackofA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "StorageRoom",
+      "to": "SnipersNest",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "TStairs",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "Alley",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "BackofA",
+      "to": "StorageRoom",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Bridge",
+      "to": "Construction",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "LowerPark",
+      "to": "Fountain",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Restroom",
+      "to": "LowerPark",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "UpperPark",
+      "to": "Fountain",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "UpperPark",
+      "to": "Restroom",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "SnipersNest",
+      "to": "UnderA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 4,
+      "source": "observed"
+    },
+    {
+      "from": "StorageRoom",
+      "to": "Lobby",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 4,
+      "source": "observed"
+    },
+    {
+      "from": "Alley",
+      "to": "SideAlley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 3,
+      "source": "observed"
+    },
+    {
+      "from": "SideAlley",
+      "to": "Alley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 3,
+      "source": "observed"
+    },
+    {
+      "from": "UpperPark",
+      "to": "Playground",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 3,
+      "source": "observed"
+    },
+    {
+      "from": "BackofA",
+      "to": "UnderA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "LowerPark",
+      "to": "UpperPark",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "SideAlley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "Alley",
+      "to": "Pipe",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    }
+  ]
+}

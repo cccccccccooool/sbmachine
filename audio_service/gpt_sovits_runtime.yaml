@@ -1,36 +1,34 @@
-# GPT-SoVITS 推理和训练路径配置。
+# GPT-SoVITS 推理路径配置。
 # 路径可以是绝对路径，也可以是相对项目根目录的路径。
-gpt_sovits_root: external/GPT-SoVITS
+gpt_sovits_root: data/GPT-SoVITS
 
 api:
   host: 127.0.0.1
-  port: 9880
-  tts_config: GPT_SoVITS/configs/tts_infer.yaml
+  port: 19880
+  tts_config: audio_service/tts_infer_gpu.yaml
 
 model:
-  # Fill these after training, or set GPT_SOVITS_GPT_WEIGHTS /
-  # GPT_SOVITS_SOVITS_WEIGHTS in the runtime environment.
-  gpt_weights: ""
-  sovits_weights: ""
+  # 填入微调后的模型权重路径，或通过环境变量 GPT_SOVITS_GPT_WEIGHTS / GPT_SOVITS_SOVITS_WEIGHTS 指定。
+  gpt_weights: models/gpt_sovits/6657-e15.ckpt
+  sovits_weights: models/gpt_sovits/6657_e12_s336.pth
 
 reference:
-  audio_path: data/voice/reference/6657_ref.wav
-  prompt_text: "兄弟们你看这个位置，这波要出事了。"
+  # 参考音频路径（相对项目根目录解析）与对应参考文本。
+  audio_path: data/audio/ref_neutral.wav
+  prompt_text: "我交给你了，我这把我先去地下堵点了，至于这外场你怎么活。"
   prompt_lang: zh
 
-# 情绪 -> 参考音频映射。所谓“语音模板”就是每种情绪最典型的一小段解说音频。
-# 从已清洗的解说素材里，每种情绪挑 1~2 句最典型的当 ref 即可（情绪只认音色韵律，不进训练集）。
-# prompt_text 必须与该 ref 音频内容逐字一致。缺失的情绪会自动回退到上面的默认 reference。
+# 情绪 -> 参考音频映射（保留三档标签，按需可为不同情绪配置独立参考音频）。
 emotion_refs:
   平述:
-    audio_path: data/voice/refs/calm.wav
-    prompt_text: "现在双方都还剩三个人，经济也都起来了。"
+    audio_path: data/audio/ref_neutral.wav
+    prompt_text: "我交给你了，我这把我先去地下堵点了，至于这外场你怎么活。"
   激动:
-    audio_path: data/voice/refs/excited.wav
-    prompt_text: "秒了！又秒一个！这枪太硬了！"
+    audio_path: data/audio/ref_neutral.wav
+    prompt_text: "我交给你了，我这把我先去地下堵点了，至于这外场你怎么活。"
   惊叹:
-    audio_path: data/voice/refs/amazed.wav
-    prompt_text: "不是兄弟们，这怎么打的啊，太离谱了！"
+    audio_path: data/audio/ref_neutral.wav
+    prompt_text: "我交给你了，我这把我先去地下堵点了，至于这外场你怎么活。"
 
 dataset:
   speaker: "6657"

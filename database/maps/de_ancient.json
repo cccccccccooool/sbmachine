@@ -1,0 +1,342 @@
+{
+  "version": 2,
+  "map_name": "de_ancient",
+  "source": {
+    "method": "manual_bootstrap_from_demoinfocs_ticks",
+    "parser_field": "Player.LastPlaceName / m_szLastPlaceName",
+    "manual_review_required": true,
+    "manual_reviewed": true,
+    "observed_transitions": {
+      "ticks_file": "/code/ai-6657/output/workbench-beijing-m1/demo/ticks.jsonl",
+      "companion_file": "/code/ai-6657/output/workbench-beijing-m1/demo/ticks.parquet",
+      "parser_field": "Player.LastPlaceName / m_szLastPlaceName（解析 ticks 中的 callout 字段）",
+      "counting_rule": "tools/maps/build_map_template.py build_template/_rows 口径：同一 steamid/name 相邻非空 callout 不同且 tick 不倒退，按 from->to 计数",
+      "tick_rows": 68830,
+      "transition_total": 1897,
+      "observed_edge_count": 69,
+      "observed_template_edge_count": 4,
+      "note": "ticks.jsonl 为实测输入；ticks.parquet 为同场次同行数并列产物，本环境无 pandas/pyarrow 未参与重算",
+      "unobserved_template_edge_count": 19,
+      "unobserved_note": "本场 ticks 未观测到 19 条模板边；samples=0 且 source 保持 manual，单场未观测不等于连边不存在"
+    }
+  },
+  "callouts": {
+    "BombsiteA": {
+      "zh": "A包点",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1182
+    },
+    "BombsiteB": {
+      "zh": "B包点",
+      "layer": "L1",
+      "level": 1,
+      "samples": 482
+    },
+    "Outside": {
+      "zh": "外场",
+      "layer": "L1",
+      "level": 1,
+      "samples": 779
+    },
+    "CTSpawn": {
+      "zh": "CT出生点",
+      "layer": "L1",
+      "level": 1,
+      "samples": 697
+    },
+    "Middle": {
+      "zh": "中路",
+      "layer": "L1",
+      "level": 1,
+      "samples": 609
+    },
+    "SideHall": {
+      "zh": "侧廊",
+      "layer": "L1",
+      "level": 1,
+      "samples": 560
+    },
+    "SideEntrance": {
+      "zh": "侧门",
+      "layer": "L1",
+      "level": 1,
+      "samples": 534
+    },
+    "Alley": {
+      "zh": "小巷",
+      "layer": "L1",
+      "level": 1,
+      "samples": 532
+    },
+    "Ruins": {
+      "zh": "废墟",
+      "layer": "L1",
+      "level": 1,
+      "samples": 506
+    },
+    "TSideLower": {
+      "zh": "T侧下层",
+      "layer": "L0",
+      "level": 0,
+      "samples": 417
+    },
+    "House": {
+      "zh": "房子",
+      "layer": "L1",
+      "level": 1,
+      "samples": 384
+    },
+    "TSpawn": {
+      "zh": "T出生点",
+      "layer": "L1",
+      "level": 1,
+      "samples": 384
+    },
+    "TSideUpper": {
+      "zh": "T侧上层",
+      "layer": "L1",
+      "level": 1,
+      "samples": 372
+    },
+    "Ramp": {
+      "zh": "坡道",
+      "layer": "L1",
+      "level": 1,
+      "samples": 302
+    },
+    "MainHall": {
+      "zh": "主厅",
+      "layer": "L1",
+      "level": 1,
+      "samples": 197
+    },
+    "Tunnel": {
+      "zh": "隧道",
+      "layer": "L0",
+      "level": 0,
+      "samples": 143
+    },
+    "Water": {
+      "zh": "水域",
+      "layer": "L0",
+      "level": 0,
+      "samples": 62
+    },
+    "TopofMid": {
+      "zh": "中门",
+      "layer": "L1",
+      "level": 1,
+      "samples": 48
+    }
+  },
+  "directed_transitions": [
+    {
+      "from": "Middle",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "Middle",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "Middle",
+      "to": "Alley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "Middle",
+      "to": "TopofMid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 20,
+      "source": "manual+observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "CTSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 53,
+      "source": "manual+observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Ruins",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "SideHall",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "SideHall",
+      "to": "SideEntrance",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "SideEntrance",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "Alley",
+      "to": "Ruins",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "Alley",
+      "to": "Ramp",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "Ramp",
+      "to": "House",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "House",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "manual+observed"
+    },
+    {
+      "from": "Ramp",
+      "to": "TSideUpper",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "TSideUpper",
+      "to": "MainHall",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "MainHall",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "TSpawn",
+      "to": "TSideLower",
+      "kind": "stairs",
+      "level_delta": -1,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "TSideLower",
+      "to": "Tunnel",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "Tunnel",
+      "to": "Water",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 66,
+      "source": "manual+observed"
+    },
+    {
+      "from": "Water",
+      "to": "BombsiteB",
+      "kind": "stairs",
+      "level_delta": 1,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "TopofMid",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    },
+    {
+      "from": "Outside",
+      "to": "Ramp",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 0,
+      "source": "manual"
+    }
+  ]
+}

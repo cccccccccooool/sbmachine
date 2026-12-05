@@ -1,0 +1,186 @@
+{
+  "version": 2,
+  "map_name": "de_vertigo",
+  "source": {
+    "method": "manual_bootstrap_from_dem_observed_places",
+    "parser_field": "Player.LastPlaceName / m_szLastPlaceName",
+    "manual_review_required": true,
+    "manual_reviewed": false,
+    "review_scope": "labels_only",
+    "label_audit": "cs2-intel-20261125/callouts/vertigo.md（知乎正典化主表＋表外 DEM 实测行）；中文名逐字抄表，表内无中文名者留空",
+    "topology_review": "昆明已无 Vertigo 逐 tick 解析产物（hltv-six-20261125 已清理、无 Vertigo .dem 在库），无法抠实测转移边，directed_transitions 留空；后续有 DEM 时按 Mirage 同法补边",
+    "observed_places": {
+      "match": "PW Shanghai Major 2024：3DMAX vs MIBR（de_vertigo）",
+      "parser": "仓库 Go 解析器（demoinfocs）",
+      "evidence_files": "cs2-intel-20261125/dem-observed-places.md（de_vertigo 节）＋ cs2-intel-20261125/dem-six-20261125/vertigo.json",
+      "observed_place_count": 23,
+      "total_samples": 72590,
+      "note": "samples 为该场解析出的逐点位玩家计数（Go 解析器口径）；原 callouts.json 所在目录已于昆明清理，计数以本机情报夹留存件为准"
+    },
+    "layer_basis": "点位表说明（T 出生在下层、两包点与 CT 出生在上层）＋地图结构；无 z 坐标实测，跨层点位（Elevator/Bridge/ARamp/TCorridorUp/Mid）按主体所在层定层，待有 DEM 时以 z 坐标复核"
+  },
+  "callouts": {
+    "TSpawn": {
+      "zh": "匪家",
+      "layer": "L0",
+      "level": 0,
+      "samples": 13039,
+      "area": "匪家"
+    },
+    "CTSpawn": {
+      "zh": "警家",
+      "layer": "L1",
+      "level": 1,
+      "samples": 12221,
+      "area": "警家"
+    },
+    "BombsiteB": {
+      "zh": "B包点",
+      "layer": "L1",
+      "level": 1,
+      "samples": 8559,
+      "area": "B区"
+    },
+    "BombsiteA": {
+      "zh": "A包点",
+      "layer": "L1",
+      "level": 1,
+      "samples": 5589,
+      "area": "A区"
+    },
+    "Mid": {
+      "zh": "中路",
+      "layer": "L0",
+      "level": 0,
+      "samples": 4422,
+      "area": "中路"
+    },
+    "Bridge": {
+      "zh": "桥",
+      "layer": "L1",
+      "level": 1,
+      "samples": 4281,
+      "area": "中路"
+    },
+    "Tunnels": {
+      "zh": "长廊（存疑）",
+      "layer": "L0",
+      "level": 0,
+      "samples": 3806,
+      "area": "匪家"
+    },
+    "ARamp": {
+      "zh": "大坡",
+      "layer": "L1",
+      "level": 1,
+      "samples": 3122,
+      "area": "A区"
+    },
+    "Elevator": {
+      "zh": "电梯房",
+      "layer": "L1",
+      "level": 1,
+      "samples": 2704,
+      "area": "中路"
+    },
+    "Pit": {
+      "zh": "",
+      "layer": "L0",
+      "level": 0,
+      "samples": 2683,
+      "area": "B区"
+    },
+    "Side": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 2514,
+      "area": "A区"
+    },
+    "TCorridorUp": {
+      "zh": "中厅",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1477,
+      "area": "中路"
+    },
+    "Crane": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1472,
+      "area": "B区"
+    },
+    "TopofMid": {
+      "zh": "中路箱子（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1470,
+      "area": "中路"
+    },
+    "Scaffolding": {
+      "zh": "黄布/铁板",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1173,
+      "area": "A区"
+    },
+    "BPlatform": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1103,
+      "area": "B区"
+    },
+    "BackofB": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 970,
+      "area": "B区"
+    },
+    "BackofA": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 542,
+      "area": "A区"
+    },
+    "LadderTop": {
+      "zh": "电梯间",
+      "layer": "L1",
+      "level": 1,
+      "samples": 522,
+      "area": "B区"
+    },
+    "APlatform": {
+      "zh": "A平台",
+      "layer": "L1",
+      "level": 1,
+      "samples": 337,
+      "area": "A区"
+    },
+    "Connector": {
+      "zh": "连接（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 334,
+      "area": "中路"
+    },
+    "LadderBottom": {
+      "zh": "电梯间下（存疑）",
+      "layer": "L0",
+      "level": 0,
+      "samples": 129,
+      "area": "B区"
+    },
+    "BackDoor": {
+      "zh": "后路",
+      "layer": "L1",
+      "level": 1,
+      "samples": 121,
+      "area": "警家"
+    }
+  },
+  "directed_transitions": []
+}

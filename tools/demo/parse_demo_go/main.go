@@ -1,12 +1,5 @@
-// 6657 风格离线录像解说 AI 项目
-// 项目功能：搭建一个"整段 CS2 录像 -> 分回合时间线 -> 人设 LLM 解说文本 -> GPT-SoVITS 语音"的离线生成流水线。
-// 本文件功能：parse_demo_go: CS2 demo → JSON artefacts consumed by DemoQuery.
-// Replaces tools/parse_demo.py (awpy). Uses markus-wa/demoinfocs-golang v5.
-//
-// 启动方式：被 tools/parse_demo.py 通过子进程调用（parse_demo_go --demo match.dem --output-dir output/demo）
-// 输入数据流：CS2 .dem 文件。
-// 输出数据流：output/demo/ 目录下的 JSON/jsonl 文件（demo_meta.json/rounds.json/kills.json 等）。
-// 用法用途：解析 CS2 demo 文件，产出回合边界、击杀、道具、伤害、烟雾、燃烧弹、闪光、逐帧状态等 JSON 产物。
+// parse_demo_go: CS2 demo → JSON artefacts consumed by DemoQuery (demoinfocs-golang v5).
+// 由 tools/demo/parse_demo.py 通过子进程调用（parse_demo_go --demo match.dem --output-dir output/demo）。
 //
 // NOTE: 使用 demoinfocs-golang v5.2.0，NewParserWithConfig 强制顺序解析（确定性输出）并开启 PacketEntities panic 容错。
 //
@@ -27,6 +20,8 @@
 //	ticks.jsonl        sampled player state (every ~0.5s)
 //	roster.json        unique players (steamid, name, team)
 //	callouts.json      parser-observed callout ID -> sampled-row count
+//	bomb_events.json   raw C4 pickup/drop events with event-time player state
+//	inventory.json     freeze-end inventories and subsequent frame changes
 package main
 
 import (
@@ -48,10 +43,11 @@ import (
 // ── output structs ────────────────────────────────────────────────────────────
 
 type DemoMeta struct {
-	TickRate        float64 `json:"tick_rate"`
-	MapName         string  `json:"map_name"`
-	ServerName      string  `json:"server_name"`
-	DemoVersionName string  `json:"demo_version_name"`
+	TickRate        float64         `json:"tick_rate"`
+	MapName         string          `json:"map_name"`
+	ServerName      string          `json:"server_name"`
+	DemoVersionName string          `json:"demo_version_name"`
+	Capabilities    map[string]bool `json:"capabilities"`
 }
 
 type RoundRecord struct {
@@ -69,6 +65,9 @@ type RoundRecord struct {
 	BombSite            string `json:"bomb_site"`
 	CTAliveEnd          int    `json:"ct_alive_end"`
 	TAliveEnd           int    `json:"t_alive_end"`
+	CTScore             int    `json:"ct_score"`
+	TScore              int    `json:"t_score"`
+	RoundBombDetails
 }
 
 type KillRecord struct {
@@ -87,21 +86,82 @@ type KillRecord struct {
 	AttackerBlind   bool    `json:"attacker_blind"`
 	AssistedFlash   bool    `json:"assisted_flash"`
 	Distance        float64 `json:"distance"`
+	// ── v2 击杀瞬间双向快照 ──
+	KillerX             *float64 `json:"killer_x,omitempty"`
+	KillerY             *float64 `json:"killer_y,omitempty"`
+	KillerZ             *float64 `json:"killer_z,omitempty"`
+	VictimX             *float64 `json:"victim_x,omitempty"`
+	VictimY             *float64 `json:"victim_y,omitempty"`
+	VictimZ             *float64 `json:"victim_z,omitempty"`
+	KillerYaw           *float64 `json:"killer_yaw,omitempty"`
+	VictimYaw           *float64 `json:"victim_yaw,omitempty"`
+	KillerAirborne      bool     `json:"killer_airborne"`
+	VictimAirborne      bool     `json:"victim_airborne"`
+	KillerScoped        bool     `json:"killer_scoped"`
+	VictimScoped        bool     `json:"victim_scoped"`
+	KillerSpottedVictim bool     `json:"killer_spotted_victim"`
+	VictimSpottedKiller bool     `json:"victim_spotted_killer"`
+	KillDetails
+}
+
+// EventSnapshot 击杀前采样快照（跨 tick 规则：背身/切枪/跳杀）。
+type EventSnapshot struct {
+	Tick         int     `json:"tick"`
+	EventKind    string  `json:"event_kind"`
+	EventTick    int     `json:"event_tick"`
+	EventRound   int     `json:"event_round"`
+	SteamID      string  `json:"steamid"`
+	Name         string  `json:"name"`
+	Side         string  `json:"side"`
+	X            float64 `json:"x"`
+	Y            float64 `json:"y"`
+	Z            float64 `json:"z"`
+	Yaw          float64 `json:"yaw"`
+	HP           int     `json:"hp"`
+	ActiveWeapon string  `json:"active_weapon"`
+	IsWalking    bool    `json:"is_walking"`
+	IsAirborne   bool    `json:"is_airborne"`
+	IsDucking    bool    `json:"is_ducking"`
+	IsScoped     bool    `json:"is_scoped"`
+}
+
+// FiredRecord 武器开火事件（颗秒/水枪/单发判定）。
+type FiredRecord struct {
+	Tick         int      `json:"tick"`
+	RoundNo      int      `json:"round_no"`
+	Shooter      string   `json:"shooter"`
+	ShooterSteam string   `json:"shooter_steam"`
+	Weapon       string   `json:"weapon"`
+	X            *float64 `json:"x,omitempty"`
+	Y            *float64 `json:"y,omitempty"`
+	Z            *float64 `json:"z,omitempty"`
+	FiredDetails
+}
+
+// EquipRecord 换武器事件（切刀就死/换枪节奏）。
+type EquipRecord struct {
+	Tick    int    `json:"tick"`
+	RoundNo int    `json:"round_no"`
+	Player  string `json:"player"`
+	SteamID string `json:"steamid"`
+	Weapon  string `json:"weapon"`
 }
 
 type GrenadeRecord struct {
-	EntityID  string   `json:"entity_id"`
-	RoundNo   int      `json:"round_no"`
-	Thrower   string   `json:"thrower"`
-	Type      string   `json:"type"`
-	ThrowTick *int     `json:"throw_tick"`
-	DetTick   *int     `json:"det_tick"`
-	DestX     *float64 `json:"dest_x"`
-	DestY     *float64 `json:"dest_y"`
-	DestZ     *float64 `json:"dest_z"`
-	ThrowPosX *float64 `json:"throw_pos_x"`
-	ThrowPosY *float64 `json:"throw_pos_y"`
-	ThrowPosZ *float64 `json:"throw_pos_z"`
+	EntityID      string   `json:"entity_id"`
+	StableEventID string   `json:"stable_event_id"`
+	RoundNo       int      `json:"round_no"`
+	Thrower       string   `json:"thrower"`
+	Type          string   `json:"type"`
+	ThrowTick     *int     `json:"throw_tick"`
+	DetTick       *int     `json:"det_tick"`
+	DestX         *float64 `json:"dest_x"`
+	DestY         *float64 `json:"dest_y"`
+	DestZ         *float64 `json:"dest_z"`
+	ThrowPosX     *float64 `json:"throw_pos_x"`
+	ThrowPosY     *float64 `json:"throw_pos_y"`
+	ThrowPosZ     *float64 `json:"throw_pos_z"`
+	GrenadeDetails
 }
 
 type DamageRecord struct {
@@ -118,6 +178,7 @@ type DamageRecord struct {
 	HitGroup      string `json:"hit_group"`
 	Weapon        string `json:"weapon"`
 	ThroughSmoke  bool   `json:"through_smoke"`
+	DamageDetails
 }
 
 type SmokeRecord struct {
@@ -157,6 +218,7 @@ type FlashRecord struct {
 	AttackerSteam string  `json:"attacker_steam"`
 	DurationS     float64 `json:"duration_s"`
 	IsTeammate    bool    `json:"is_teammate"`
+	FlashDetails
 }
 
 type TickRecord struct {
@@ -177,6 +239,16 @@ type TickRecord struct {
 	Money        int     `json:"money"`
 	Callout      string  `json:"callout"`
 	IsBlind      bool    `json:"is_blind"`
+	// ── v2 常态状态采样 ──
+	Yaw                 float64 `json:"yaw"`
+	Pitch               float64 `json:"pitch"`
+	IsWalking           bool    `json:"is_walking"`
+	IsAirborne          bool    `json:"is_airborne"`
+	IsDucking           bool    `json:"is_ducking"`
+	IsScoped            bool    `json:"is_scoped"`
+	ZoomLevel           int     `json:"zoom_level"`
+	InBombZone          bool    `json:"in_bomb_zone"`
+	MoneySpentThisRound int     `json:"money_spent_this_round"`
 }
 
 type RosterEntry struct {
@@ -317,6 +389,7 @@ func validateEntitySnapshots(tickCount, rosterCount int) error {
 func main() {
 	demoPath := flag.String("demo", "", ".dem file path (required)")
 	outDir := flag.String("output-dir", "output/demo", "output directory")
+	maxTick := flag.Int("max-tick", 0, "stop after this ingame tick (0 parses the full demo)")
 	flag.Parse()
 
 	if *demoPath == "" {
@@ -355,6 +428,25 @@ func main() {
 	smokeList := []SmokeRecord{}
 	infernos := []InfernoRecord{}
 	flashes := []FlashRecord{}
+	fired := []FiredRecord{}
+	equips := []EquipRecord{}
+	eventSnapshots := []EventSnapshot{}
+
+	// 击杀前采样缓冲：保留最近若干采样 tick 的全员状态行
+	type playerSnap struct {
+		tick                               int
+		steamID                            string
+		name                               string
+		side                               string
+		x, y, z                            float64
+		yaw                                float64
+		hp                                 int
+		weapon                             string
+		walking, airborne, ducking, scoped bool
+	}
+	var snapRing []playerSnap
+	const snapRetainTicks = 512
+	const snapLookbackTicks = 128
 
 	// per-round accumulators
 	roundStart := map[int]int{}
@@ -370,9 +462,12 @@ func main() {
 	roundDefuserHasKit := map[int]*bool{}
 	roundCTAlive := map[int]int{}
 	roundTAlive := map[int]int{}
+	roundCTScore := map[int]int{}
+	roundTScore := map[int]int{}
 
 	// grenade entity tracking
 	grenadeMap := map[int]*GrenadeRecord{}
+	grenadeSameTickOrdinal := map[string]int{}
 
 	// smoke entity tracking
 	smokeMap := map[int]*SmokeRecord{}
@@ -428,11 +523,20 @@ func main() {
 		}
 		roundCTAlive[currentRound] = ct
 		roundTAlive[currentRound] = t
+		ctScore := p.GameState().Team(common.TeamCounterTerrorists).Score()
+		tScore := p.GameState().Team(common.TeamTerrorists).Score()
+		roundCTScore[currentRound] = ctScore
+		roundTScore[currentRound] = tScore
 	})
 
 	p.RegisterEventHandler(func(e events.Kill) {
 		tick := p.GameState().IngameTick()
 		dist := 0.0
+		var kx, ky, kz, vx, vy, vz *float64
+		var kYaw, vYaw *float64
+		kAir, vAir := false, false
+		kScoped, vScoped := false, false
+		kSpotsV, vSpotsK := false, false
 		if e.Killer != nil && e.Victim != nil {
 			kp := e.Killer.Position()
 			vp := e.Victim.Position()
@@ -440,6 +544,19 @@ func main() {
 			dy := kp.Y - vp.Y
 			dz := kp.Z - vp.Z
 			dist = math.Sqrt(dx*dx + dy*dy + dz*dz)
+			kx, ky, kz = ptrFloat(math.Round(kp.X*10)/10), ptrFloat(math.Round(kp.Y*10)/10), ptrFloat(math.Round(kp.Z*10)/10)
+			vx, vy, vz = ptrFloat(math.Round(vp.X*10)/10), ptrFloat(math.Round(vp.Y*10)/10), ptrFloat(math.Round(vp.Z*10)/10)
+			kYaw = ptrFloat(math.Round(float64(e.Killer.ViewDirectionX())*10) / 10)
+			vYaw = ptrFloat(math.Round(float64(e.Victim.ViewDirectionX())*10) / 10)
+			kAir, vAir = e.Killer.IsAirborne(), e.Victim.IsAirborne()
+			if e.Killer.ActiveWeapon() != nil {
+				kScoped = e.Killer.IsScoped()
+			}
+			if e.Victim.ActiveWeapon() != nil {
+				vScoped = e.Victim.IsScoped()
+			}
+			kSpotsV = e.Killer.HasSpotted(e.Victim)
+			vSpotsK = e.Victim.HasSpotted(e.Killer)
 		}
 		kills = append(kills, KillRecord{
 			Tick:            tick,
@@ -457,7 +574,50 @@ func main() {
 			AttackerBlind:   e.AttackerBlind,
 			AssistedFlash:   e.AssistedFlash,
 			Distance:        math.Round(dist*10) / 10,
+			KillerX:         kx, KillerY: ky, KillerZ: kz,
+			VictimX: vx, VictimY: vy, VictimZ: vz,
+			KillerYaw: kYaw, VictimYaw: vYaw,
+			KillerAirborne: kAir, VictimAirborne: vAir,
+			KillerScoped: kScoped, VictimScoped: vScoped,
+			KillerSpottedVictim: kSpotsV, VictimSpottedKiller: vSpotsK,
+			KillDetails: killDetails(e),
 		})
+
+		// 击杀前采样快照：killer / victim 在击杀 tick 之前的最近状态行
+		names := map[string]string{}
+		if e.Killer != nil {
+			names[playerSteam(e.Killer)] = playerName(e.Killer)
+		}
+		if e.Victim != nil {
+			names[playerSteam(e.Victim)] = playerName(e.Victim)
+		}
+		lo := tick - snapLookbackTicks
+		for i := len(snapRing) - 1; i >= 0; i-- {
+			row := &snapRing[i]
+			if row.tick >= tick || row.tick < lo {
+				continue
+			}
+			if _, ok := names[row.steamID]; !ok {
+				continue
+			}
+			eventSnapshots = append(eventSnapshots, EventSnapshot{
+				Tick:       row.tick,
+				EventKind:  "kill",
+				EventTick:  tick,
+				EventRound: currentRound,
+				SteamID:    row.steamID,
+				Name:       row.name,
+				Side:       row.side,
+				X:          row.x, Y: row.y, Z: row.z,
+				Yaw:          row.yaw,
+				HP:           row.hp,
+				ActiveWeapon: row.weapon,
+				IsWalking:    row.walking,
+				IsAirborne:   row.airborne,
+				IsDucking:    row.ducking,
+				IsScoped:     row.scoped,
+			})
+		}
 	})
 
 	p.RegisterEventHandler(func(e events.PlayerHurt) {
@@ -474,6 +634,7 @@ func main() {
 			ArmorDmg:      e.ArmorDamage,
 			HitGroup:      hitGroupName(e.HitGroup),
 			Weapon:        weaponName(e.Weapon),
+			DamageDetails: damageDetails(e.Attacker, victim),
 		}
 		if victim != nil {
 			dmg.HealthAfter = victim.Health()
@@ -485,10 +646,13 @@ func main() {
 	p.RegisterEventHandler(func(e events.BombPlanted) {
 		tick := p.GameState().IngameTick()
 		roundBombPlanted[currentRound] = ptrInt(tick)
-		if e.BombEvent.Site == 'A' {
+		switch e.BombEvent.Site {
+		case events.BombsiteA:
 			roundBombSite[currentRound] = "A"
-		} else {
+		case events.BombsiteB:
 			roundBombSite[currentRound] = "B"
+		default:
+			roundBombSite[currentRound] = ""
 		}
 	})
 
@@ -506,43 +670,6 @@ func main() {
 		tick := p.GameState().IngameTick()
 		roundBombBeginDefuse[currentRound] = ptrInt(tick)
 		roundDefuserHasKit[currentRound] = ptrBool(e.HasKit)
-	})
-
-	p.RegisterEventHandler(func(e events.GrenadeProjectileThrow) {
-		proj := e.Projectile
-		if proj == nil {
-			return
-		}
-		tick := p.GameState().IngameTick()
-		eid := proj.UniqueID()
-		pos := proj.Position()
-		throwerName := playerName(proj.Thrower)
-		grenadeMap[int(eid)] = &GrenadeRecord{
-			EntityID:  fmt.Sprintf("%d", eid),
-			RoundNo:   currentRound,
-			Thrower:   throwerName,
-			Type:      proj.WeaponInstance.Type.String(),
-			ThrowTick: ptrInt(tick),
-			ThrowPosX: ptrFloat(pos.X),
-			ThrowPosY: ptrFloat(pos.Y),
-			ThrowPosZ: ptrFloat(pos.Z),
-		}
-	})
-
-	p.RegisterEventHandler(func(e events.GrenadeProjectileDestroy) {
-		proj := e.Projectile
-		if proj == nil {
-			return
-		}
-		tick := p.GameState().IngameTick()
-		eid := int(proj.UniqueID())
-		pos := proj.Position()
-		if rec, ok := grenadeMap[eid]; ok {
-			rec.DetTick = ptrInt(tick)
-			rec.DestX = ptrFloat(pos.X)
-			rec.DestY = ptrFloat(pos.Y)
-			rec.DestZ = ptrFloat(pos.Z)
-		}
 	})
 
 	p.RegisterEventHandler(func(e events.SmokeStart) {
@@ -629,26 +756,42 @@ func main() {
 		}
 	})
 
-	p.RegisterEventHandler(func(e events.PlayerFlashed) {
-		tick := p.GameState().IngameTick()
-		victim := e.Player
-		atk := e.Attacker
-		sameTeam := false
-		if victim != nil && atk != nil {
-			sameTeam = victim.Team == atk.Team
+	p.RegisterEventHandler(func(e events.WeaponFire) {
+		shooter := e.Shooter
+		if shooter == nil {
+			return
 		}
-		dur := e.FlashDuration().Seconds()
-		flashes = append(flashes, FlashRecord{
-			Tick:          tick,
-			RoundNo:       currentRound,
-			Victim:        playerName(victim),
-			VictimSteam:   playerSteam(victim),
-			Attacker:      playerName(atk),
-			AttackerSteam: playerSteam(atk),
-			DurationS:     math.Round(dur*100) / 100,
-			IsTeammate:    sameTeam,
+		tick := p.GameState().IngameTick()
+		rec := FiredRecord{
+			Tick:         tick,
+			RoundNo:      currentRound,
+			Shooter:      playerName(shooter),
+			ShooterSteam: playerSteam(shooter),
+			Weapon:       weaponName(e.Weapon),
+			FiredDetails: firedDetails(shooter),
+		}
+		pos := shooter.Position()
+		rec.X, rec.Y, rec.Z = ptrFloat(math.Round(pos.X*10)/10), ptrFloat(math.Round(pos.Y*10)/10), ptrFloat(math.Round(pos.Z*10)/10)
+		fired = append(fired, rec)
+	})
+
+	p.RegisterEventHandler(func(e events.ItemEquip) {
+		if e.Player == nil {
+			return
+		}
+		tick := p.GameState().IngameTick()
+		equips = append(equips, EquipRecord{
+			Tick:    tick,
+			RoundNo: currentRound,
+			Player:  playerName(e.Player),
+			SteamID: playerSteam(e.Player),
+			Weapon:  weaponName(e.Weapon),
 		})
 	})
+
+	registerGrenadeEvents(p, &currentRound, grenadeMap, grenadeSameTickOrdinal, &flashes)
+	bombEvents := registerBombEvents(p, &currentRound)
+	inventory := registerInventoryEvents(p, &currentRound)
 
 	// ── tick sampling ─────────────────────────────────────────────────────────
 	ticksFile, err := os.Create(filepath.Join(*outDir, "ticks.jsonl"))
@@ -692,23 +835,35 @@ func main() {
 				ammo = aw.AmmoInMagazine()
 			}
 			rec := TickRecord{
-				Tick:         tick,
-				RoundNo:      currentRound,
-				SteamID:      playerSteam(pl),
-				Name:         pl.Name,
-				Side:         sideStr(pl.Team),
-				X:            math.Round(pos.X*10) / 10,
-				Y:            math.Round(pos.Y*10) / 10,
-				Z:            math.Round(pos.Z*10) / 10,
-				HP:           pl.Health(),
-				Armor:        pl.Armor(),
-				HasHelmet:    pl.HasHelmet(),
-				HasKit:       pl.HasDefuseKit(),
-				ActiveWeapon: wpn,
-				Ammo:         ammo,
-				Money:        pl.Money(),
-				Callout:      pl.LastPlaceName(),
-				IsBlind:      pl.IsBlinded(),
+				Tick:                tick,
+				RoundNo:             currentRound,
+				SteamID:             playerSteam(pl),
+				Name:                pl.Name,
+				Side:                sideStr(pl.Team),
+				X:                   math.Round(pos.X*10) / 10,
+				Y:                   math.Round(pos.Y*10) / 10,
+				Z:                   math.Round(pos.Z*10) / 10,
+				HP:                  pl.Health(),
+				Armor:               pl.Armor(),
+				HasHelmet:           pl.HasHelmet(),
+				HasKit:              pl.HasDefuseKit(),
+				ActiveWeapon:        wpn,
+				Ammo:                ammo,
+				Money:               pl.Money(),
+				Callout:             pl.LastPlaceName(),
+				IsBlind:             pl.IsBlinded(),
+				Yaw:                 math.Round(float64(pl.ViewDirectionX())*10) / 10,
+				Pitch:               math.Round(float64(pl.ViewDirectionY())*10) / 10,
+				IsWalking:           pl.IsWalking(),
+				IsAirborne:          pl.IsAirborne(),
+				IsDucking:           pl.IsDucking(),
+				IsScoped:            pl.IsScoped(),
+				ZoomLevel:           0,
+				InBombZone:          pl.IsInBombZone(),
+				MoneySpentThisRound: pl.MoneySpentThisRound(),
+			}
+			if aw := pl.ActiveWeapon(); aw != nil {
+				rec.ZoomLevel = int(aw.ZoomLevel())
 			}
 			if err := tickEncoder.Encode(rec); err != nil {
 				tickWriteErr = err
@@ -717,6 +872,24 @@ func main() {
 			tickCount++
 			if rec.Callout != "" {
 				calloutCounts[rec.Callout]++
+			}
+			// 击杀前采样缓冲
+			snapRing = append(snapRing, playerSnap{
+				tick:    tick,
+				steamID: rec.SteamID,
+				name:    rec.Name,
+				side:    rec.Side,
+				x:       rec.X, y: rec.Y, z: rec.Z,
+				yaw:      rec.Yaw,
+				hp:       rec.HP,
+				weapon:   rec.ActiveWeapon,
+				walking:  rec.IsWalking,
+				airborne: rec.IsAirborne,
+				ducking:  rec.IsDucking,
+				scoped:   rec.IsScoped,
+			})
+			if len(snapRing) > snapRetainTicks {
+				snapRing = snapRing[len(snapRing)-snapRetainTicks:]
 			}
 			// update roster
 			sid := playerSteam(pl)
@@ -739,7 +912,20 @@ func main() {
 				parseErr = fmt.Errorf("parse panic: %v", r)
 			}
 		}()
-		parseErr = p.ParseToEnd()
+		if *maxTick > 0 {
+			for {
+				more, err := p.ParseNextFrame()
+				if err != nil {
+					parseErr = err
+					break
+				}
+				if !more || p.GameState().IngameTick() >= *maxTick {
+					break
+				}
+			}
+		} else {
+			parseErr = p.ParseToEnd()
+		}
 		if parseErr == io.EOF {
 			parseErr = nil
 		}
@@ -791,6 +977,9 @@ func main() {
 			BombSite:            roundBombSite[rno],
 			CTAliveEnd:          roundCTAlive[rno],
 			TAliveEnd:           roundTAlive[rno],
+			CTScore:             roundCTScore[rno],
+			TScore:              roundTScore[rno],
+			RoundBombDetails:    bombEvents.Details[rno],
 		}
 		rounds = append(rounds, rec)
 	}
@@ -814,6 +1003,21 @@ func main() {
 		MapName:         mapName,
 		ServerName:      serverName,
 		DemoVersionName: "CS2",
+		Capabilities: map[string]bool{
+			"kill_snapshot":        true,
+			"movement_state":       true,
+			"orientation":          true,
+			"bomb_zone":            true,
+			"money_spent":          true,
+			"spotted_observation":  true,
+			"weapon_fire":          true,
+			"item_equip":           len(equips) > 0,
+			"event_snapshots":      true,
+			"grenade_stable_event": true,
+			"round_scores":         true,
+			"bomb_events":          len(bombEvents.Events) > 0,
+			"inventory":            len(inventory.Rows) > 0,
+		},
 	}
 	if err := writeJSON(filepath.Join(*outDir, "demo_meta.json"), meta); err != nil {
 		log.Fatalf("write demo_meta: %v", err)
@@ -824,6 +1028,19 @@ func main() {
 		log.Fatalf("write rounds: %v", err)
 	}
 	fmt.Printf("  rounds: %d\n", len(rounds))
+
+	if err := writeJSON(filepath.Join(*outDir, "bomb_events.json"), bombEvents.Events); err != nil {
+		log.Fatalf("write bomb_events: %v", err)
+	}
+	fmt.Printf("  bomb_events: %d\n", len(bombEvents.Events))
+
+	if err := writeJSON(filepath.Join(*outDir, "inventory.json"), inventory.Rows); err != nil {
+		log.Fatalf("write inventory: %v", err)
+	}
+	fmt.Printf("  inventory: %d (initial=%d changes=%d double_flash=%d c4=%d unknown_items=%d unknown_flash_count=%d)\n",
+		len(inventory.Rows), inventory.Stats.InitialRows, inventory.Stats.ChangeRows,
+		inventory.Stats.RowsWithDoubleFlash, inventory.Stats.RowsWithC4,
+		inventory.Stats.RowsWithUnknownItems, inventory.Stats.RowsWithUnknownFlashCount)
 
 	roster := make([]RosterEntry, 0, len(rosterSeen))
 	for _, r := range rosterSeen {
@@ -863,6 +1080,21 @@ func main() {
 		log.Fatalf("write flashes: %v", err)
 	}
 	fmt.Printf("  flashes: %d\n", len(flashes))
+
+	if err := writeJSON(filepath.Join(*outDir, "fired.json"), fired); err != nil {
+		log.Fatalf("write fired: %v", err)
+	}
+	fmt.Printf("  fired: %d\n", len(fired))
+
+	if err := writeJSON(filepath.Join(*outDir, "equips.json"), equips); err != nil {
+		log.Fatalf("write equips: %v", err)
+	}
+	fmt.Printf("  equips: %d\n", len(equips))
+
+	if err := writeJSON(filepath.Join(*outDir, "event_snapshots.json"), eventSnapshots); err != nil {
+		log.Fatalf("write event_snapshots: %v", err)
+	}
+	fmt.Printf("  event_snapshots: %d\n", len(eventSnapshots))
 
 	// A compact exact index for manual map initialization. Full coordinates
 	// remain in ticks.jsonl for later calibration.

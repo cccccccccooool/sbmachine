@@ -1,0 +1,975 @@
+{
+  "version": 2,
+  "map_name": "de_nuke",
+  "source": {
+    "method": "manual_bootstrap_from_demoinfocs_ticks",
+    "parser_field": "Player.LastPlaceName / m_szLastPlaceName",
+    "manual_review_required": true,
+    "manual_reviewed": false,
+    "review_scope": "labels_only",
+    "label_audit": "cs2-intel-20261125/callouts/nuke.md（知乎正典化主表＋表外 DEM 实测行）；中文名逐字抄表，无中文名者留空",
+    "topology_review": "directed_transitions 全部取自实测边集（同回合、tick 差<=128、两端 hp>0 过滤），无人工补边；kind/one_way 为结构默认值，未逐边审计",
+    "layer_method": "Nuke 双层：按每点位样本 z 坐标分带（z<=-500 为下层地面带），多数样本所在层记为该点位层级；跨层点位（Ramp/Secret/Vents）的样本分布见建图报告",
+    "observed_transitions": {
+      "ticks_file": "/home/muse/submissions/de-nuke-parts/demo/ticks.jsonl",
+      "parser_field": "Player.LastPlaceName / m_szLastPlaceName（解析 ticks 中的 callout 字段）",
+      "tick_rows": 72440,
+      "observed_edge_count": 83,
+      "edge_filter_note": "Edges counted only within same round, consecutive samples of same player with tick delta <=128 and hp>0 at both ends (excludes respawn/round-change jumps)."
+    }
+  },
+  "callouts": {
+    "Admin": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1056,
+      "area": "B区"
+    },
+    "BombsiteA": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 6703,
+      "area": "A区"
+    },
+    "BombsiteB": {
+      "zh": "",
+      "layer": "L2",
+      "level": 2,
+      "samples": 3420,
+      "area": "B区"
+    },
+    "CTSpawn": {
+      "zh": "警家",
+      "layer": "L1",
+      "level": 1,
+      "samples": 9514,
+      "area": "警家"
+    },
+    "Catwalk": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 221,
+      "area": "A区"
+    },
+    "Control": {
+      "zh": "控制室",
+      "layer": "L1",
+      "level": 1,
+      "samples": 910,
+      "area": "警家"
+    },
+    "Crane": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 361,
+      "area": "A区"
+    },
+    "Decon": {
+      "zh": "K2/洗手间（存疑）",
+      "layer": "L2",
+      "level": 2,
+      "samples": 417,
+      "area": "B区"
+    },
+    "Garage": {
+      "zh": "红房/大仓",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1359,
+      "area": "外场"
+    },
+    "Heaven": {
+      "zh": "三楼 / 天堂",
+      "layer": "L1",
+      "level": 1,
+      "samples": 971,
+      "area": "A区"
+    },
+    "Hell": {
+      "zh": "地狱",
+      "layer": "L1",
+      "level": 1,
+      "samples": 840,
+      "area": "A区"
+    },
+    "Hut": {
+      "zh": "黄房",
+      "layer": "L1",
+      "level": 1,
+      "samples": 745,
+      "area": "A区"
+    },
+    "HutRoof": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 876,
+      "area": "A区"
+    },
+    "Lobby": {
+      "zh": "匪厅二层（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 2916,
+      "area": "匪家"
+    },
+    "LockerRoom": {
+      "zh": "更衣室",
+      "layer": "L1",
+      "level": 1,
+      "samples": 333,
+      "area": "警家"
+    },
+    "Mini": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1319,
+      "area": "外场"
+    },
+    "Observation": {
+      "zh": "",
+      "layer": "L2",
+      "level": 2,
+      "samples": 254,
+      "area": "B区"
+    },
+    "Outside": {
+      "zh": "内场（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 13675,
+      "area": "外场"
+    },
+    "Rafters": {
+      "zh": "屋檐",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1882,
+      "area": "A区"
+    },
+    "Ramp": {
+      "zh": "铁板 / 斜坡",
+      "layer": "L1",
+      "level": 1,
+      "samples": 4759,
+      "area": "B区"
+    },
+    "Roof": {
+      "zh": "匪厅屋顶",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1206,
+      "area": "匪家"
+    },
+    "Secret": {
+      "zh": "K1",
+      "layer": "L2",
+      "level": 2,
+      "samples": 1315,
+      "area": "外场"
+    },
+    "Silo": {
+      "zh": "山上/水箱",
+      "layer": "L1",
+      "level": 1,
+      "samples": 693,
+      "area": "外场"
+    },
+    "Squeaky": {
+      "zh": "铁门",
+      "layer": "L1",
+      "level": 1,
+      "samples": 890,
+      "area": "A区"
+    },
+    "TSpawn": {
+      "zh": "匪家",
+      "layer": "L1",
+      "level": 1,
+      "samples": 10657,
+      "area": "匪家"
+    },
+    "Trophy": {
+      "zh": "陈列室",
+      "layer": "L1",
+      "level": 1,
+      "samples": 913,
+      "area": "警家"
+    },
+    "Tunnels": {
+      "zh": "K1走廊（存疑）",
+      "layer": "L2",
+      "level": 2,
+      "samples": 2965,
+      "area": "B区"
+    },
+    "Vending": {
+      "zh": "贩卖机",
+      "layer": "L1",
+      "level": 1,
+      "samples": 779,
+      "area": "警家"
+    },
+    "Vents": {
+      "zh": "管道",
+      "layer": "L2",
+      "level": 2,
+      "samples": 491,
+      "area": "B区"
+    }
+  },
+  "directed_transitions": [
+    {
+      "from": "TSpawn",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 122,
+      "source": "observed"
+    },
+    {
+      "from": "CTSpawn",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 116,
+      "source": "observed"
+    },
+    {
+      "from": "Outside",
+      "to": "Hell",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 93,
+      "source": "observed"
+    },
+    {
+      "from": "Heaven",
+      "to": "Rafters",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 68,
+      "source": "observed"
+    },
+    {
+      "from": "Outside",
+      "to": "Lobby",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 67,
+      "source": "observed"
+    },
+    {
+      "from": "Hell",
+      "to": "Heaven",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 62,
+      "source": "observed"
+    },
+    {
+      "from": "Hell",
+      "to": "Admin",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 59,
+      "source": "observed"
+    },
+    {
+      "from": "Admin",
+      "to": "Ramp",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 55,
+      "source": "observed"
+    },
+    {
+      "from": "Lobby",
+      "to": "Vending",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 47,
+      "source": "observed"
+    },
+    {
+      "from": "Vending",
+      "to": "Trophy",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 47,
+      "source": "observed"
+    },
+    {
+      "from": "Trophy",
+      "to": "Control",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 40,
+      "source": "observed"
+    },
+    {
+      "from": "Outside",
+      "to": "Secret",
+      "kind": "walk",
+      "level_delta": 1,
+      "one_way": false,
+      "samples": 39,
+      "source": "observed"
+    },
+    {
+      "from": "Control",
+      "to": "Ramp",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 37,
+      "source": "observed"
+    },
+    {
+      "from": "Rafters",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 35,
+      "source": "observed"
+    },
+    {
+      "from": "Admin",
+      "to": "Hell",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 34,
+      "source": "observed"
+    },
+    {
+      "from": "Ramp",
+      "to": "Admin",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 33,
+      "source": "observed"
+    },
+    {
+      "from": "Ramp",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 1,
+      "one_way": false,
+      "samples": 32,
+      "source": "observed"
+    },
+    {
+      "from": "Hut",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 31,
+      "source": "observed"
+    },
+    {
+      "from": "Outside",
+      "to": "Mini",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 31,
+      "source": "observed"
+    },
+    {
+      "from": "Lobby",
+      "to": "Squeaky",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 31,
+      "source": "observed"
+    },
+    {
+      "from": "Outside",
+      "to": "Garage",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 31,
+      "source": "observed"
+    },
+    {
+      "from": "Secret",
+      "to": "Tunnels",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 29,
+      "source": "observed"
+    },
+    {
+      "from": "Outside",
+      "to": "Roof",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 29,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Mini",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 28,
+      "source": "observed"
+    },
+    {
+      "from": "Mini",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 28,
+      "source": "observed"
+    },
+    {
+      "from": "Mini",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 27,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Hut",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 26,
+      "source": "observed"
+    },
+    {
+      "from": "Lobby",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 24,
+      "source": "observed"
+    },
+    {
+      "from": "Garage",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 24,
+      "source": "observed"
+    },
+    {
+      "from": "Vents",
+      "to": "Tunnels",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 22,
+      "source": "observed"
+    },
+    {
+      "from": "HutRoof",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 22,
+      "source": "observed"
+    },
+    {
+      "from": "Squeaky",
+      "to": "Lobby",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 22,
+      "source": "observed"
+    },
+    {
+      "from": "Lobby",
+      "to": "Hut",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 22,
+      "source": "observed"
+    },
+    {
+      "from": "Trophy",
+      "to": "Vending",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 21,
+      "source": "observed"
+    },
+    {
+      "from": "Vending",
+      "to": "Lobby",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 21,
+      "source": "observed"
+    },
+    {
+      "from": "Squeaky",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 19,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Vents",
+      "kind": "walk",
+      "level_delta": 1,
+      "one_way": false,
+      "samples": 19,
+      "source": "observed"
+    },
+    {
+      "from": "Ramp",
+      "to": "Control",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 18,
+      "source": "observed"
+    },
+    {
+      "from": "Tunnels",
+      "to": "Decon",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 17,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "Heaven",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "Control",
+      "to": "Trophy",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "Outside",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "Rafters",
+      "to": "Heaven",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "Heaven",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "Hut",
+      "to": "Lobby",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "Decon",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "Roof",
+      "to": "Silo",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "Hell",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Ramp",
+      "kind": "walk",
+      "level_delta": -1,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "HutRoof",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Squeaky",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "Roof",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "LockerRoom",
+      "to": "Hell",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "Secret",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": -1,
+      "one_way": false,
+      "samples": 12,
+      "source": "observed"
+    },
+    {
+      "from": "Hell",
+      "to": "LockerRoom",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 11,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Observation",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 11,
+      "source": "observed"
+    },
+    {
+      "from": "Tunnels",
+      "to": "Secret",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Tunnels",
+      "to": "Vents",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Rafters",
+      "to": "HutRoof",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Roof",
+      "to": "Lobby",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Observation",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Tunnels",
+      "to": "Observation",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Heaven",
+      "to": "Hell",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 9,
+      "source": "observed"
+    },
+    {
+      "from": "Observation",
+      "to": "Tunnels",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 9,
+      "source": "observed"
+    },
+    {
+      "from": "Silo",
+      "to": "Roof",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "Silo",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "Rafters",
+      "to": "Crane",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "Vents",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": -1,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "Outside",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Decon",
+      "to": "Tunnels",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Outside",
+      "to": "CTSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Crane",
+      "to": "Rafters",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Tunnels",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Outside",
+      "to": "LockerRoom",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Decon",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 4,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 4,
+      "source": "observed"
+    },
+    {
+      "from": "Tunnels",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 3,
+      "source": "observed"
+    },
+    {
+      "from": "Lobby",
+      "to": "Roof",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 3,
+      "source": "observed"
+    },
+    {
+      "from": "Rafters",
+      "to": "Hut",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "LockerRoom",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "HutRoof",
+      "to": "Crane",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "LockerRoom",
+      "to": "Outside",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "HutRoof",
+      "to": "Hut",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    }
+  ]
+}

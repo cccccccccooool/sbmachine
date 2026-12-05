@@ -1,59 +1,282 @@
-profile: lite  # 当前运行/训练档位标识；运行时主要用于记录和选择默认策略。
+# 6657 离线录像解说管线主配置（人机合流线 / 全流程）
+# 日常换场次主要调整：paths（录像/DEM/地图/输出根目录）、phases（阶段开关）、
+# semantic（风格/P3统一并发/视觉/修订开关）与 phase4（出片与音量）；
+# 其余内部衍生路径（demo 解析目录、sbmachine 产物 JSON）全部由 paths.output_root 自动推导。
 
+# Demo 赛制规则
+# Demo 解析输出目录默认自动推导为 <paths.output_root>/demo
+demo:
+  competition_rules_path: config/rules/mr12-mr3.yaml  # 赛制规则文件路径：常规/加时局号判定规则（如 MR12+MR3）
+
+# 运行时与服务托管
+# 控制本地 AI 服务启停与 CPU/内存节流护栏
 runtime:
-  backend: local  # local: host processes; container: host core plus Compose talk/voice services.
-  manage_services: true  # 是否由编排器自动启动/停止本地或 Compose 服务。
-  compose_file: docker-compose.yml  # manage_services 使用的 Compose 文件。
-  one_model_at_a_time: true  # 是否串行占用语义和 TTS 模型显存。
-  use_gpu_guard: false  # 阶段切换时是否调用 gpu_guard 释放/恢复显存。
-
+  manage_services: true  # 自动托管本地服务：true 时按需自动拉起并健康检查本地服务，跑完后关闭
+  # 性能与资源节流护栏
+  # 非 --turbo 模式下防止 CPU/内存过载
+  perf:
+    enabled: true  # 启用资源节流：达到资源上限时自动短暂休眠让出算力
+    cpu_ceiling: 0.8  # CPU 占用上限比例：触发节流的 CPU 使用率阈值（0~1）
+    mem_ceiling: 0.8  # 内存占用上限比例：触发节流的内存使用率阈值（0~1）
+    throttle_sec: 1.0  # 节流休眠间隔（秒）：超限时每次暂停让出的秒数
+  # 本地托管服务定义
   services:
-    vllm:
-      enabled: true  # 语义 vLLM 服务是否纳入服务管理。
-      start: "bash docker/talk_entrypoint.sh"  # vLLM 服务启动命令。
-      startup_timeout_sec: 180  # vLLM 服务就绪等待上限（秒）。
+    # GPT-SoVITS 语音合成服务
+    # 启动命令端口须与 phase4.tts_config 中的端口一致
     sovits:
-      enabled: true  # GPT-SoVITS 服务是否纳入服务管理。
-      start: "bash -c 'cd /opt/GPT-SoVITS && python api_v2.py -a 0.0.0.0 -p 9880'"  # TTS 启动命令。
-      startup_timeout_sec: 90  # TTS 服务就绪等待上限（秒）。
+      enabled: true  # 启用 SoVITS 自动托管：Phase 4a 需要语音合成时自动拉起该服务
+      # SoVITS 启动命令
+      # 拉起本地 GPT-SoVITS API 服务的命令行（须与 tts_config 端口一致；按实际部署目录调整）
+      start: python api_v2.py -a 127.0.0.1 -p 19880 -c audio_service/tts_infer_gpu.yaml
+      startup_timeout_sec: 300  # 服务启动超时（秒）：等待健康检查就绪的最长秒数
 
+# 流水线阶段开关
+# 控制按配置原样执行时启用哪些阶段（人机合流一键启动会按 Pass 1 / Pass 2 自动接管）
 phases:
-  demo_parse: true  # 是否解析原始 .dem 并生成 output/demo 工件。
-  video_marking: true  # 是否运行 frame-type + 可选 replay 的视频粗标记（不调用 HUD YOLO/OCR）。
-  preprocess_slice: true  # 是否根据 segments 生成回合级 rounds.json。
-  phase2_yolo: true  # 是否运行 DEM 时间轴、HUD YOLO 和 POV/timer/score OCR 融合。
-  phase3a_semantic: true  # 是否运行结构化语义分析。
-  phase3b_semantic: true  # 是否运行人设/风格解说生成。
-  phase4_assemble: true  # 是否运行 TTS 和逐局音视频混合。
+  demo_parse: false  # 阶段 0a · Demo 解析：解析 .dem 赛局文件提取回合与逐帧硬事实
+  video_marking: false  # 阶段 0b · 视频帧分类打标：扫描录像标记实况区间产出 p0_segments.json
+  preprocess_slice: false  # 阶段 1 · 粗切片清单：生成供工作台人工选段的 p1_rough_segments.json
+  phase2_yolo: true  # 阶段 2 · YOLO/OCR 自动对轴：结合选段与 HUD 识别对齐画面与 DEM 时间轴
+  phase3a_semantic: false  # 阶段 3a · 确定性事实流：基于 DEM 硬事实构建回合事件流（可选叠加在线视觉）
+  phase3b_semantic: false  # 阶段 3b · LLM 剧本写稿：调用云端模型按回合生成多候选解说草稿
+  phase3c_render: false  # 阶段 3c · LLM-C 选版编辑：编排解说顺序并修复局部时间冲突（零合成）
+  phase4a_synthesize: false  # 阶段 4a · TTS 语音合成：调用 GPT-SoVITS 实测合成音频并最终排播
+  phase4b_mux: false  # 阶段 4b · 切片与混流出片：将原片与解说音轨混流输出逐回合 MP4 成片
 
-debug:
-  phase3: true  # 是否保留 Phase3 调试输出；正式运行按需关闭。
-
+# 输入素材与输出根目录
+# 换场次只需修改这 4 项；demo 解析目录与各阶段内部 JSON 均由 output_root 自动推导
 paths:
-  demo: data\temp\sucai\gamerlegion-vs-big-m2-ancient.dem  # 原始 demo 输入路径。
-  demo_output_dir: output/demo  # Go demo parser 的发布目录。
-  video: data\temp\sucai\test_30min_h264.mp4  # 整场视频输入路径。
-  map_name: Unknown  # 地图名；无法从外部数据获取时使用此值。
-  hud_detections_jsonl: examples/offline/demo_detections.jsonl  # video_marking 逐帧检测输出；正式运行会由事务路径覆盖。
-  segments_json:  # 可选的外部 segments 输入；为空时使用 video_marking 结果。
-  clip_dir:  # 可选的 Phase1 提前切片目录；为空时 Phase4 延迟切片。
+  # CS2 Demo 文件路径
+  # 本场比赛对应的 .dem 文件（唯一硬事实源）
+  demo: data/match.dem
+  video: data/match.mp4  # 比赛录像视频路径：待配音剪辑的原始整场比赛录像（MP4 等）
+  map_name: Dust2  # 比赛地图名称：本场地图名（如 Dust2、Mirage、Inferno、Ancient、Anubis、Nuke）
+  output_root: output/match  # 本场运行输出根目录：demo/、sbmachine/、事务工作区与日志唯一根路径
 
-  rounds_json: output/sbmachine/rounds.json  # Phase1 回合包。
-  round_list_json: output/sbmachine/round_list.json  # Phase1 轻量回合列表。
-  segments_out_json: output/sbmachine/segments.json  # Phase1 segments 输出。
-  rounds_with_yolo_json: output/sbmachine/rounds_with_yolo.json  # Phase2 时间轴、YOLO 和 POV 输出。
-  rounds_with_yolo_semantic_json: output/sbmachine/rounds_with_yolo_semantic.json  # Phase2 派生的精简 DEM 事实帧时间轴（list[round]，不含 YOLO box/tags）。
-  llma_input_json: output/sbmachine/llma_input.json  # Phase3a 定版的 LLM-A 输入中间产物：每窗规则集 plan + 增量状态报告(state_block) + 氛围帧。
-  rounds_with_neutral_json: output/sbmachine/rounds_with_neutral.json  # Phase3a 中性语义输出。
-  rounds_with_commentary_json: output/sbmachine/rounds_with_commentary.json  # Phase3b 解说输出。
-  rounds_final_json: output/sbmachine/rounds_final.json  # Phase4 最终回合包。
-  commentary_json: output/sbmachine/commentary.json  # Phase3b 独立 commentary 契约文件。
-  assemble_manifest_json: output/sbmachine/assemble_manifest.json  # Phase4 音视频产物清单。
-
+# Phase 4 · TTS 合成与视频混流出片
+# 控制成片生成开关、音量比例、编码器、媒体工具与原声人声压制
 phase4:
-  output_dir: output/sbmachine/rounds  # 逐局 WAV、scene WAV 和 MP4 输出目录。
-  tts_cache_dir: output/tts_cache  # TTS 文本/配置指纹缓存目录。
-  clip_cache_dir: output/clips  # 从整场视频延迟切出的逐局视频缓存目录。
-  commentary_volume: 1.0  # 解说音量倍数。
-  game_audio_volume: 0.25  # 游戏原声音量倍数。
-  make_video: false  # 是否生成逐局带混音 MP4；false 时只生成音频。
+  # 回合片尾最大借尾时长（秒）
+  # 同一原片的连续片尾上限，0 关闭；事实范围不变，C/P4 共用播放合同
+  round_tail_padding_sec: 8
+  clip_mode: strict_decode  # 原片切片模式：strict_decode（精准重编码切片）或 legacy_copy（流复制）
+  # 媒体探测工具路径
+  # 指定 FFmpeg / FFprobe 可执行文件
+  media_probe:
+    ffmpeg_bin: ffmpeg  # FFmpeg 路径：用于切片、转码与音画混流的 ffmpeg 可执行文件（或在 PATH 中直接写 ffmpeg）
+    # FFprobe 路径
+    # 用于探测源视频帧率、时长与 PTS 边界的 ffprobe 可执行文件（或在 PATH 中直接写 ffprobe）
+    ffprobe_bin: ffprobe
+  clip_video_codec: libx264  # 视频切片编码器：如 libx264（CPU）或 h264_nvenc（显卡编码，失败自动回退 libx264）
+  # 音画边界容差阈值
+  media_tolerances:
+    max_frame_boundary_error_sec: 0.05  # 最大视频帧界误差（秒）：切片起止与目标边界允许的最大偏差
+  commentary_volume: 1.0  # AI 解说音量倍率：混流时配音轨增益倍数（1.0 为原音量）
+  game_audio_volume: 0.0  # 游戏原声音量倍率：混流时原视频音轨倍数（0.0 表示静音原声）
+  make_video: true  # 输出混流成片视频：true 生成 MP4 成片；false 仅产出纯音频（audio_only）
+  tts_config: audio_service/gpt_sovits_runtime.yaml  # GPT-SoVITS 运行时配置：定义 TTS 服务端口、模型权重与各情绪参考音频
+  # Phase 4B · 原声人声压制与混流细节
+  phase4b:
+    vocal_suppression: none  # 原声人声压制模式：none（不处理）/ eq（均衡衰减原人声）/ eq_ducking（EQ+闪避）
+    # 原声人声均衡与旁链闪避参数
+    vocal_eq:
+      post_volume: 0.35  # EQ 后原声增益倍率：均衡衰减之后再对游戏原声施加的音量系数
+      # EQ 衰减频段列表（针对原解说人声共振峰区）
+      bands:
+      - f: 300  # 中心频率（Hz）：低频人声基频区
+        width: 400  # 频段带宽（Hz）：均衡器作用带宽
+        gain: -10  # 增益调整（dB）：负值表示衰减
+      - f: 1000  # 中心频率（Hz）：中频人声主能量区
+        width: 1200  # 频段带宽（Hz）：均衡器作用带宽
+        gain: -12  # 增益调整（dB）：负值表示衰减
+      - f: 2500  # 中心频率（Hz）：中高频人声齿音/清晰度区
+        width: 2000  # 频段带宽（Hz）：均衡器作用带宽
+        gain: -10  # 增益调整（dB）：负值表示衰减
+      # 旁链闪避压缩器（AI 解说开口时自动压低游戏原声）
+      ducking:
+        threshold: 0.05  # 闪避触发阈值：解说轨信号超过该电平即压低原声
+        ratio: 12  # 压缩比：越大原声被压得越低
+        attack: 10  # 启动响应时间（毫秒）：解说开口后压低原声的速度
+        release: 250  # 恢复释放时间（毫秒）：解说停顿后原声回升的速度
+
+# 视频帧分类切片器（Phase 0b）
+# 使用分类模型识别比赛实况帧，自动切分粗段边界
+slicer:
+  model: models/frame_type_classifier.pt  # 帧分类模型路径：识别实况/回放/暂停画面的 .pt 权重文件
+  interval_sec: 1.0  # 抽帧采样间隔（秒）：每隔多少秒抽一帧送入分类模型
+  smooth_window: 5  # 标签平滑窗口（帧数）：滑动多数投票消除单帧抖动误判
+  min_live_sec: 20  # 最短实况片段（秒）：短于该时长的零碎实况区间会被过滤丢弃
+  bridge_gap_sec: 3  # 桥接合并间隔（秒）：两段实况间隔不超该秒数时自动连成一段
+  device: cuda  # 切片推理设备：cuda（GPU 加速）、cpu 或 auto
+  workers: 3  # 并行工作进程数：CPU 模式并行解码进程数（GPU 模式自动收为单进程批推理）
+
+# 云端大模型传输超时参数
+# 端点、密钥与模型名统一在项目根目录 .env 配置（仅 base_url / key / model 三字段）
+llm:
+  timeout_sec: 60  # 单次请求超时（秒）：连接与读空闲超时基准值
+  total_timeout_sec: 600  # 单次流式调用总超时（秒）：SSE 聚合的硬总时限
+  queue_timeout_sec: 120  # 并发排队超时（秒）：等待 P3 统一并发总闸信号量的最长排队秒数
+
+# Phase 3 · 事实流、风格写稿、在线视觉与选版编排
+# 控制 P3 统一并发总闸、解说风格、节奏密度、成稿修订、在线视觉、语速估时与选版策略
+semantic:
+  p3_concurrency: 15  # P3 统一并发总闸（1~32）：P3a 在线视觉、P3b 写稿与修订、P3c 选版及云端 API 全局信号量共用同一并发上限
+  style_flavor: entertainment  # 解说风格口味：entertainment（娱乐整活风）或 standard（标准赛事风）
+  style_temperature: 0.55  # 写稿采样温度：Phase 3b 解说文风生成的随机性（建议 0.4~0.8）
+  style_top_p: 0.85  # 写稿核采样阈值（Top-P）：候选词累计概率截断值
+  style_frequency_penalty: 0.2  # 写稿重复惩罚：降低口癖与词汇反复复读的惩罚系数
+  # 写稿输出最大 Token 数（输出上限 128k 全线统一，勿自行调小）
+  cloud_style_output_max_tokens: 131072
+  style_max_retries: 3  # 写稿最大重试次数：单回合请求或业务格式校验失败后的最大重试次数
+  # 解说节奏与节拍密度参数
+  density:
+    beat_gap_sec: 3.0  # 节拍切分间隔（秒）：相邻事实间隔超过此值切分为新节拍（beat）
+    min_beat_sec: 8.0  # 单节拍最小时长（秒）：过短节拍的合并参考下限
+    short_line_sec: 1.509662  # 短直播句基准时长（秒）：单事件分摊低于此秒数判定该拍拥挤
+    fill_ratio: 0.75  # 节拍口播占空比：单节拍内预期解说发声时长占拍长的比例（统一生产基线）
+    pool_cap_ratio: 1.25  # 候选池容量倍率：允许候选总时长超出拍容量的比例上限
+    lookback_max_delay_sec: 6.0  # 回望句最大延迟（秒）：对刚发生事件回顾点评的最晚开口延迟
+  # 成稿定向修订（P3b 后置空档补写）
+  # 按 legal 完整句安放账的空档定向补写/迁移；默认启用，覆盖不足只记缺口、保留最好稿不报错退出
+  draft_revision:
+    enabled: true  # 启用成稿定向修订：开启后在 P3b 写稿完成时按口播空档执行补写/迁移修订
+    max_tokens: 131072  # 修订输出最大 Token 数：全线统一 128k 上限
+    max_speech_ratio: 0.8  # 目标口播占比上限：修订目标覆盖率封顶值（0~1）
+    max_passes: 2  # 最多修订遍数：单回合最多连续执行几轮定向补写
+    min_window_sec: 8.0  # 触发修订的最短空档（秒）：仅对不短于该秒数的静音空档发起定向补写
+    max_windows_per_round: 3  # 单回合单轮最多修订窗口数：控制单次修订补丁聚焦在最大空档
+    # 修订模型思考配置（结构化补丁默认关思考以控时）
+    thinking:
+      type: disabled  # 思考模式开关：disabled 关闭深度思考，或 enabled
+  # P3a 事实出口令牌桶预算
+  # 删除此块可恢复全量事实；每回合独立计费，初始余额 1
+  p3a_event_budget:
+    capacity: 6  # 令牌桶容量：单次突发最多可连续放行的计费事实点数上限
+    refill_interval_sec: 4  # 令牌补充周期（秒）：每经过多少秒补充 1 点预算，同时作为前瞻窗口
+  # P3a 静段补发填谷策略
+  # 选材完成后按静段补发，不占用令牌桶；spread_enabled=true 按段内槽位铺开
+  p3a_quiet_stretch_fill:
+    min_stretch_sec: 8  # 静段最小长度（秒）：相邻计费事实空档达到此值才视为静段
+    max_facts_per_stretch: 12  # 常规模式每静段补发上限：未开铺开策略时每静段最多补入的事实数
+    spread_enabled: true  # 启用静段槽位铺开：开启后按首槽偏移与槽距均匀补发事实
+    first_slot_offset_sec: 3  # 首槽偏移时长（秒）：静段开始后延迟多少秒设立首个补发槽
+    slot_interval_sec: 6  # 补发槽间距（秒）：静段内相邻补发时间槽的间隔
+    # 启用静段局势快照评估
+    # S2 策略：在静段槽位注入局势快照辅助选材
+    snapshot_enabled: true
+    snapshot_eval_stride: 1  # 快照评估步长（槽位数）：1=每槽评估，2=每隔一槽评估
+    # 铺开模式每静段补发上限
+    # spread 专用段内上限；null 表示不设上限
+    spread_max_facts_per_stretch: 4
+  # P3a 交火差量原生事件流
+  # 唯一开关：开启后以 kind=engagement 写入统一事件流，由 P3b 自动投影去重
+  p3a_engagement_delta_enabled: true
+  # P3a 在线视觉供给（VLM）
+  # 独立开关，与交火差量互不依赖；关闭时不读视频不调 VLM；并发统一受 semantic.p3_concurrency 控制
+  # 若网关拒绝某项思考关闭参数（400/422），运行期会自动逐项降级并缓存
+  p3a_visual_desc:
+    enabled: true  # 启用 P3a 在线视觉识别：按 3 秒网格抽帧调用云端 VLM 补充画面动作/姿态观察（含 MVP4 硬节流瘦身）
+    thinking: false  # 视觉模型思考总开关：false 关闭深度思考以提速，true 开启（Anthropic/DeepSeek 协议）
+    reasoning_effort: "none"  # 视觉模型推理强度：OpenAI 协议关思考参数（none/minimal/low，null 不下发）
+    enable_thinking: false  # 视觉模型思考布尔开关：Qwen/DashScope 协议关思考参数（false 关，null 不下发）
+  round_start_economy_facts: true  # 生成开局经济事实：回合开始时是否生成双方经济与起枪局势事实
+  b_include_position_segments: false  # 向写稿传入走位分段：是否在发给 P3b 的事实流中附带详细位置分段
+  # Phase 3c · 选版编辑与局部时间修复
+  phase3c:
+    # 编辑器模式
+    # off=程序自动组包，round=逐局 LLM 编辑，match=整场补丁编辑
+    editor: "off"
+    max_retries: 2  # P3c 编辑最大重试次数：输出不合契约时的最大重试次数
+    temperature: 0.6  # P3c 编排采样温度：选版与局部修复请求的随机度
+    # C 交付前局部冲突修复（Local R）
+    # 只按预计口播秒数查时间拥塞，不调用本轮 TTS、不做内容审查
+    local_r:
+      enabled: true  # 启用局部冲突修复：发现口播时间拥塞或尾端溢出时自动局部重编
+      # 局部修复模型思考配置
+      thinking:
+        type: disabled  # 思考模式开关：disabled 关闭深度思考以提速控本，或 enabled
+      max_attempts: 2  # 局部修复最大轮数：单回合冲突修复最多尝试次数
+      tail_guard_sec: 20.0  # 尾部保护窗口（秒）：距回合结束多少秒内的台词按保守语速留余量
+      tail_duration_factor: 1.35  # 尾部保守估时倍率：尾部保护窗内台词预计时长的放大安全系数
+    # 主编排器模型思考配置（仅 editor != off 时使用）
+    arrangement:
+      # 主编排思考模式配置
+      thinking:
+        type: disabled  # 思考模式开关：disabled 关闭深度思考，或 enabled
+  # 口播语速与文本时长标定（B 密度与 C 估时共用统一尺子）
+  speech_rate:
+    base_char_per_sec: 8.28  # 基准语速（发音单位/秒）：标准状态下的每秒口播发音单位数
+    # 各类文本特征的发音单位权重
+    feature_unit_weights:
+      zh_units: 1.0  # 单个汉字权重
+      english_words: 5.327  # 单个英文词/选手名权重
+      number_groups: 0.389  # 单个数字/比分串权重
+      alnum_tokens: 4.313  # 字母数字混合代号权重（如 C4、AK47）
+      pause_units: 2.633  # 停顿标点权重（逗号、句号等）
+  # 语音任务与 TTS 排程约束（C 估时与 P4a 合成共用规范源）
+  voice_task:
+    speech_profile_dir: data/speech_profiles  # 语速画像目录：存放实测语速 profile 文件的本地目录
+    speech_profile_id: speech-profile-v1  # 语速画像 ID：用于估时与 TTS 指纹核对的 profile 名称
+    require_validated_profile: true  # 要求已验证画像：true 时只认状态为 validated 且指纹匹配的 profile
+    max_speed_factor: 1.5  # 最大允许倍速倍率：音频超长时允许 TTS 加速压缩的倍率上限（≥1.0）
+    synthesis_max_retries: 3  # 单句合成最大重试次数：GPT-SoVITS 失败或返回异常 WAV 时的重试次数
+    # 各情绪语速/时长带系数
+    emotion_bands:
+      平述: 1.2  # 平述情绪带系数
+      激动: 1.966  # 激动情绪带系数
+      惊叹: 1.687  # 惊叹情绪带系数
+
+# Phase 2 · YOLO 视觉检测、HUD OCR 与自动对轴
+# 控制 HUD 模型路径、设备、POV/计时识别阈值、采样步长与本地联合观测调度
+yolo:
+  crop_padding_px: 4  # HUD 裁剪外扩像素（px）：检测框送入 OCR 前四周额外扩展的像素边距
+  # 旁路落盘全量 YOLO 原始数据
+  # 产物瘦身后默认关闭；仅排查检测问题时开启写出 yolo_data.json
+  debug_yolo_data: false
+  # HUD 目标检测模型
+  yolo:
+    device: cuda  # YOLO 推理设备：cuda（GPU 加速）或 cpu
+    enabled: true  # 启用 YOLO HUD 检测：关闭后跳过画面 HUD 目标检测
+    model_path: models/yolo/best3.pt  # YOLO 权重文件路径：工作台合流线使用 best3.pt
+    conf_threshold: 0.35  # 检测置信度阈值：低于该分数的 HUD 框将被过滤
+    white_frame_mean_threshold: 245  # 全白帧（闪光弹）亮度阈值：画面均亮达到此值视为白屏跳过识别
+    # 跳过 OCR 的检测标签列表（如闪光弹）
+    skip_labels:
+    - flash
+  # 观战视角（POV）选手名 OCR
+  pov_ocr:
+    min_match_score: 0.6  # 选手名匹配最低相似度：OCR 文本与本场名单模糊匹配下限（0~1）
+    min_confidence: 0.35  # POV 识别最低置信度：低于此值的 OCR 结果视为无效
+    early_accept_confidence: 0.75  # 早停采纳置信度：达到该置信度即直接采纳，跳过后续增强重试
+    enabled: true  # 启用 POV 选手名识别：识别当前镜头正在观战的选手第一视角
+    white_saturation_max: 60  # 白字最大饱和度（HSV S）：过滤 HUD 白色选手名的饱和度上限
+    white_value_min: 220  # 白字最小明度（HSV V）：过滤 HUD 白色选手名的亮度下限
+    white_ratio_threshold: 0.01  # 白色像素占比下限：低于此占比直接跳过 OCR 以省算力
+    spectator_min_frames: 3  # 自由视角判定连续帧数：连续几帧未匹配到选手名则判定切出第一视角
+  # 回合倒计时 OCR 与时钟锁定
+  timer_ocr:
+    min_confidence: 0.35  # 计时识别最低置信度：低于此值的计时 OCR 读数将被丢弃
+    lock_min_samples: 3  # 锁钟最少一致样本数：至少凑齐多少个一致采样点才锁定时间映射
+    residual_tolerance_sec: 2.0  # 时钟拟合残差容差（秒）：单点读数偏离拟合时钟线的允许误差
+  # C4 图标视觉状态防抖
+  c4_visual:
+    window_frames: 3  # C4 检测滑动窗口（帧数）：判断已下包视觉状态的历史窗口长度
+    min_present_frames: 2  # 窗口内最少检出帧数：窗内至少检出多少帧 C4 才确认已下包
+  # Phase 2 抽帧采样频率
+  sampling:
+    phase2_interval_sec: 1.0  # Phase 2 抽帧步长（秒）：每隔多少秒解码抽检一帧做 HUD 检测
+    alignment_initial_sec: 10.0  # 段首密集读计时时长（秒）：每段开头密集读倒计时以尽快锁钟
+  # P2 本地联合观测、变化检测与补读调度
+  # HUD 联合读数与按需补读参数；缺省值与代码一致
+  p2_local:
+    memory_window_sec: 8.0  # 内存帧缓存窗口（秒）：在内存中保留最近多少秒原帧与框供补读（不落盘）
+    compare_height_px: 32  # 变化检测缩放高度（px）：文字区域对比前归一化缩放的灰度图高度
+    compare_shift_px: 2  # 框抖动容忍平移（px）：允许 ±N 像素对齐以吸收检测框微抖
+    compare_diff_threshold: 24  # 像素灰度差异阈值：单像素灰度差超此值计为变化像素
+    compare_change_ratio: 0.03  # 触发重读的变化占比：变化像素比例达标即认为文字刷新
+    compare_confirm_samples: 2  # 变化确认连续样本数：连续几个采样点变化才触发实读 OCR
+    pov_recheck_sec: 5.0  # POV 选手名复核间隔（秒）：每隔多少秒复查一次当前视角选手名
+    roster_fail_backoff_sec: [2.0, 5.0, 10.0]  # 名单失败退避阶梯（秒）：选手名 OCR 连续失败的重试间隔列表
+    tracked_roi_max_sec: 3.0  # 追踪 ROI 有效时长（秒）：无新框时沿用上一帧检测框的最长秒数
+    gap_open_after_sec: 3.0  # 断档判定时长（秒）：连续无有效读数超此秒数标记进入断档（gap）
+    finalize_max_rereads: 8  # 封口最大补读次数：片段收尾核验时最多允许回溯补读的次数

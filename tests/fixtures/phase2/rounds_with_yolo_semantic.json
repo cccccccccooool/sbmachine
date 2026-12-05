@@ -1,0 +1,13 @@
+[
+  {
+    "round_no": 1,
+    "locked_mapping": {"offset_tick": 0.0, "slope_tick_per_sec": 64.0},
+    "sample_interval_sec": 1.0,
+    "frames": [
+      {"when": {"video_time": 0.0}, "what": {}},
+      {"when": {"video_time": 3.0}, "who": {"pov_player": "p1"}, "what": {}},
+      {"when": {"video_time": 6.0}, "what": {}},
+      {"when": {"video_time": 9.0}, "who": {"pov_player": "p2"}, "what": {}}
+    ]
+  }
+]

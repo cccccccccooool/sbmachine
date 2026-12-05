@@ -1,9 +1,0 @@
-请只把下面一个规则规划结果写成一条自然的 neutral。
-
-场景：{scene}，归属窗 t∈[{t_start}, {t_end}]
-
-【唯一主话题】
-{event_summary}
-{state_block}
-【规则规划与窗口数据（JSON）】
-{json_payload}

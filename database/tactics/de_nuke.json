@@ -1,0 +1,432 @@
+{
+  "version": 1,
+  "map": "de_nuke",
+  "tactics": [
+    {
+      "id": "t_intel_nuke_001",
+      "label": "T 默认（集合点 Lobby）-221",
+      "hint": "默认五槽分工——一人争 Outside、一人在 Silo 做 Outside lurk 守角换 cross 并看 Secret 路线（外场两人），一人守 Lobby 保 Hut／Squeaky／Ramp／Vents 通道、一人作第二 Lobby 玩家在 Squeaky 与 Hut 示 A 压力（A 区两人），一人 Radio／Trophy 侧看或压 Ramp；全队在 Lobby 集合，先读 CT 表现再晚选 A、Ramp／B 或 Secret，不急定点。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Garage",
+              "Mini",
+              "Outside",
+              "Secret",
+              "Silo"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Catwalk",
+              "Crane",
+              "Heaven",
+              "Hell",
+              "Hut",
+              "HutRoof",
+              "Rafters",
+              "Squeaky"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Admin",
+              "BombsiteB",
+              "Decon",
+              "Observation",
+              "Ramp",
+              "Tunnels",
+              "Vents"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_nuke_002",
+      "label": "Outside 横穿转 Secret 夹 B",
+      "hint": "道具序——Garage 烟、Outside 烟（CT-Red lane、双墙盖 CT 侧一半）、Silo 闪（横穿时清 Silo 侧角）；两墙烟同起，全组跟烟后一波横穿，余一人守 Lobby 与 Ramp 侧；拿 Secret 后经 Secret 与 Ramp 同打 B。下包点在大箱后（Ramp 脚下），逼 CT 走进包点拆；守包散 B 暗角、Tunnels 门、Ramp 后方，始终留一人 Secret 楼梯。触发为 yard 能赢——烟墙落地、Garage 被致盲、CT 未在 Outside 堆人。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Garage",
+              "Mini",
+              "Outside",
+              "Secret",
+              "Silo"
+            ]
+          },
+          "count": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_nuke_003",
+      "label": "Ramp 直下 B",
+      "hint": "道具序——Ramp 烟（早期隔离 Ramp 玩家）、Ramp 控制闪、Ramp 火（打 Headshot、Ramp 后箱）、Tunnels 门烟（封 Tunnels 到 B 双门）；Lobby 侧（Radio／Trophy）集合，烟闪 Ramp、烧 Headshot 箱逼回 Ramp 玩家，然后烟门进 B 不停顿。下包点在大箱后或暗角（按所控入口选）；守包暗角守、退回 Ramp 上方。触发为 Ramp 防守弱或 Outside 太贵时，不需完整 Outside 控制；注意 Ramp 丢后快转点危险。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Admin",
+              "BombsiteB",
+              "Decon",
+              "Observation",
+              "Ramp",
+              "Tunnels",
+              "Vents"
+            ]
+          },
+          "count": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_nuke_004",
+      "label": "A 点假打转 Vent 下 B",
+      "hint": "道具序——Heaven 烟、Main 烟、Hut 火、Vents 烟（lurk 烟掩护走到 vent；T Roof 上方窗户须先打碎）；扔完整 A 点道具包、Hut 与 Squeaky 露两人示假，其余三人借噪音掩护经 Vents 下 B。下包点来源未给具体点（标准 B 下包：大箱后或暗角适用）；守包按标准 B——暗角、Tunnels 门、Ramp 上方、一人 Secret 楼梯。触发为 A 已打到 CT 会对 A 动静反应后、且仅别处有掩护噪音时用。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Catwalk",
+              "Crane",
+              "Heaven",
+              "Hell",
+              "Hut",
+              "HutRoof",
+              "Rafters",
+              "Squeaky"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Admin",
+              "BombsiteB",
+              "Decon",
+              "Observation",
+              "Ramp",
+              "Tunnels",
+              "Vents"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_nuke_005",
+      "label": "CT 阵型 2-1-2 standard",
+      "hint": "Heaven 一人守 A 长枪线、可下 Hell 再从下方出现；Hut 一人作 A 锚点、掩体后看 Hut 与 Squeaky 出口求生报点；Ramp 一人拖延早报、宁回落不独自换人；Outside 一人做 yard 早期预警（报烟、cross、Main 压力，常 Garage AWP）；Secret 一人在 B 与 Secret 间游走，按 Outside 与 Ramp 报告反应。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Catwalk",
+              "Crane",
+              "Heaven",
+              "Hell",
+              "Hut",
+              "HutRoof",
+              "Rafters",
+              "Squeaky"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Garage",
+              "Mini",
+              "Outside",
+              "Secret",
+              "Silo"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Admin",
+              "BombsiteB",
+              "Decon",
+              "Observation",
+              "Ramp",
+              "Tunnels",
+              "Vents"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_nuke_006",
+      "label": "CT 阵型 Two on Ramp",
+      "hint": "Heaven 一人守 A 上方；Main 一人看 Main 与 Mini、可拉出 Outside；Garage 一人专职守 Outside（Garage 或 Secret）；Ramp 两人——前位在 Ramp 后箱附近，第二人靠后在 Ramp 与上 Heaven 梯之间、可向 A 转。适用：T 总打 A 与 Ramp、少打 Outside。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Catwalk",
+              "Crane",
+              "Heaven",
+              "Hell",
+              "Hut",
+              "HutRoof",
+              "Rafters",
+              "Squeaky"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Garage",
+              "Mini",
+              "Outside",
+              "Secret",
+              "Silo"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Admin",
+              "BombsiteB",
+              "Decon",
+              "Observation",
+              "Ramp",
+              "Tunnels",
+              "Vents"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_nuke_007",
+      "label": "A 点回防",
+      "hint": "经 Heaven 与 Hut 两路回防 A，Hell 晚 peek；首道具闪向 Hut（Heaven 向下扔）；先清 Squeaky 与 Hut 侧掩体。保枪条件：单人进或人数大劣（A 给 CT 回落空间小）。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_nuke_008",
+      "label": "B 点回防",
+      "hint": "经 Vents 或 Tunnels（Window）与 Tunnels（Doors）或 Secret 两路同时回防 B，配 Ramp 闪；首道具闪向 Ramp、烟封 Decon；先清常见守包位（暗角、大箱后、Ramp 上方）。保枪条件：不能双向同时打且人数劣无钳——逐个进的 B 回防几乎必败。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_nuke_m009",
+      "label": "A 点常规爆弹（Lobby 出 Hut＋Squeaky）",
+      "hint": "道具序——Main 烟、Heaven 烟、Hut 火（烧 Hut 侧掩体）、Rafters 火、Hut 闪（Lobby 扔、Hut 与 Squeaky 上方包点爆）；先烟 Main 与 Heaven，再烧 Hut 侧与 Rafters，然后 Lobby 力量经 Hut 与 Squeaky 进 A。下包点在 Hut 旁箱后（Tetris），逼 Heaven 防守者下地面；守包看包点箱与 Squeaky，Heaven 作须尊重角度。触发为 Lobby 已守住、最好 Outside 压力已把一名防守者从 A 拉走。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Catwalk",
+              "Crane",
+              "Heaven",
+              "Hell",
+              "Hut",
+              "HutRoof",
+              "Rafters",
+              "Squeaky"
+            ]
+          },
+          "count": [
+            5,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_nuke_m010",
+      "label": "CT 阵型 Two Outside（反 Secret）",
+      "hint": "Garage 一人主 Outside、角上听 yard、择时 peek 拿信息（常 AWP）；Secret 一人作第二 Outside，早期与 Garage 并肩打或靠后接 cross；Ramp 单人道具守、给信息回落不死；Hut 单 A 锚点求生报 entry 门等支援；Heaven 一人 flex 支援 A 或 Outside，确认 T 去 Secret 后转下。适用：T 总扔 Outside 烟墙经 Secret 打 B。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Garage"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Secret"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Ramp"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Catwalk",
+              "Crane",
+              "Heaven",
+              "Hell",
+              "Hut",
+              "HutRoof",
+              "Rafters",
+              "Squeaky"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

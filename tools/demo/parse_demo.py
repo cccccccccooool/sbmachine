@@ -1,12 +1,11 @@
-"""6657 风格离线录像解说 AI 项目
-项目功能：搭建一个"整段 CS2 录像 -> 分回合时间线 -> 人设 LLM 解说文本 -> GPT-SoVITS 语音"的离线生成流水线。
-本文件功能：解析 CS2 demo 文件为 DemoQuery 可消费的 JSON/parquet 产物。
+"""解析 CS2 demo 文件为 DemoQuery 可消费的 JSON/parquet 产物。
 
-启动方式：被 sbmachine/run_all.py 的 _run_demo_parse() 通过子进程调用；也可独立运行 python tools/demo/parse_demo.py --demo ... --output-dir ...
-输入数据流：CS2 .dem 文件。
-输出数据流：output/demo/ 目录下的 demo_meta.json/rounds.json/kills.json/ticks.parquet 等。
-用法用途：委托 Go 二进制（tools/demo/parse_demo_go/parse_demo_go）使用 demoinfocs-golang 解析 demo，
-然后将 ticks.jsonl 转为 ticks.parquet。支持 --build 重新编译 Go 二进制。
+被 sbmachine/run_all.py 通过子进程调用；也可独立运行：
+python tools/demo/parse_demo.py --demo ... --output-dir ...
+
+委托 Go 二进制（demoinfocs-golang）解析 .dem 文件，产出 demo_meta.json/
+rounds.json/kills.json/ticks.jsonl 等，再将 ticks.jsonl 转为 ticks.parquet，
+最后写完整性清单。--build 可重新编译 Go 二进制。
 """
 import argparse
 import json
@@ -22,6 +21,12 @@ try:
     from tools.demo.demo_manifest import write_demo_manifest
 except ModuleNotFoundError:  # Direct script execution adds tools/demo to sys.path.
     from demo_manifest import write_demo_manifest
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from sbmachine.demo.dem_events import assign_demo_event_rounds
 
 
 class DemoEntityStateError(RuntimeError):
@@ -55,12 +60,33 @@ def _validated_tick_row_count(out_dir: Path) -> int:
     return tick_rows
 
 
-def _go_binary() -> Path:
-    """返回当前平台对应的 Go 解析器二进制路径。"""
+def _demo_format(demo_path: Path) -> str:
+    """读 DEM 头 8 字节判定格式：HL2DEMO=CS:GO、PBDEMS2=CS2（末字节为 0）。"""
+    with open(demo_path, "rb") as handle:
+        magic = handle.read(8)
+    if magic.startswith(b"HL2DEMO"):
+        return "csgo"
+    if magic.startswith(b"PBDEMS2"):
+        return "cs2"
+    return "unknown"
+
+
+def _go_binary(demo_path: Path) -> tuple[Path, Path]:
+    """按 DEM 头选择解析器目录与二进制路径（CS:GO→v3、CS2→v5）。
+
+    未知格式抛 ValueError，由 main 报告解析失败；不先让 v5 失败再猜 v3，
+    也不按文件名/目录名判断格式。
+    """
     script_dir = Path(__file__).parent
-    go_dir = script_dir / "parse_demo_go"
+    kind = _demo_format(demo_path)
+    if kind == "csgo":
+        go_dir = script_dir / "parse_demo_go_v3"
+    elif kind == "cs2":
+        go_dir = script_dir / "parse_demo_go"
+    else:
+        raise ValueError(f"无法识别的 DEM 头（既非 HL2DEMO 也非 PBDEMS2）：{demo_path}")
     name = "parse_demo_go.exe" if sys.platform == "win32" else "parse_demo_go"
-    return go_dir / name
+    return go_dir, go_dir / name
 
 
 def _check_go() -> None:
@@ -115,7 +141,14 @@ def _commit_output(staging_dir: Path, out_dir: Path) -> None:
         backup_dir = out_dir.with_name(f".{out_dir.name}.backup-{uuid.uuid4().hex}")
         os.replace(out_dir, backup_dir)
     try:
-        os.replace(staging_dir, out_dir)
+        try:
+            os.replace(staging_dir, out_dir)
+        except PermissionError:
+            # Windows may transiently reject directory replacement after the
+            # previous directory was moved aside (antivirus/indexer handles).
+            # The destination is absent here, so shutil.move is a safe fallback
+            # without weakening the staging-before-publish invariant.
+            shutil.move(str(staging_dir), str(out_dir))
     except BaseException:
         if backup_dir is not None and backup_dir.exists() and not out_dir.exists():
             os.replace(backup_dir, out_dir)
@@ -134,8 +167,13 @@ def main() -> int:
     parser.add_argument("--build", action="store_true", help="rebuild Go binary first")
     args = parser.parse_args()
 
-    go_dir = Path(__file__).parent / "parse_demo_go"
-    binary = _go_binary()
+    demo_path = Path(args.demo).resolve()
+    try:
+        go_dir, binary = _go_binary(demo_path)
+    except ValueError as exc:
+        # 未知格式：正常报告解析失败，调用方继续其他素材。
+        print(f"[error] {exc}", file=sys.stderr)
+        return 1
 
     if args.build or not binary.exists():
         build_go(go_dir)
@@ -144,7 +182,6 @@ def main() -> int:
         print(f"[error] Go binary not found at {binary}. Run with --build first.", file=sys.stderr)
         sys.exit(1)
 
-    demo_path = Path(args.demo).resolve()
     out_dir = Path(args.output_dir).resolve()
     out_dir.parent.mkdir(parents=True, exist_ok=True)
     staging_dir = Path(tempfile.mkdtemp(prefix=f".{out_dir.name}.parse-", dir=out_dir.parent))
@@ -165,6 +202,7 @@ def main() -> int:
             return result.returncode
 
         tick_rows = jsonl_to_parquet(staging_dir)
+        assign_demo_event_rounds(staging_dir)
         write_demo_manifest(
             staging_dir,
             demo_path,

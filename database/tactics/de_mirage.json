@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "map": "de_mirage",
+  "tactics": [
+    {
+      "id": "t_intel_mirage_001",
+      "label": "默认站位（集合点 A 坡道）",
+      "hint": "一人 B 公寓防前推，一人下水道作业、就绪时向连接或 B 小闪出，两人占中路顶部，一人在 A 坡道对 A 轻压力并听转点信息；全队在 A 坡道集合。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BackAlley",
+              "Catwalk",
+              "Connector",
+              "Ladder",
+              "Middle",
+              "SnipersNest",
+              "TopofMid",
+              "Underpass"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "PalaceInterior",
+              "Scaffolding",
+              "Stairs",
+              "TRamp"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Apartments",
+              "BombsiteB",
+              "Shop",
+              "Truck"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_mirage_002",
+      "label": "2-1-2 标准阵型",
+      "hint": "A 两人一人从票亭侧同看 A 坡道与二楼、与丛林位交叉，一人作第二 A 支援中路与 A；中路一人守中路顶部视线并报中路；B 两人一人锚 B 公寓出口用火与雷闪拖慢再回落，一人在 B 小帮中路或 B、被打则回包点。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "PalaceInterior",
+              "Scaffolding",
+              "Stairs",
+              "TRamp"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BackAlley",
+              "Catwalk",
+              "Connector",
+              "Ladder",
+              "Middle",
+              "SnipersNest",
+              "TopofMid",
+              "Underpass"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Apartments",
+              "BombsiteB",
+              "Shop",
+              "Truck"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_mirage_003",
+      "label": "1-2-2 加强中路阵型",
+      "hint": "A 只留一名单锚与连接位玩家交叉 A 坡道与二楼；中路两人一人守中路视线、一人连接位中路与 A 两用、耐心报人数与道具；B 两人同标准阵型分工。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "PalaceInterior",
+              "Scaffolding",
+              "Stairs",
+              "TRamp"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BackAlley",
+              "Catwalk",
+              "Connector",
+              "Ladder",
+              "Middle",
+              "SnipersNest",
+              "TopofMid",
+              "Underpass"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Apartments",
+              "BombsiteB",
+              "Shop",
+              "Truck"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_mirage_004",
+      "label": "A 点全套爆弹",
+      "hint": "常在中路默认之后打；先落警家烟，再落丛林烟与楼梯烟，二楼与 A 坡道的进点闪在进点前给齐后成组进点，在默认位箱后下包；下包后二楼或暗影位、包点位等三点守包。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "PalaceInterior",
+              "Scaffolding",
+              "Stairs",
+              "TRamp"
+            ]
+          },
+          "count": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_mirage_005",
+      "label": "中路转 A 夹击",
+      "hint": "中路顶部烟封窗户后拿下中路，三人赢中路、两人在 A 坡道与二楼守警家烟与楼梯烟；中路玩家接近连接时全员一个呼叫同时动，连接侧封死丛林、坡道侧清包点，不早期追进警家与丛林。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BackAlley",
+              "Catwalk",
+              "Connector",
+              "Ladder",
+              "Middle",
+              "SnipersNest",
+              "TopofMid",
+              "Underpass"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "PalaceInterior",
+              "Scaffolding",
+              "Stairs",
+              "TRamp"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_mirage_006",
+      "label": "B 小与 B 公寓夹 B",
+      "hint": "中路在手后，中路组落窗户烟与连接烟再下 B 小，公寓组由公寓玩家落市场烟，两组同时行动夹 B。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Apartments",
+              "BombsiteB",
+              "Shop",
+              "Truck"
+            ]
+          },
+          "count": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_mirage_007",
+      "label": "回防 A（三人经警家与丛林）",
+      "hint": "三人经警家与丛林回防，先烟断 A 坡道增援、雷打坡道侧守包者、闪越顶进点，先清 A 坡道守包者，再逐层清暗影位与默认箱。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "alive_count",
+          "side": "CT",
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_mirage_008",
+      "label": "回防 B（经市场与 B 小）",
+      "hint": "经市场窗或门与 B 小回防，动位前先烟、探头前先闪、火清所需点位，全员一起进不逐个进；先清长椅位、B 公寓与 B 小角（包通常下在 B 平台）。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_mirage_m009",
+      "label": "B 公寓直打 B",
+      "hint": "悄悄拿下 B 公寓，先闪出公寓口，再落 B 小烟、市场窗烟与市场门烟、车位火，烟在进点前几秒落地、火在推进前给、闪在探头前给，前两名同清车位与默认位；在 B 平台下包，下包后向长椅位、B 公寓出口、B 小三向守包。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Apartments",
+              "BombsiteB",
+              "Shop",
+              "Truck"
+            ]
+          },
+          "count": [
+            5,
+            null
+          ]
+        }
+      ]
+    }
+  ]
+}

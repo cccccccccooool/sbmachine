@@ -1,0 +1,429 @@
+{
+  "version": 2,
+  "map_name": "de_cobblestone",
+  "source": {
+    "method": "names_only_no_dem_available",
+    "parser_field": "Player.LastPlaceName / m_szLastPlaceName",
+    "manual_review_required": true,
+    "manual_reviewed": false,
+    "review_scope": "labels_only",
+    "label_audit": "cs2-intel-20261125/callouts/cobblestone.md（知乎正典主表为空——知乎北辰《Cs2地图点位报点大全》未收录 Cobblestone；本字典 58 条全部取自该表「表外」节，中文名来源为 cs2util 补强与 IEBox 中文报道，非知乎正典；dem-observed-places.md 该图节明记「暂无本机 DEM 观测集」）",
+    "topology_review": "无 DEM 观测集，directed_transitions 为空；样本数与连边待有该图 demo 过手后按实测回填",
+    "observed_transitions": {
+      "ticks_file": null,
+      "parser_field": "Player.LastPlaceName / m_szLastPlaceName",
+      "tick_rows": 0,
+      "observed_edge_count": 0,
+      "edge_filter_note": "无 DEM 数据，未做任何观测；全部点位 samples=0"
+    }
+  },
+  "callouts": {
+    "T Spawn": {
+      "zh": "匪家",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": "匪家"
+    },
+    "T Ramp": {
+      "zh": "T斜坡",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Tower": {
+      "zh": "塔楼",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Courtyard": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Statue": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Catwalk": {
+      "zh": "A小",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Snake": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Patio": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "D Lore": {
+      "zh": "龙狙位",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Mid Platform": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Mid": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Danger": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Crypt": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Crypt Stairs": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Side Hall": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Stairs": {
+      "zh": "楼梯",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Underpass": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "A Long": {
+      "zh": "A大",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Long Doors": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Cubby": {
+      "zh": "墙角",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Stables": {
+      "zh": "木板",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "A Doors": {
+      "zh": "A门",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "A Site": {
+      "zh": "A包点",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": "A区"
+    },
+    "Truck": {
+      "zh": "卡车",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "A Ramp": {
+      "zh": "A斜坡",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "CT Ramp": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "CT Spawn": {
+      "zh": "警家",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": "警家"
+    },
+    "Dragon": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Balcony": {
+      "zh": "阳台",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Vent Room": {
+      "zh": "通风房",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Connector": {
+      "zh": "连接",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Window": {
+      "zh": "窗口",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "B Halls": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Upper Halls": {
+      "zh": "B厅上层",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Lower Halls": {
+      "zh": "B厅下层",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Sky": {
+      "zh": "跳板",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Drop": {
+      "zh": "跳板房",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Electric": {
+      "zh": "电箱",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "B Long": {
+      "zh": "B长廊",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "B Platform": {
+      "zh": "B台",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Broken Wall": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "B Short": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Boost": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "B Doors": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Rock": {
+      "zh": "石头",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Fountain": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Ninja (B)": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Chicken Coop": {
+      "zh": "鸡舍",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "B Site": {
+      "zh": "B包点",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": "B区"
+    },
+    "B Main": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Back of B": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Heaven": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Halls": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Outside": {
+      "zh": "后院",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Dungeon": {
+      "zh": "地牢",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Tickets": {
+      "zh": "售票亭",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Fireplace": {
+      "zh": "壁炉",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    },
+    "Sewer": {
+      "zh": "下水道",
+      "layer": "L1",
+      "level": 1,
+      "samples": 0,
+      "area": ""
+    }
+  },
+  "directed_transitions": []
+}
