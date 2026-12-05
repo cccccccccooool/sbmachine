@@ -1,0 +1,860 @@
+{
+  "version": 2,
+  "map_name": "de_mirage",
+  "source": {
+    "method": "manual_bootstrap_from_demoinfocs_ticks",
+    "parser_field": "Player.LastPlaceName / m_szLastPlaceName",
+    "manual_review_required": true,
+    "manual_reviewed": false,
+    "review_scope": "labels_only",
+    "label_audit": "cs2-intel-20261125/callouts/mirage.md（知乎正典化主表＋表外 DEM 实测行）；对名件 /home/muse/submissions/de-mirage-parts/names.json",
+    "topology_review": "directed_transitions 全部取自实测边集 /home/muse/submissions/de-mirage-parts/places.json（同回合、tick 差<=128、两端 hp>0 过滤），无人工补边；kind/one_way 为结构默认值，未逐边审计",
+    "observed_transitions": {
+      "ticks_file": "/home/muse/wt-mvp-ui-p3-g67/output-astana-m3/demo/ticks.jsonl",
+      "parser_field": "Player.LastPlaceName / m_szLastPlaceName（解析 ticks 中的 callout 字段）",
+      "tick_rows": 57481,
+      "observed_edge_count": 75,
+      "edge_filter_note": "Edges counted only within same round, consecutive samples of same player with tick delta <=128 and hp>0 at both ends (excludes respawn/round-change jumps). Death-teleport and any residual observer jumps within a round cannot be fully excluded from sampled data; tick deltas at place changes (top): [(32, 1426)]"
+    }
+  },
+  "callouts": {
+    "Apartments": {
+      "zh": "B2楼 / 公寓",
+      "layer": "L1",
+      "level": 1,
+      "samples": 2847,
+      "area": "B区"
+    },
+    "BackAlley": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1868,
+      "area": "中路"
+    },
+    "BombsiteA": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 7014,
+      "area": "A区"
+    },
+    "BombsiteB": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 5399,
+      "area": "B区"
+    },
+    "CTSpawn": {
+      "zh": "警家",
+      "layer": "L1",
+      "level": 1,
+      "samples": 11713,
+      "area": "警家"
+    },
+    "Catwalk": {
+      "zh": "B小 / 猫道",
+      "layer": "L1",
+      "level": 1,
+      "samples": 2134,
+      "area": "中路"
+    },
+    "Connector": {
+      "zh": "拱门",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1058,
+      "area": "中路"
+    },
+    "House": {
+      "zh": "匪三楼（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 819,
+      "area": "匪家"
+    },
+    "Jungle": {
+      "zh": "丛林",
+      "layer": "L1",
+      "level": 1,
+      "samples": 931,
+      "area": "警家"
+    },
+    "Ladder": {
+      "zh": "小黑屋",
+      "layer": "L1",
+      "level": 1,
+      "samples": 268,
+      "area": "中路"
+    },
+    "Middle": {
+      "zh": "中路",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1603,
+      "area": "中路"
+    },
+    "PalaceAlley": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1220,
+      "area": "匪家"
+    },
+    "PalaceInterior": {
+      "zh": "A2楼",
+      "layer": "L1",
+      "level": 1,
+      "samples": 2506,
+      "area": "A区"
+    },
+    "Scaffolding": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 24,
+      "area": "A区"
+    },
+    "Shop": {
+      "zh": "超市",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1264,
+      "area": "B区"
+    },
+    "SideAlley": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1731,
+      "area": "匪家"
+    },
+    "SnipersNest": {
+      "zh": "VIP / 窗口",
+      "layer": "L1",
+      "level": 1,
+      "samples": 415,
+      "area": "中路"
+    },
+    "Stairs": {
+      "zh": "跳台楼梯（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 539,
+      "area": "A区"
+    },
+    "TRamp": {
+      "zh": "A1 / 坡道",
+      "layer": "L1",
+      "level": 1,
+      "samples": 719,
+      "area": "A区"
+    },
+    "TSpawn": {
+      "zh": "匪家",
+      "layer": "L1",
+      "level": 1,
+      "samples": 8198,
+      "area": "匪家"
+    },
+    "TopofMid": {
+      "zh": "中远匪口",
+      "layer": "L1",
+      "level": 1,
+      "samples": 2274,
+      "area": "中路"
+    },
+    "Truck": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 742,
+      "area": "B区"
+    },
+    "Underpass": {
+      "zh": "下水道",
+      "layer": "L1",
+      "level": 1,
+      "samples": 1985,
+      "area": "中路"
+    }
+  },
+  "directed_transitions": [
+    {
+      "from": "BombsiteB",
+      "to": "Truck",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 84,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "SideAlley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 80,
+      "source": "observed"
+    },
+    {
+      "from": "Truck",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 74,
+      "source": "observed"
+    },
+    {
+      "from": "Shop",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 63,
+      "source": "observed"
+    },
+    {
+      "from": "CTSpawn",
+      "to": "Shop",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 62,
+      "source": "observed"
+    },
+    {
+      "from": "SideAlley",
+      "to": "House",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 50,
+      "source": "observed"
+    },
+    {
+      "from": "SideAlley",
+      "to": "TopofMid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 43,
+      "source": "observed"
+    },
+    {
+      "from": "CTSpawn",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 41,
+      "source": "observed"
+    },
+    {
+      "from": "House",
+      "to": "BackAlley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 41,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Jungle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 32,
+      "source": "observed"
+    },
+    {
+      "from": "BackAlley",
+      "to": "Apartments",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 32,
+      "source": "observed"
+    },
+    {
+      "from": "CTSpawn",
+      "to": "SnipersNest",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 30,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "PalaceAlley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 29,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Stairs",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 28,
+      "source": "observed"
+    },
+    {
+      "from": "PalaceInterior",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 28,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "Connector",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 27,
+      "source": "observed"
+    },
+    {
+      "from": "Connector",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 27,
+      "source": "observed"
+    },
+    {
+      "from": "Stairs",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 25,
+      "source": "observed"
+    },
+    {
+      "from": "PalaceAlley",
+      "to": "TRamp",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 25,
+      "source": "observed"
+    },
+    {
+      "from": "Jungle",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 25,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Shop",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 22,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 21,
+      "source": "observed"
+    },
+    {
+      "from": "TRamp",
+      "to": "PalaceInterior",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 21,
+      "source": "observed"
+    },
+    {
+      "from": "SnipersNest",
+      "to": "CTSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 21,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "Underpass",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 20,
+      "source": "observed"
+    },
+    {
+      "from": "House",
+      "to": "SideAlley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 20,
+      "source": "observed"
+    },
+    {
+      "from": "Jungle",
+      "to": "CTSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 19,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Connector",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 19,
+      "source": "observed"
+    },
+    {
+      "from": "Apartments",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 18,
+      "source": "observed"
+    },
+    {
+      "from": "SideAlley",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 18,
+      "source": "observed"
+    },
+    {
+      "from": "CTSpawn",
+      "to": "Jungle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 17,
+      "source": "observed"
+    },
+    {
+      "from": "Shop",
+      "to": "CTSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 17,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "PalaceInterior",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "TopofMid",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "CTSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "TopofMid",
+      "to": "SideAlley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "TopofMid",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "Underpass",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "Truck",
+      "to": "Apartments",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "BackAlley",
+      "to": "Underpass",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "PalaceInterior",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "BackAlley",
+      "to": "House",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "Underpass",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "Connector",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "Underpass",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "Underpass",
+      "to": "BackAlley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "PalaceAlley",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 11,
+      "source": "observed"
+    },
+    {
+      "from": "Apartments",
+      "to": "BackAlley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 11,
+      "source": "observed"
+    },
+    {
+      "from": "SnipersNest",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "TRamp",
+      "to": "PalaceAlley",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "Apartments",
+      "to": "Truck",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "PalaceInterior",
+      "to": "TRamp",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "PalaceInterior",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "CTSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "PalaceInterior",
+      "to": "Scaffolding",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Scaffolding",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "CTSpawn",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "Ladder",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 3,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "TopofMid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 3,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "TopofMid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Apartments",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Scaffolding",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Scaffolding",
+      "to": "PalaceInterior",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Underpass",
+      "to": "SnipersNest",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "SnipersNest",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "SnipersNest",
+      "to": "Ladder",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Ladder",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Stairs",
+      "to": "Connector",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Jungle",
+      "to": "Connector",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Ladder",
+      "to": "SnipersNest",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Connector",
+      "to": "Jungle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Underpass",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    }
+  ]
+}

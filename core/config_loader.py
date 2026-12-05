@@ -101,6 +101,26 @@ def _normalize_demo_path(config: dict) -> None:
         demo["parsed_dir"] = canonical
 
 
+def _fill_derived_paths(config: dict) -> None:
+    """从唯一的 paths.output_root 自动补全未显式指定的内部产物与 demo 解析目录。"""
+    paths = config.get("paths")
+    demo = config.get("demo")
+    if not isinstance(paths, dict) or not isinstance(demo, dict):
+        return
+    raw_root = paths.get("output_root")
+    if raw_root is None or not str(raw_root).strip():
+        return
+    root_base = Path(str(raw_root))
+    if not paths.get("demo_output_dir") and not demo.get("parsed_dir"):
+        derived_demo = (root_base / "demo").as_posix()
+        paths["demo_output_dir"] = derived_demo
+        demo["parsed_dir"] = derived_demo
+    from sbmachine.runtime.artifacts import PUBLISHED_FILES
+    for key, filename in PUBLISHED_FILES.items():
+        if key not in paths:
+            paths[key] = (root_base / "sbmachine" / filename).as_posix()
+
+
 def load_config(path_or_dir=None) -> dict:
     """加载项目配置。
 
@@ -114,7 +134,7 @@ def load_config(path_or_dir=None) -> dict:
     Returns
     -------
     dict
-        合并后的配置字典，键为各 yaml 顶层段名（如 vision/llm/tts 等）。
+        合并后的配置字典，键为各 yaml 顶层段名（如 pipeline/llm/yolo 等）。
     """
     config_path = _DEFAULT_CONFIG_DIR if path_or_dir is None else Path(path_or_dir)
 
@@ -132,8 +152,10 @@ def load_config(path_or_dir=None) -> dict:
                 data = {"train": data}
             _merge_config(merged, data, source=yaml_file.name, origins=origins)
         _normalize_demo_path(merged)
+        _fill_derived_paths(merged)
         return merged
 
     config = _load_yaml(config_path)
     _normalize_demo_path(config)
+    _fill_derived_paths(config)
     return config

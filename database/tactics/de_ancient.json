@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "map": "de_ancient",
+  "tactics": [
+    {
+      "id": "ct_solo_defend_planted_bomb",
+      "label": "CT少打多的下包残局",
+      "hint": "炸弹已下，CT只剩一人面对至少两名T。可围绕回防、拆包压力或保枪取舍展开。",
+      "side": "CT",
+      "when": [
+        {
+          "kind": "bomb_planted",
+          "value": true
+        },
+        {
+          "kind": "alive_count",
+          "side": "CT",
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "alive_count",
+          "side": "T",
+          "count": [
+            2,
+            null
+          ]
+        }
+      ],
+      "priority": 10
+    },
+    {
+      "id": "t_intel_ancient_001",
+      "label": "A 点 2 人回防",
+      "hint": "两人经 A Main 与 Donut 回防，首道具闪过 A Main 并烟封 CT 侧，先清 Donut 侧再进点；单人回防通常失败、须等队友。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "alive_count",
+          "side": "CT",
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_ancient_002",
+      "label": "B 点 2 人回防",
+      "hint": "两人经 Back Halls 与 House 回防，首道具闪过 Square 出口、第二人从 House 侧拉出，先清 B Ramp；转点者亦可经 CT 或 Cave 绕。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "alive_count",
+          "side": "CT",
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    }
+  ]
+}

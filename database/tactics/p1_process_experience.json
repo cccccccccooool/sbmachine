@@ -1,0 +1,904 @@
+{
+  "schema_version": "p1_process_experience_v1",
+  "authority": "action_candidates_only",
+  "scope": {
+    "source_directory": "E:/video/json/P1",
+    "authorized_files": 22,
+    "melbourne_files": 14,
+    "g2_files": 8,
+    "process_cards": 43,
+    "commentator_patterns": 46,
+    "dem_requirements": "candidate_only",
+    "runtime_evidence": "existing DEM process facts only",
+    "excluded": [
+      "visual identities/weapons/maps/rounds/times/motives",
+      "new perception or distillation",
+      "subjective knowledge from unknown targets",
+      "visibility, audibility and formation inference",
+      "visual thresholds and fixed early/middle/late phases"
+    ]
+  },
+  "statuses": {
+    "adopted": "采用通用时序/选材原则，不采用视觉事实",
+    "limited": "只采用注明的DEM可证动作子集",
+    "deferred": "缺少独立证据链，本轮不生成该解释"
+  },
+  "categories": {
+    "contact": "开火、受击及已有互有命中；原生POV无需击杀即可入选",
+    "setup_contact": "架守/移动到开火或受击的同人承接",
+    "reorganize": "移出收回、受击后收回及再次架守；不等同战术意图",
+    "hard_sequence": "复用既有击杀/C4/获胜及补枪/连杀规则，不放宽其门槛",
+    "geometry": "暂缓枪线、遮挡、阵型、地形暴露推断",
+    "intent": "暂缓全员动机、心理和信息判断",
+    "equipment": "暂缓丢捡枪/包物件关联",
+    "sound": "暂缓主观可听与听声行动因果",
+    "input": "暂缓按键/门体交互解释"
+  },
+  "rule": {
+    "rule_id": "process/action_context",
+    "label": "动作承接",
+    "max_members": 2,
+    "continuity_param": "exchange_window_sec",
+    "time_policy": "same actor; current support starts after previous evidence is established; no future extent or results; publish at last required evidence tick",
+    "publication": "same-source established time order; prefer a compact context only at the same tick/time; replace only its current member, never suppress earlier independent opportunities; retain complete member_fact_ids for A audit",
+    "patterns": [
+      {
+        "id": "fire_damage",
+        "previous": "process/fire",
+        "current": "process/damage",
+        "firearm_damage": true,
+        "hint": "先有开火记录，随后受到枪械命中；只确认同一人的动作先后，不等于互相对枪，也不判断其射击目标。",
+        "source_refs": [
+          "melb_seg0110.json:C1",
+          "melb_seg0129.json:P1",
+          "seg0011.json:C2"
+        ]
+      },
+      {
+        "id": "damage_fire",
+        "previous": "process/damage",
+        "current": "process/fire",
+        "firearm_damage": true,
+        "hint": "先受到枪械命中，随后有开火记录；不把后一次开火称为向伤害来源还击。",
+        "source_refs": [
+          "melb_seg0078.json:P1",
+          "seg0011.json:C2"
+        ]
+      },
+      {
+        "id": "return_hold",
+        "previous": "process/return_after_hit",
+        "current": "process/hold",
+        "hint": "先在受击后收回，随后重新持枪架守；只讲动作重整，不判断安全、脱战或撤退意图。",
+        "source_refs": [
+          "melb_seg0096.json:C2",
+          "melb_seg0110.json:C1"
+        ]
+      },
+      {
+        "id": "return_hold_plain",
+        "previous": "process/return",
+        "current": "process/hold",
+        "hint": "先移出后收回，随后持枪架守；不推断探查结果、掩体或保枪意图。",
+        "source_refs": [
+          "seg0008.json:C1",
+          "seg0030.json:C1"
+        ]
+      },
+      {
+        "id": "hold_fire",
+        "previous": "process/hold",
+        "current": "process/fire",
+        "hint": "先有持枪架守，随后有开火记录；不指认架守目标、可见枪线或是否命中。",
+        "source_refs": [
+          "melb_seg0010.json:C1",
+          "melb_seg0060.json:C2",
+          "seg0013.json:C2"
+        ]
+      },
+      {
+        "id": "hold_damage",
+        "previous": "process/hold",
+        "current": "process/damage",
+        "firearm_damage": true,
+        "hint": "先有持枪架守，随后受到枪械命中；不推断此前是否看到、听到对方或已经暴露。",
+        "source_refs": [
+          "melb_seg0115.json:C1",
+          "melb_seg0110.json:C1"
+        ]
+      },
+      {
+        "id": "move_fire",
+        "previous": "process/move",
+        "current": "process/fire",
+        "hint": "先确认移动，随后有开火记录；不判快速探身、搜点、突破或射击目标。",
+        "source_refs": [
+          "melb_seg0013.json:C1",
+          "melb_seg0129.json:C2"
+        ]
+      },
+      {
+        "id": "move_hold",
+        "previous": "process/move",
+        "current": "process/hold",
+        "hint": "先确认移动，随后持枪架守；只确认局部动作重整，不命名全员布置或战术阵型。",
+        "source_refs": [
+          "melb_seg0078.json:C2",
+          "melb_seg0109.json:C2",
+          "seg0030.json:P1"
+        ]
+      }
+    ]
+  },
+  "selection_policy": {
+    "compact_native_rules": [
+      "process/fire",
+      "process/damage",
+      "process/exchange",
+      "process/return_after_hit"
+    ],
+    "replaceable_throw_kinds": [
+      "flashbang",
+      "flash",
+      "decoy"
+    ],
+    "replacement_window": "existing refill_interval_sec",
+    "protected": "all selected non-throw facts and every selected dependency; kills/C4/results unchanged",
+    "context_cost": "one rule_relation for the current new action only; previously selected earlier members are not charged again; skip context if its current member is already selected; existing derived kill/utility evidence remains 0.2"
+  },
+  "sources": [
+    {
+      "file": "melb_seg0001.json",
+      "sha256": "98fe17748db1ad1522d7ea2c3c60fe6afe1b05c9fb9c5f67e48e83eceead9160",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "仅取开火、受击、击杀与既有补枪；不认四人阵型、枪线重叠或折线补枪阈值。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "只随DEM击杀与人数变化推进；孤立目标、必然补枪角度不成立。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "geometry",
+          "boundary": "不按开局15秒触发，不从视觉建立全员布置。"
+        },
+        {
+          "id": "P2",
+          "status": "adopted",
+          "category": "hard_sequence",
+          "boundary": "交火和击杀随证据成立推进，不用后续多杀回填首枪。"
+        },
+        {
+          "id": "P3",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "只确认已完成击杀和补枪，暂缓孤立对手的意图。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0010.json",
+      "sha256": "82af0a63a85946ef7ef0315baf85c6a8911bca9bd65bb19a91f86ceea4646bf1",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "setup_contact",
+          "boundary": "保留持枪架守到开火的承接；佯动、假打和吸引重防不落规则。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "只认DEM击杀及独立投烟记录，不认烟封锁枪线或强制补烟期限。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "intent",
+          "boundary": "死亡信息反向设计假打属于动机推断。"
+        },
+        {
+          "id": "P2",
+          "status": "deferred",
+          "category": "intent",
+          "boundary": "不推断守方判断、被牵制或不敢放空。"
+        },
+        {
+          "id": "P3",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "跟随击杀和投掷动作，不声称信息差或听声补烟。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0013.json",
+      "sha256": "0dcd90db1772a497a7ddd551000a5b14284ae934298974694291ee5f4b77ab0b",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "setup_contact",
+          "boundary": "只取架守、移动、开火；烟边视野优势、单向烟及破拆意图暂缓。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "deferred",
+          "category": "equipment",
+          "boundary": "盲穿预判与主动换枪需独立证据链，现有动作不足以确认。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "geometry",
+          "boundary": "看死两个方向需可见性与枪线证据。"
+        },
+        {
+          "id": "P2",
+          "status": "deferred",
+          "category": "intent",
+          "boundary": "反清闪轨迹不能推出选手逆推目标位置。"
+        },
+        {
+          "id": "P3",
+          "status": "deferred",
+          "category": "equipment",
+          "boundary": "残血主动调枪需拾取/丢弃关联，不以武器快照变化替代。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0022.json",
+      "sha256": "8bbce2c0f73ac151b36ad70720ce2331ede420fd91fc23d2cac1df5489a032b1",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "reorganize",
+          "boundary": "仅取移动后架守的变化；不从道具或回收推出假打、控制权与全员转点。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "仅跟DEM移动/击杀及既有空中属性；不认跳警家位置、破局动机或大坑交叉。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "intent",
+          "boundary": "经济与站位不推出假打和潜在翻盘阵型。"
+        },
+        {
+          "id": "P2",
+          "status": "deferred",
+          "category": "geometry",
+          "boundary": "控制权及全图阵型重构不在局部动作证据内。"
+        },
+        {
+          "id": "P3",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "保留已证动作与击杀，不称极限破局或支点。"
+        },
+        {
+          "id": "P4",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "保留已证人数变化，不称双向枪线无法拆解。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0060.json",
+      "sha256": "0aa73cf9e39fc27124c54c38ebfe6d84996a98cea3521853999cec5af1b19174",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "投掷、开火与补枪各自取DEM；不归因于烟边交叉反刷。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "setup_contact",
+          "boundary": "只认持枪架守，不认高位视野压制或地形名称。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "抓已证开火与投掷，不要求先有击杀；不把同步当协同因果。"
+        },
+        {
+          "id": "P2",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "跟随连续击杀，不补造掩体与补枪的战术因果。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0078.json",
+      "sha256": "2f43c87b141f18e146b0e08a64fce3d721ffa8f86a67f2c531026dd1085630f2",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "保留受击、收回及既有补枪；不认窄角、遮挡和1.5秒视觉阈值。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "reorganize",
+          "boundary": "仅组织同一人的移动和再次架守；掉人引发全员回摇不成立。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "及时叙述受击后的可证动作，不推断身位破绽。"
+        },
+        {
+          "id": "P2",
+          "status": "deferred",
+          "category": "intent",
+          "boundary": "全局调动意图和战术针对性缺明确证据。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0096.json",
+      "sha256": "eb622c1d2bb35070e30e5daac0922812a51a5370126ec44194d4610004221a96",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "C4仍用现有DEM事实优先级；不认视觉倒计时、闪光掩护或压哨阈值。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "reorganize",
+          "boundary": "保留受击后收回/再次架守，不认锁血、藏身或信息贡献。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "用投掷/接触成立点讲动作，不从同刻推出人闪协同。"
+        },
+        {
+          "id": "P2",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "伤害只认现有DEM记录，不引用视觉血量或锁血战术价值。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0102.json",
+      "sha256": "42d23281b10ef137e68fae368e40757d10e29ecb82a4468bf4bfe650c0640233",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "deferred",
+          "category": "equipment",
+          "boundary": "掉包/拾包及转点承接未有本轮消费链，不从视觉补造。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "reorganize",
+          "boundary": "仅保留移动、架守与独立烟效果；空间拓展和交叉看包暂缓。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "击杀与下包沿现有事实，掉包/拾包争夺暂缓。"
+        },
+        {
+          "id": "P2",
+          "status": "deferred",
+          "category": "geometry",
+          "boundary": "烟雾延展交叉火力需遮挡/射线证据。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0109.json",
+      "sha256": "6dbb4efc159bad8436067f71d1ea1f1a4bfc60d61aa9908089ff2191062ccdc8",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "取实际开火、命中、补枪；双通道同步破门和控制权暂缓。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "reorganize",
+          "boundary": "仅移动后架守/开火，不认跳管假动作、听声追击或胆魄。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "追踪连杀补枪，不反推掩护位置与补枪脱节。"
+        },
+        {
+          "id": "P2",
+          "status": "deferred",
+          "category": "sound",
+          "boundary": "脚步可听与心理博弈不由现有事件或视觉推出。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0110.json",
+      "sha256": "2f0562b7e4967f2b2f6a183100502dbec4e3e8eb73b52bcd5d37fd1ea18fed13",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "保留架守、开火、受击后收回，不认全员配枪分工或高低交叉。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "deferred",
+          "category": "input",
+          "boundary": "关门按键、门体状态与补枪硬直没有已接入证据。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "首枪/伤害即时叙述，不照抄视觉身份、武器、血量。"
+        },
+        {
+          "id": "P2",
+          "status": "deferred",
+          "category": "input",
+          "boundary": "不从轮廓朝向解释关门失误或主观操作逻辑。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0115.json",
+      "sha256": "8a6e1d486b6ae7c599ece02ff910768a4ffe8c52f707d97ec083592fe7156d24",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "架守后开火/受击可讲；高点视野、死点和必然难撤不讲。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "仅用已有连杀关系，不认300毫秒脱节与弹道重置机会。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "intent",
+          "boundary": "不按前中后期评估未证实的站位安全性。"
+        },
+        {
+          "id": "P2",
+          "status": "adopted",
+          "category": "hard_sequence",
+          "boundary": "击杀、连杀及人数只在相应证据齐备时更新。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0117.json",
+      "sha256": "280e2b64e418a59282539b5aa66c6385cfa9278e9edaf9308d1cb0a695e2c121",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "只保留人数与击杀顺序，不由间隔推断连续单挑和交叉缺失。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "保留独立投掷/效果与真实补枪，不判炸烟暴露或毫秒级协同。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "geometry",
+          "boundary": "优势逆转不证明缺乏交叉或团队协同崩溃。"
+        },
+        {
+          "id": "P2",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "跟随首杀与补枪，不使用道具勾人的解释。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0129.json",
+      "sha256": "0d4378c1794e6b7c66b76a61910671f0e28f0dc0cc6571e63446269d0cd73eeb",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "开火无需等击杀；不把无命中记录当空枪，不推出切枪救赎或装备价值。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "setup_contact",
+          "boundary": "只取移动、开火和后续击杀，不认深顶动机及首杀收益归零。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "跟随可证动作的短节奏，不从未命中推出落空和副武器性能决策。"
+        },
+        {
+          "id": "P2",
+          "status": "deferred",
+          "category": "intent",
+          "boundary": "巨星变招、勾引和脱离掩护范围缺直接证据。"
+        }
+      ]
+    },
+    {
+      "file": "melb_seg0134.json",
+      "sha256": "b96d12936987af861c4c0c82e9c5b24c1928f30e7ee7037c088b4ed028e5b98b",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "reorganize",
+          "boundary": "移动与架守可用；烟架不满、摸烟几何和保枪动机暂缓。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "仅用伤害和独立移动/击杀；不认假烟欺骗或燃烧逼位因果。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "geometry",
+          "boundary": "烟角度与无法正架需要射线/遮挡模型，本轮不引入。"
+        },
+        {
+          "id": "P2",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "结果成立后才讲终局，不认假信息判断失误或火逼跳位。"
+        }
+      ]
+    },
+    {
+      "file": "seg0008.json",
+      "sha256": "175241056ccb3c6a1303ed44068c433fd9c95e8aedcc5df4f5cd54a7eb2cca62",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "reorganize",
+          "boundary": "保留架守和移出收回；不认防双架、观察无果或未见敌人。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "setup_contact",
+          "boundary": "用已证移动/架守/开火，不用60度判交叉或高空闪协同。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "limited",
+          "category": "setup_contact",
+          "boundary": "讲已证架守动作，不点名未经DEM证明的非常规位检查。"
+        },
+        {
+          "id": "P2",
+          "status": "adopted",
+          "category": "contact",
+          "boundary": "接触动作有证即可讲，不必须等击杀板；不宣称交叉已形成。"
+        }
+      ]
+    },
+    {
+      "file": "seg0009.json",
+      "sha256": "ce9d878f2ac095050863d9c73bd430db4148094861518e7d4aed215f8bce96dc",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "setup_contact",
+          "boundary": "只认架守与开火；双架、无闪和惩罚动机暂缓。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "只认补枪/连杀，不用800单位或2秒判脱节。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "geometry",
+          "boundary": "未记录闪光不等于没有掩护，双架需额外证据。"
+        },
+        {
+          "id": "P2",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "跟动作与连杀推进，不反复报人数，也不推断扫转轨迹。"
+        }
+      ]
+    },
+    {
+      "file": "seg0011.json",
+      "sha256": "b3f6c645d2f781c1e4dd3d81e0e87bf49dfc6abdfaeb1ae92f98ead93bf8359b",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "deferred",
+          "category": "equipment",
+          "boundary": "即时拾狙与原掉落武器关联未接入，不能拼快照称捡狙。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "双方命中用现有exchange，单方开火/受击不升级双方对枪；不认距离和烟边视线。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "intent",
+          "boundary": "捡狙的惯性误判和心理松懈均非现有DEM可证。"
+        }
+      ]
+    },
+    {
+      "file": "seg0013.json",
+      "sha256": "6881b0817f0e5fe33dfb30d46d9f1f6bc9a194c8d49f09e474c5ee98c1386bc6",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "deferred",
+          "category": "intent",
+          "boundary": "两次投掷相近不证明诱骗成功或防守判断。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "setup_contact",
+          "boundary": "架守、开火、爆头/连杀取DEM，不认半身位及视觉两秒阈值。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "intent",
+          "boundary": "道具置换不能直接认定以小博大的博弈意图。"
+        }
+      ]
+    },
+    {
+      "file": "seg0016.json",
+      "sha256": "ae007e9cc476c9e584568fae0c75042b4201f21c82e6e00c81b7178d8c15e404",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "setup_contact",
+          "boundary": "只认持枪架守，不以50%暴露阈值判半身位。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "投掷与开火分开成立，不固定中期窗口，不认全员无狙及闪光协同。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "geometry",
+          "boundary": "半身位核心优势需遮挡/模型证据。"
+        },
+        {
+          "id": "P2",
+          "status": "limited",
+          "category": "contact",
+          "boundary": "随反清候选的已证动作推进，不把道具与击杀串成未证因果。"
+        }
+      ]
+    },
+    {
+      "file": "seg0018.json",
+      "sha256": "37295c59066e1e4d0523117945e62d5cc4d187f93c414dff56c6459372ebd927",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "只沿真实命中/补枪，不用三个角度或120度判合围。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "limited",
+          "category": "hard_sequence",
+          "boundary": "可跟已证人数/补枪，不点名未证明的几何劣势。"
+        }
+      ]
+    },
+    {
+      "file": "seg0025.json",
+      "sha256": "58b555ac4c70453fbed852c96d356d77acf7af4aa53954329e8387423294f855",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "deferred",
+          "category": "sound",
+          "boundary": "听离手声、可听半径和背闪动机均未证；不采用800单位/90度阈值。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "deferred",
+          "category": "geometry",
+          "boundary": "烟雾物理隔断与孤立防守需要射线证据。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "deferred",
+          "category": "sound",
+          "boundary": "不从转身或道具事件推出听声辨位。"
+        },
+        {
+          "id": "P2",
+          "status": "deferred",
+          "category": "geometry",
+          "boundary": "烟存在不等于视线被完全切断或无法支援。"
+        }
+      ]
+    },
+    {
+      "file": "seg0030.json",
+      "sha256": "4579b8329a359624480294ee503eb83219ec146429864c27971b06332bc5bed7",
+      "process_cards": [
+        {
+          "id": "C1",
+          "status": "limited",
+          "category": "reorganize",
+          "boundary": "仅移动/收回后架守，不推出放弃残局、安全和保枪意图。",
+          "dem_requirements": "candidate_only"
+        },
+        {
+          "id": "C2",
+          "status": "deferred",
+          "category": "geometry",
+          "boundary": "双架视野与侧翼切割需地形/可见性证据。",
+          "dem_requirements": "candidate_only"
+        }
+      ],
+      "commentator_patterns": [
+        {
+          "id": "P1",
+          "status": "limited",
+          "category": "reorganize",
+          "boundary": "只说实际动作先后，不分配未证威胁权重或经济动机。"
+        },
+        {
+          "id": "P2",
+          "status": "deferred",
+          "category": "intent",
+          "boundary": "不从换边阶段和投烟推出预判招牌战术。"
+        }
+      ]
+    }
+  ]
+}

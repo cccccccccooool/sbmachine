@@ -1,0 +1,354 @@
+{
+  "version": 1,
+  "map": "de_anubis",
+  "tactics": [
+    {
+      "id": "t_intel_anubis_001",
+      "label": "默认五槽探信息",
+      "hint": "双中路争 Mid Doors 与 Bridge 保证对枪可换人，一人沿 Bridge 下方水道走、E-Box 烟护路探 B 侧，一人控 B Main 保 B 压力，一人保 A Main 压力不让 CT 白拿信息，信息齐后在 Water 集合，可压 A Main、进 Connector 或转 B。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Bridge",
+              "Canal",
+              "MidDoors",
+              "Middle",
+              "PalaceInterior",
+              "Water"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BackofB",
+              "BombsiteB",
+              "Bricks",
+              "Connector",
+              "OutsideLong",
+              "Ruins",
+              "SnipersNest",
+              "Street"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Fountain",
+              "Heaven",
+              "LowerTunnel",
+              "Main",
+              "Tunnel",
+              "TunnelStairs",
+              "Walkway"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_anubis_002",
+      "label": "2-1-2 布防",
+      "hint": "Heaven 高台守 A Main、劣势向 CT/Tunnel 回落，Connector 远程看 A Connector 防无声夹点并与 Main 玩家换人，Bridge 早期以道具争 Top Mid 或 Water（两路都让等于送 Connector），B Main 锚点在柱子后或 Back Site 拖延求生，Street 支援并爬 Sniper window、烟散时再探。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Fountain",
+              "Heaven",
+              "LowerTunnel",
+              "Main",
+              "Tunnel",
+              "TunnelStairs",
+              "Walkway"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Bridge",
+              "Canal",
+              "MidDoors",
+              "Middle",
+              "PalaceInterior",
+              "Water"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BackofB",
+              "BombsiteB",
+              "Bricks",
+              "Connector",
+              "OutsideLong",
+              "Ruins",
+              "SnipersNest",
+              "Street"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_anubis_003",
+      "label": "1-2-2 布防",
+      "hint": "Heaven 单人锚 A 以道具买时间，B Main 第一人在柱子区换非常规角、柱子间回落，Water 第二人覆盖水道侧，两名游走先否中路再按信息转点、早期以道具争水道。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Fountain",
+              "Heaven",
+              "LowerTunnel",
+              "Main",
+              "Tunnel",
+              "TunnelStairs",
+              "Walkway"
+            ]
+          },
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "Bridge",
+              "Canal",
+              "MidDoors",
+              "Middle",
+              "PalaceInterior",
+              "Water"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "CT",
+          "zone": {
+            "callouts_any": [
+              "BackofB",
+              "BombsiteB",
+              "Bricks",
+              "Connector",
+              "OutsideLong",
+              "Ruins",
+              "SnipersNest",
+              "Street"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_anubis_004",
+      "label": "A Main＋Connector 夹 A",
+      "hint": "拿下 Water 或中路、两组就位后，三人 A Main、两人经 Connector 同时到达 A 点，烟封 Heaven 与 CT Spawn、燃烧弹清 Fountain、闪开 A Main，于 Fountain 侧下包，下包后守 A Main、Fountain 掩体与 Connector、不站空旷包点。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BombsiteA",
+              "Fountain",
+              "Heaven",
+              "LowerTunnel",
+              "Main",
+              "Tunnel",
+              "TunnelStairs",
+              "Walkway"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "Bridge",
+              "Canal",
+              "MidDoors",
+              "Middle",
+              "PalaceInterior",
+              "Water"
+            ]
+          },
+          "count": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_anubis_005",
+      "label": "全员打 B＋Palace 第二波",
+      "hint": "标准全枪局打 B，两颗烟封 Street 的 Sniper window，闪与燃烧弹开 Gate 与第一根柱子，两名 entry 清近左角落与柱子绕点，Palace 一对作第二波在包点开打后加入，于 Default B 下包，下包后守 Gate、Palace、Back Site。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BackofB",
+              "BombsiteB",
+              "Bricks",
+              "Connector",
+              "OutsideLong",
+              "Ruins",
+              "SnipersNest",
+              "Street"
+            ]
+          },
+          "count": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_anubis_006",
+      "label": "B Long＋E-Box 夹 B",
+      "hint": "已拥有中路、能到 Connector/E-Box 的 B 侧时，三人分两组夹 B，烟封 Street 的 Sniper window、闪开 Gate 上方，Long 组等 Connector 组就绪同时到达，于 Default B 或 Pillar 下包，下包后按所控入口散开守包。",
+      "side": "T",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "zone_count",
+          "side": "T",
+          "zone": {
+            "callouts_any": [
+              "BackofB",
+              "BombsiteB",
+              "Bricks",
+              "Connector",
+              "OutsideLong",
+              "Ruins",
+              "SnipersNest",
+              "Street"
+            ]
+          },
+          "count": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t_intel_anubis_007",
+      "label": "A 点 2 人回防",
+      "hint": "两人经 Heaven 与 CT Spawn 回防，首道具烟封 A Main 与 Connector、从 Tunnel/Heaven 侧闪下，先清 Fountain；分开到必失败，尽量等至少一名队友齐再进。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "alive_count",
+          "side": "CT",
+          "count": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "t_intel_anubis_008",
+      "label": "B 点 3 人回防",
+      "hint": "三人经 Street、Palace、Water 回防，首道具烟封 Gate、进前闪、进前先约好道具，先清 E-Box；绝不单人回防，三人带道具稳步回防胜过三个单人拉。",
+      "side": "CT",
+      "priority": 10,
+      "when": [
+        {
+          "kind": "alive_count",
+          "side": "CT",
+          "count": [
+            3,
+            3
+          ]
+        },
+        {
+          "kind": "bomb_planted",
+          "value": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1667 @@
+{
+  "version": 2,
+  "map_name": "de_cache",
+  "source": {
+    "method": "manual_bootstrap_from_dem_observed_places",
+    "parser_field": "Player.LastPlaceName / m_szLastPlaceName",
+    "manual_review_required": true,
+    "manual_reviewed": false,
+    "review_scope": "labels_only",
+    "label_audit": "cs2-intel-20261125/callouts/cache.md（知乎正典化主表＋表外 DEM 实测行）；中文名逐字抄表，表内无中文名（信源无中文名/未找到）者留空，未自创",
+    "topology_review": "directed_transitions 为空：无逐 tick 数据存留（原解析件已清理），未人工补边",
+    "observed_transitions": {
+      "ticks_file": "/home/muse/hltv-six-20261125/parsed/cache-callouts.json（已清理，不在盘）",
+      "tick_rows": null,
+      "observed_edge_count": 0,
+      "edge_filter_note": "无逐 tick 数据存留，未生成实测边。点位集与 samples 计数取自 cs2-intel-20261125/dem-observed-places.md 的 de_cache 节（demoparser2 全 tick 玩家计数，源 DEM：BLAST Rivals 2026 S2 Vitality vs MOUZ 第二图）；该计数口径与 Go 解析器采样口径不同，不可直接比大小"
+    },
+    "area_note": "area 为人工按地图分区填写（无坐标数据存留，未经坐标核验）；layer 点位表未标，按单层口径统一 L1/1"
+  },
+  "callouts": {
+    "ABoost": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 7159,
+      "area": "A区"
+    },
+    "AHalls": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 31573,
+      "area": "A区"
+    },
+    "AMain": {
+      "zh": "A厅",
+      "layer": "L1",
+      "level": 1,
+      "samples": 113430,
+      "area": "A区"
+    },
+    "AStairs": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 26514,
+      "area": "A区"
+    },
+    "BHalls": {
+      "zh": "匪中厅",
+      "layer": "L1",
+      "level": 1,
+      "samples": 54533,
+      "area": "B区"
+    },
+    "BMain": {
+      "zh": "B厅",
+      "layer": "L1",
+      "level": 1,
+      "samples": 82331,
+      "area": "B区"
+    },
+    "BackHall": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 3250,
+      "area": "B区"
+    },
+    "Bear": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 11148,
+      "area": "中路"
+    },
+    "BombsiteA": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 150071,
+      "area": "A区"
+    },
+    "BombsiteB": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 137389,
+      "area": "B区"
+    },
+    "Boost": {
+      "zh": "山上",
+      "layer": "L1",
+      "level": 1,
+      "samples": 20688,
+      "area": "中路"
+    },
+    "BusStop": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 21441,
+      "area": "匪家"
+    },
+    "CTLane": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 57020,
+      "area": "警家"
+    },
+    "CTSpawn": {
+      "zh": "警家",
+      "layer": "L1",
+      "level": 1,
+      "samples": 402112,
+      "area": "警家"
+    },
+    "Catwalk": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 12497,
+      "area": "A区"
+    },
+    "Checkers": {
+      "zh": "管房（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 97383,
+      "area": "B区"
+    },
+    "Connector": {
+      "zh": "中门（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 34711,
+      "area": "中路"
+    },
+    "Corner": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 14029,
+      "area": "中路"
+    },
+    "Cubby": {
+      "zh": "凹槽",
+      "layer": "L1",
+      "level": 1,
+      "samples": 15045,
+      "area": "A区"
+    },
+    "ElectricalBox": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 10362,
+      "area": "中路"
+    },
+    "ForkLift": {
+      "zh": "叉车",
+      "layer": "L1",
+      "level": 1,
+      "samples": 32124,
+      "area": "A区"
+    },
+    "Garage": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 79103,
+      "area": "A区"
+    },
+    "Headshot": {
+      "zh": "爆头位",
+      "layer": "L1",
+      "level": 1,
+      "samples": 37727,
+      "area": "B区"
+    },
+    "Heaven": {
+      "zh": "B1（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 18527,
+      "area": "B区"
+    },
+    "Highway": {
+      "zh": "A小",
+      "layer": "L1",
+      "level": 1,
+      "samples": 52241,
+      "area": "A区"
+    },
+    "Ladder": {
+      "zh": "楼梯",
+      "layer": "L1",
+      "level": 1,
+      "samples": 3968,
+      "area": "A区"
+    },
+    "Lockers": {
+      "zh": "衣柜",
+      "layer": "L1",
+      "level": 1,
+      "samples": 2639,
+      "area": "A区"
+    },
+    "LongA": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 24674,
+      "area": "A区"
+    },
+    "Mid": {
+      "zh": "中路",
+      "layer": "L1",
+      "level": 1,
+      "samples": 133819,
+      "area": "中路"
+    },
+    "MidRoof": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 11114,
+      "area": "中路"
+    },
+    "Middle": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 560,
+      "area": "中路"
+    },
+    "OutsideA": {
+      "zh": "A连接（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 87532,
+      "area": "A区"
+    },
+    "OutsideB": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 18636,
+      "area": "B区"
+    },
+    "Quad": {
+      "zh": "A死点",
+      "layer": "L1",
+      "level": 1,
+      "samples": 20005,
+      "area": "A区"
+    },
+    "Rafters": {
+      "zh": "B二楼（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 11384,
+      "area": "B区"
+    },
+    "Red": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 123,
+      "area": "匪家"
+    },
+    "Sandbags": {
+      "zh": "中路沙袋",
+      "layer": "L1",
+      "level": 1,
+      "samples": 22188,
+      "area": "中路"
+    },
+    "Squeaky": {
+      "zh": "蓝门",
+      "layer": "L1",
+      "level": 1,
+      "samples": 28010,
+      "area": "A区"
+    },
+    "SunRoom": {
+      "zh": "阳光房",
+      "layer": "L1",
+      "level": 1,
+      "samples": 50680,
+      "area": "B区"
+    },
+    "TSpawn": {
+      "zh": "匪家",
+      "layer": "L1",
+      "level": 1,
+      "samples": 422960,
+      "area": "匪家"
+    },
+    "TTruck": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 2964,
+      "area": "匪家"
+    },
+    "TYard": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 37007,
+      "area": "匪家"
+    },
+    "Toxic": {
+      "zh": "轮胎（存疑）",
+      "layer": "L1",
+      "level": 1,
+      "samples": 9357,
+      "area": "B区"
+    },
+    "TreeRoom": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 31539,
+      "area": "B区"
+    },
+    "Truck": {
+      "zh": "绿车",
+      "layer": "L1",
+      "level": 1,
+      "samples": 53830,
+      "area": "A区"
+    },
+    "Useless": {
+      "zh": "",
+      "layer": "L1",
+      "level": 1,
+      "samples": 11160,
+      "area": "匪家"
+    },
+    "Vents": {
+      "zh": "管道",
+      "layer": "L1",
+      "level": 1,
+      "samples": 14872,
+      "area": "中路"
+    }
+  },
+  "directed_transitions":   [
+    {
+      "from": "BusStop",
+      "to": "CTLane",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 159,
+      "source": "observed"
+    },
+    {
+      "from": "CTSpawn",
+      "to": "BusStop",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 153,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "TYard",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 117,
+      "source": "observed"
+    },
+    {
+      "from": "Mid",
+      "to": "Highway",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 112,
+      "source": "observed"
+    },
+    {
+      "from": "Highway",
+      "to": "Mid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 92,
+      "source": "observed"
+    },
+    {
+      "from": "CTLane",
+      "to": "Connector",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 80,
+      "source": "observed"
+    },
+    {
+      "from": "TYard",
+      "to": "OutsideA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 74,
+      "source": "observed"
+    },
+    {
+      "from": "CTLane",
+      "to": "Truck",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 69,
+      "source": "observed"
+    },
+    {
+      "from": "Bear",
+      "to": "Heaven",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 67,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideA",
+      "to": "AStairs",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 66,
+      "source": "observed"
+    },
+    {
+      "from": "Connector",
+      "to": "Mid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 63,
+      "source": "observed"
+    },
+    {
+      "from": "CTLane",
+      "to": "Bear",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 62,
+      "source": "observed"
+    },
+    {
+      "from": "Heaven",
+      "to": "Rafters",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 58,
+      "source": "observed"
+    },
+    {
+      "from": "AStairs",
+      "to": "AMain",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 57,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Headshot",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 53,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideB",
+      "to": "BHalls",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 49,
+      "source": "observed"
+    },
+    {
+      "from": "BHalls",
+      "to": "BMain",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 48,
+      "source": "observed"
+    },
+    {
+      "from": "Headshot",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 47,
+      "source": "observed"
+    },
+    {
+      "from": "Truck",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 47,
+      "source": "observed"
+    },
+    {
+      "from": "Rafters",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 46,
+      "source": "observed"
+    },
+    {
+      "from": "Squeaky",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 46,
+      "source": "observed"
+    },
+    {
+      "from": "TSpawn",
+      "to": "OutsideB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 46,
+      "source": "observed"
+    },
+    {
+      "from": "BHalls",
+      "to": "SunRoom",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 43,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Squeaky",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 43,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "TreeRoom",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 40,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideA",
+      "to": "Garage",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 39,
+      "source": "observed"
+    },
+    {
+      "from": "Connector",
+      "to": "CTLane",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 37,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideA",
+      "to": "LongA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 37,
+      "source": "observed"
+    },
+    {
+      "from": "AMain",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 36,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Checkers",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 35,
+      "source": "observed"
+    },
+    {
+      "from": "TreeRoom",
+      "to": "CTLane",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 34,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "ForkLift",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 33,
+      "source": "observed"
+    },
+    {
+      "from": "Garage",
+      "to": "OutsideA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 33,
+      "source": "observed"
+    },
+    {
+      "from": "TreeRoom",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 33,
+      "source": "observed"
+    },
+    {
+      "from": "CTLane",
+      "to": "TreeRoom",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 32,
+      "source": "observed"
+    },
+    {
+      "from": "ForkLift",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 31,
+      "source": "observed"
+    },
+    {
+      "from": "SunRoom",
+      "to": "BHalls",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 31,
+      "source": "observed"
+    },
+    {
+      "from": "BMain",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 30,
+      "source": "observed"
+    },
+    {
+      "from": "AStairs",
+      "to": "OutsideA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 29,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideA",
+      "to": "Boost",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 27,
+      "source": "observed"
+    },
+    {
+      "from": "BMain",
+      "to": "BHalls",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 26,
+      "source": "observed"
+    },
+    {
+      "from": "TYard",
+      "to": "Garage",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 26,
+      "source": "observed"
+    },
+    {
+      "from": "AHalls",
+      "to": "Squeaky",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 25,
+      "source": "observed"
+    },
+    {
+      "from": "Checkers",
+      "to": "BMain",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 25,
+      "source": "observed"
+    },
+    {
+      "from": "Garage",
+      "to": "Mid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 25,
+      "source": "observed"
+    },
+    {
+      "from": "Mid",
+      "to": "Connector",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 25,
+      "source": "observed"
+    },
+    {
+      "from": "Truck",
+      "to": "CTLane",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 25,
+      "source": "observed"
+    },
+    {
+      "from": "Cubby",
+      "to": "Mid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 24,
+      "source": "observed"
+    },
+    {
+      "from": "Mid",
+      "to": "Sandbags",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 24,
+      "source": "observed"
+    },
+    {
+      "from": "Toxic",
+      "to": "ForkLift",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 24,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "AMain",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 23,
+      "source": "observed"
+    },
+    {
+      "from": "LongA",
+      "to": "OutsideA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 22,
+      "source": "observed"
+    },
+    {
+      "from": "AMain",
+      "to": "AStairs",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 21,
+      "source": "observed"
+    },
+    {
+      "from": "LongA",
+      "to": "AHalls",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 21,
+      "source": "observed"
+    },
+    {
+      "from": "Mid",
+      "to": "Vents",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 21,
+      "source": "observed"
+    },
+    {
+      "from": "BHalls",
+      "to": "Useless",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 20,
+      "source": "observed"
+    },
+    {
+      "from": "ForkLift",
+      "to": "Toxic",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 20,
+      "source": "observed"
+    },
+    {
+      "from": "Garage",
+      "to": "Useless",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 20,
+      "source": "observed"
+    },
+    {
+      "from": "TTruck",
+      "to": "OutsideA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 20,
+      "source": "observed"
+    },
+    {
+      "from": "TYard",
+      "to": "TTruck",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 20,
+      "source": "observed"
+    },
+    {
+      "from": "Sandbags",
+      "to": "Mid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 19,
+      "source": "observed"
+    },
+    {
+      "from": "Useless",
+      "to": "Garage",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 19,
+      "source": "observed"
+    },
+    {
+      "from": "Checkers",
+      "to": "BombsiteB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 18,
+      "source": "observed"
+    },
+    {
+      "from": "Useless",
+      "to": "BHalls",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 18,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Truck",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 17,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "BMain",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 17,
+      "source": "observed"
+    },
+    {
+      "from": "Mid",
+      "to": "Cubby",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 17,
+      "source": "observed"
+    },
+    {
+      "from": "BMain",
+      "to": "Checkers",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "Boost",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "Highway",
+      "to": "Ladder",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "Squeaky",
+      "to": "AHalls",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "Vents",
+      "to": "Checkers",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 16,
+      "source": "observed"
+    },
+    {
+      "from": "TYard",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 15,
+      "source": "observed"
+    },
+    {
+      "from": "Heaven",
+      "to": "Bear",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 14,
+      "source": "observed"
+    },
+    {
+      "from": "CTLane",
+      "to": "BusStop",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "ElectricalBox",
+      "to": "Truck",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "Quad",
+      "to": "Corner",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "Truck",
+      "to": "ElectricalBox",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 13,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Corner",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 12,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Quad",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 12,
+      "source": "observed"
+    },
+    {
+      "from": "Boost",
+      "to": "OutsideA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 12,
+      "source": "observed"
+    },
+    {
+      "from": "Ladder",
+      "to": "Highway",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 12,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "Cubby",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 12,
+      "source": "observed"
+    },
+    {
+      "from": "Corner",
+      "to": "Quad",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 11,
+      "source": "observed"
+    },
+    {
+      "from": "AMain",
+      "to": "Lockers",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "BackHall",
+      "to": "Checkers",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Checkers",
+      "to": "BackHall",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Corner",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Lockers",
+      "to": "AMain",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Rafters",
+      "to": "Heaven",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Vents",
+      "to": "Mid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 10,
+      "source": "observed"
+    },
+    {
+      "from": "Highway",
+      "to": "ElectricalBox",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 9,
+      "source": "observed"
+    },
+    {
+      "from": "Mid",
+      "to": "MidRoof",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 9,
+      "source": "observed"
+    },
+    {
+      "from": "AHalls",
+      "to": "LongA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "Bear",
+      "to": "CTLane",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Toxic",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "Checkers",
+      "to": "Vents",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "Ladder",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "Ladder",
+      "to": "Toxic",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "Mid",
+      "to": "Garage",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "MidRoof",
+      "to": "Mid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "Quad",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 8,
+      "source": "observed"
+    },
+    {
+      "from": "BHalls",
+      "to": "OutsideB",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideA",
+      "to": "TTruck",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideA",
+      "to": "TYard",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "Toxic",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "Toxic",
+      "to": "Ladder",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 7,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Highway",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "Garage",
+      "to": "TYard",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "Highway",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "TTruck",
+      "to": "TYard",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 6,
+      "source": "observed"
+    },
+    {
+      "from": "BusStop",
+      "to": "CTSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "Ladder",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "Boost",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Toxic",
+      "to": "ElectricalBox",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "Truck",
+      "to": "Toxic",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 5,
+      "source": "observed"
+    },
+    {
+      "from": "ABoost",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 4,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "ABoost",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 4,
+      "source": "observed"
+    },
+    {
+      "from": "ElectricalBox",
+      "to": "Highway",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 4,
+      "source": "observed"
+    },
+    {
+      "from": "ElectricalBox",
+      "to": "Toxic",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 4,
+      "source": "observed"
+    },
+    {
+      "from": "Sandbags",
+      "to": "MidRoof",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 4,
+      "source": "observed"
+    },
+    {
+      "from": "ElectricalBox",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 3,
+      "source": "observed"
+    },
+    {
+      "from": "Highway",
+      "to": "Toxic",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 3,
+      "source": "observed"
+    },
+    {
+      "from": "MidRoof",
+      "to": "Sandbags",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 3,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "Ladder",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "Garage",
+      "to": "Red",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "Ladder",
+      "to": "Truck",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "Mid",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "Middle",
+      "to": "Mid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "Red",
+      "to": "Garage",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "Toxic",
+      "to": "Highway",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "Toxic",
+      "to": "Truck",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "Truck",
+      "to": "Highway",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 2,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteA",
+      "to": "ElectricalBox",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "BombsiteB",
+      "to": "Rafters",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Boost",
+      "to": "Mid",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Catwalk",
+      "to": "ForkLift",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Cubby",
+      "to": "Middle",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "ElectricalBox",
+      "to": "Ladder",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "ForkLift",
+      "to": "Catwalk",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Ladder",
+      "to": "BombsiteA",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Ladder",
+      "to": "ElectricalBox",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "OutsideB",
+      "to": "TSpawn",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Squeaky",
+      "to": "ABoost",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    },
+    {
+      "from": "Truck",
+      "to": "Ladder",
+      "kind": "walk",
+      "level_delta": 0,
+      "one_way": false,
+      "samples": 1,
+      "source": "observed"
+    }
+  ]
+}

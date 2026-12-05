@@ -1,0 +1,4 @@
+# 操作员 fork-r6 裁决明确声明的赛制；调用方须显式引用并核对 DEM 适用性。
+regular_half_rounds: 12
+overtime_half_rounds: 3
+source: "操作员 fork-r6 裁决（2026-11-12，/root/fork-r6-verdict.txt）"

@@ -23,6 +23,12 @@ try:
 except ModuleNotFoundError:  # Direct script execution adds tools/demo to sys.path.
     from demo_manifest import write_demo_manifest
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from sbmachine.demo.dem_events import assign_demo_event_rounds
+
 
 class DemoEntityStateError(RuntimeError):
     """DEM 暴露了事件，但没有任何可用的参与者实体快照。"""
@@ -55,12 +61,33 @@ def _validated_tick_row_count(out_dir: Path) -> int:
     return tick_rows
 
 
-def _go_binary() -> Path:
-    """返回当前平台对应的 Go 解析器二进制路径。"""
+def _demo_format(demo_path: Path) -> str:
+    """读 DEM 头 8 字节判定格式：HL2DEMO=CS:GO、PBDEMS2=CS2（末字节为 0）。"""
+    with open(demo_path, "rb") as handle:
+        magic = handle.read(8)
+    if magic.startswith(b"HL2DEMO"):
+        return "csgo"
+    if magic.startswith(b"PBDEMS2"):
+        return "cs2"
+    return "unknown"
+
+
+def _go_binary(demo_path: Path) -> tuple[Path, Path]:
+    """按 DEM 头选择解析器目录与二进制路径（CS:GO→v3、CS2→v5）。
+
+    未知格式抛 ValueError，由 main 报告解析失败；不先让 v5 失败再猜 v3，
+    也不按文件名/目录名判断格式。
+    """
     script_dir = Path(__file__).parent
-    go_dir = script_dir / "parse_demo_go"
+    kind = _demo_format(demo_path)
+    if kind == "csgo":
+        go_dir = script_dir / "parse_demo_go_v3"
+    elif kind == "cs2":
+        go_dir = script_dir / "parse_demo_go"
+    else:
+        raise ValueError(f"无法识别的 DEM 头（既非 HL2DEMO 也非 PBDEMS2）：{demo_path}")
     name = "parse_demo_go.exe" if sys.platform == "win32" else "parse_demo_go"
-    return go_dir / name
+    return go_dir, go_dir / name
 
 
 def _check_go() -> None:
@@ -115,7 +142,14 @@ def _commit_output(staging_dir: Path, out_dir: Path) -> None:
         backup_dir = out_dir.with_name(f".{out_dir.name}.backup-{uuid.uuid4().hex}")
         os.replace(out_dir, backup_dir)
     try:
-        os.replace(staging_dir, out_dir)
+        try:
+            os.replace(staging_dir, out_dir)
+        except PermissionError:
+            # Windows may transiently reject directory replacement after the
+            # previous directory was moved aside (antivirus/indexer handles).
+            # The destination is absent here, so shutil.move is a safe fallback
+            # without weakening the staging-before-publish invariant.
+            shutil.move(str(staging_dir), str(out_dir))
     except BaseException:
         if backup_dir is not None and backup_dir.exists() and not out_dir.exists():
             os.replace(backup_dir, out_dir)
@@ -134,8 +168,13 @@ def main() -> int:
     parser.add_argument("--build", action="store_true", help="rebuild Go binary first")
     args = parser.parse_args()
 
-    go_dir = Path(__file__).parent / "parse_demo_go"
-    binary = _go_binary()
+    demo_path = Path(args.demo).resolve()
+    try:
+        go_dir, binary = _go_binary(demo_path)
+    except ValueError as exc:
+        # 未知格式：正常报告解析失败，调用方继续其他素材。
+        print(f"[error] {exc}", file=sys.stderr)
+        return 1
 
     if args.build or not binary.exists():
         build_go(go_dir)
@@ -144,7 +183,6 @@ def main() -> int:
         print(f"[error] Go binary not found at {binary}. Run with --build first.", file=sys.stderr)
         sys.exit(1)
 
-    demo_path = Path(args.demo).resolve()
     out_dir = Path(args.output_dir).resolve()
     out_dir.parent.mkdir(parents=True, exist_ok=True)
     staging_dir = Path(tempfile.mkdtemp(prefix=f".{out_dir.name}.parse-", dir=out_dir.parent))
@@ -165,6 +203,7 @@ def main() -> int:
             return result.returncode
 
         tick_rows = jsonl_to_parquet(staging_dir)
+        assign_demo_event_rounds(staging_dir)
         write_demo_manifest(
             staging_dir,
             demo_path,

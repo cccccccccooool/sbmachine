@@ -1,0 +1,23 @@
+# 本地数据、产物与模型权重（模型权重请从 GitHub Release 单独下载）
+data/
+output/
+models/
+
+# 密钥与本地配置
+.env
+!.env.example
+config.yaml
+
+# 运行日志与临时文件
+logs/
+tmp/
+scratch/
+
+# Python / IDE 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.idea/
+.vscode/
+.DS_Store
